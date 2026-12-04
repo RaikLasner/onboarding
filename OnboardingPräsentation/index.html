@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Whitelabels — Onboarding</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #0a8a3f;
+      --green-dark: #06682f;
+      --green-soft: #e7f4ec;
+      --amber: #e39a3b;
+      --amber-soft: #fbf0dd;
+      --ink: #14231b;
+      --muted: #5b6b62;
+      --line: #e5ebe7;
+      --paper: #faf9f5;
+      --card: #ffffff;
+    }
+
+    .reveal {
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      font-size: 30px;
+      font-weight: 400;
+    }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { text-align: left; }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    .reveal h1 { font-size: 2.4em; }
+    .reveal h2 { font-size: 1.55em; margin: 0 0 0.5em; }
+    .reveal h3 { font-size: 0.9em; }
+    .reveal p, .reveal li { line-height: 1.45; }
+    .reveal strong { color: var(--green-dark); font-weight: 600; }
+    .reveal em { font-style: normal; color: var(--amber); font-weight: 600; }
+    .reveal ul { display: block; margin-left: 1em; }
+    .reveal li { margin-bottom: 0.4em; }
+    .reveal section { padding: 0 8px; }
+
+    /* Eyebrow / structural label */
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.5em; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--green);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 0.7em;
+    }
+    .eyebrow::before {
+      content: ""; width: 34px; height: 3px; background: var(--green); border-radius: 2px;
+    }
+    .eyebrow.amber { color: var(--amber); }
+    .eyebrow.amber::before { background: var(--amber); }
+
+    .lead { font-size: 1.05em; color: var(--ink); }
+    .note { color: var(--muted); font-size: 0.62em; line-height: 1.5; }
+
+    /* ---------- Slide 1: title ---------- */
+    #cover { text-align: left; }
+    #cover .brand-mono {
+      font-family: "IBM Plex Mono", monospace; letter-spacing: 0.22em;
+      text-transform: uppercase; font-size: 0.46em; color: #bfe6cd;
+    }
+    #cover h1 { color: #fff; margin: 0.15em 0 0.35em; }
+    #cover .flow-motif {
+      font-family: "Space Grotesk", sans-serif; font-weight: 600;
+      color: #fff; font-size: 0.92em; display: inline-flex; align-items: center; gap: 16px;
+      background: rgba(255,255,255,0.12); padding: 10px 22px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    #cover .flow-motif .ar { color: #ffd79a; }
+    #cover .sub { color: #d6efdf; font-size: 0.66em; margin-top: 1.1em; }
+
+    /* ---------- Contrast cards ---------- */
+    .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 0.3em; }
+    .ccard { border-radius: 18px; padding: 30px 28px; border: 1px solid var(--line); background: var(--card); }
+    .ccard.g { background: var(--green); border-color: var(--green); color: #fff; }
+    .ccard.g h3, .ccard.g .flow { color: #fff; }
+    .ccard .tag { font-family:"IBM Plex Mono",monospace; font-size:0.5em; letter-spacing:0.14em; text-transform:uppercase; color: var(--muted); }
+    .ccard.g .tag { color: #bfe6cd; }
+    .ccard .flow {
+      font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.35em;
+      margin:0.25em 0 0.4em; display:flex; align-items:center; gap:12px;
+    }
+    .ccard .flow .ar { color: var(--amber); }
+    .ccard.g .flow .ar { color: #ffd79a; }
+    .ccard p { font-size: 0.62em; margin: 0; line-height: 1.5; }
+    .ccard.g p { color: #eafaf0; }
+    .shift {
+      margin-top: 1em; font-size: 0.6em; color: var(--muted);
+      background: var(--amber-soft); border-left: 4px solid var(--amber);
+      padding: 12px 18px; border-radius: 0 10px 10px 0;
+    }
+
+    /* ---------- Two column boxes ---------- */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; height: 100%; box-sizing: border-box; }
+    .box.g { background: var(--green-soft); border-color: #cfe8d8; }
+    .box h3 { margin: 0 0 0.5em; display:flex; align-items:center; gap:10px; }
+    .box .ic { font-size: 0.9em; }
+    .box ul { margin: 0; font-size: 0.78em; }
+
+    /* ---------- Steps ---------- */
+    .steps { display: grid; gap: 14px; margin-top: 0.2em; }
+    .step {
+      display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 18px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px;
+      font-size: 0.8em;
+    }
+    .step .n {
+      width: 48px; height: 48px; border-radius: 14px; background: var(--green-soft);
+      color: var(--green-dark); font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.1em;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* ---------- Flow diagram (horizontal) ---------- */
+    .flow-diag { display:flex; align-items:stretch; gap:0; margin-top:0.4em; }
+    .fnode {
+      flex:1; background: var(--card); border:1px solid var(--line); border-radius:16px;
+      padding:20px 16px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px;
+    }
+    .fnode.g { background: var(--green); border-color: var(--green); }
+    .fnode .fic {
+      width:52px; height:52px; border-radius:14px; background: var(--green-soft);
+      display:flex; align-items:center; justify-content:center; font-size:1.15em;
+    }
+    .fnode.g .fic { background: rgba(255,255,255,0.16); }
+    .fnode .ft { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.56em; color: var(--ink); }
+    .fnode.g .ft { color:#fff; }
+    .fnode .fd { font-size:0.44em; color: var(--muted); line-height:1.4; }
+    .fnode.g .fd { color:#eafaf0; }
+    .farrow {
+      flex:0 0 40px; display:flex; align-items:center; justify-content:center;
+      color: var(--amber); font-size:1.1em; font-family:"Space Grotesk",sans-serif; font-weight:700;
+    }
+
+    /* ---------- Ownership stack ---------- */
+    .stackdiag { display:grid; gap:14px; margin-top:0.4em; }
+    .band { border-radius:16px; padding:20px 24px; position:relative; }
+    .band.own { background: var(--green); border:1px solid var(--green); }
+    .band.shared { background: var(--card); border:1px solid var(--line); }
+    .band .bhead { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .band .btag { font-family:"IBM Plex Mono",monospace; font-size:0.46em; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; }
+    .band.own .btag { color:#fff; }
+    .band.shared .btag { color: var(--muted); }
+    .band .bico { font-size:0.8em; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; }
+    .chip {
+      font-size:0.5em; font-weight:600; padding:8px 14px; border-radius:999px;
+      font-family:"Inter",sans-serif;
+    }
+    .band.own .chip { background: rgba(255,255,255,0.16); color:#fff; }
+    .band.shared .chip { background: var(--paper); color: var(--ink); border:1px solid var(--line); }
+    .band-link { text-align:center; font-size:0.5em; color: var(--amber); font-family:"Space Grotesk",sans-serif; font-weight:700; margin:-4px 0; }
+
+    /* ---------- Brand tiles ---------- */
+    .brands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 0.2em; }
+    .tile {
+      position: relative; border-radius: 14px; overflow: hidden; height: 118px;
+      border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .tile.shot::before {
+      content:""; position:absolute; inset:0; background-size: cover; background-position: top center;
+    }
+    .tile.shot::after {
+      content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(20,35,27,0) 30%, rgba(20,35,27,0.82) 100%);
+    }
+    .tile.s-ausde::before { background-image: url("assets/brands/auspreiser.png"); }
+    .tile.s-kfz::before   { background-image: url("assets/brands/kfzteile.png"); }
+    .tile.s-fashion::before { background-image: url("assets/brands/purefashion.png"); }
+    .tile.s-maison::before  { background-image: url("assets/brands/lamaison.png"); }
+    .tile.s-elec::before    { background-image: url("assets/brands/electronicanga.png"); }
+    .tile.s-epic::before    { background-image: url("assets/brands/meilleur-prix-epicerie.png"); }
+    .tile .new {
+      position:absolute; z-index:2; bottom:12px; right:14px; font-family:"IBM Plex Mono",monospace;
+      font-size:0.36em; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+      background: var(--amber); color:#fff; padding:3px 8px; border-radius:999px;
+    }
+    .tile.next { background: var(--amber-soft); border: 2px dashed var(--amber); justify-content:center; text-align:center; }
+    .tile.next .dom { color: var(--ink); }
+    .tile.next .vert { color: var(--muted); }
+
+    /* ---------- Pipeline cards ---------- */
+    .pipe { display:grid; grid-template-columns: repeat(4,1fr); gap:16px; }
+    .pcard { border:1px solid var(--line); border-radius:14px; overflow:hidden; background: var(--card); display:flex; flex-direction:column; }
+    .pcard img { width:100%; height:118px; object-fit:cover; object-position: top; display:block; }
+    .pcard .ph { height:118px; display:flex; align-items:center; justify-content:center; font-size:1.6em; background: var(--amber-soft); }
+    .pcard .cap { padding:10px 14px; font-size:0.48em; }
+    .pcard .cap b { font-family:"Space Grotesk",sans-serif; display:block; color: var(--ink); }
+    .pcard .cap span { color: var(--muted); }
+    .pcard .cap .kind { display:inline-block; margin-top:6px; font-family:"IBM Plex Mono",monospace; font-size:0.85em; letter-spacing:0.08em; text-transform:uppercase; color: var(--amber); }
+
+    /* ---------- AI challenge ---------- */
+    .scale { display:grid; grid-template-columns: 1fr 1fr; gap:26px; margin-top:0.9em; }
+    .scale .gap { display:flex; align-items:flex-end; gap:18px; height:170px; padding:0 6px; }
+    .scale .col { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; }
+    .scale .col i { display:block; width:100%; border-radius:8px 8px 0 0; background: var(--green); }
+    .scale .col.f i { background: var(--amber); }
+    .scale .col b { font-family:"Space Grotesk",sans-serif; font-size:0.8em; }
+    .scale .col span { font-family:"IBM Plex Mono",monospace; font-size:0.4em; color: var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+    .levers { display:grid; gap:10px; }
+    .lever { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:0.56em; line-height:1.4; }
+    .lever b { font-family:"Space Grotesk",sans-serif; color: var(--green-dark); display:block; font-size:1.05em; }
+
+    .tile .body { position: relative; z-index: 2; padding: 12px 14px; }
+    .tile .mono {
+      position:absolute; top:12px; left:14px; z-index:2; width:38px; height:38px; border-radius:11px;
+      display:flex; align-items:center; justify-content:center; font-family:"Space Grotesk",sans-serif;
+      font-weight:700; font-size:0.62em; color:#fff;
+    }
+    .tile .flag { position:absolute; top:14px; right:14px; z-index:2; font-size:0.8em; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25)); }
+    .tile .dom { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.56em; }
+    .tile .vert { font-size:0.44em; opacity:0.9; margin-top:2px; }
+    /* solid tiles (no screenshot) — text dark on soft bg */
+    .tile.solid { background: var(--paper); }
+    .tile.solid .dom { color: var(--ink); }
+    .tile.solid .vert { color: var(--muted); }
+    /* screenshot tiles — text light over gradient */
+    .tile.shot .dom, .tile.shot .vert { color: #fff; }
+    .tile.flag-brand { border: 2px solid var(--green); }
+    .tile .star { position:absolute; z-index:2; bottom:12px; right:14px; color: var(--amber); font-size:0.7em; }
+
+    /* ---------- Chart ---------- */
+    .chart { margin-top: 0.3em; }
+    .legend { display:flex; gap:22px; font-size:0.5em; color:var(--muted); margin-bottom: 14px; font-family:"IBM Plex Mono",monospace; }
+    .legend span { display:inline-flex; align-items:center; gap:7px; }
+    .legend .sw { width:14px; height:14px; border-radius:4px; display:inline-block; }
+    .legend .sw.g { background: var(--green); }
+    .legend .sw.a { background: var(--amber); }
+    .bars { display: grid; gap: 11px; }
+    .row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 16px; }
+    .row .lbl { font-size: 0.5em; font-weight:600; text-align: right; }
+    .row .lbl .cc { display:block; font-size:0.82em; font-weight:400; color: var(--muted); font-family:"IBM Plex Mono",monospace; }
+    .stack { display:grid; gap:5px; }
+    .bar { height: 15px; border-radius: 0 5px 5px 0; position: relative; min-width: 2px; }
+    .bar.g { background: var(--green); }
+    .bar.a { background: var(--amber); }
+    .bar .v { position:absolute; right:-8px; top:50%; transform: translate(100%,-50%); font-family:"IBM Plex Mono",monospace; font-size:0.42em; color: var(--muted); white-space:nowrap; }
+    .row.hi .lbl { color: var(--green-dark); }
+
+    /* ---------- Team ---------- */
+    .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 0.3em; }
+    .member { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; text-align: center; }
+    .member svg { width: 62px; height: 62px; display:block; margin: 0 auto 10px; }
+    .member img.photo { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; object-position: top center; display:block; margin: 0 auto 10px; border: 2px solid var(--line); }
+    .member .name { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.6em; }
+    .member .role { font-size:0.46em; color: var(--muted); margin-top: 3px; }
+
+    /* ---------- Growth ---------- */
+    .grow { display:flex; align-items:center; gap:28px; margin: 0.3em 0 0.9em; }
+    .gnum { text-align:center; }
+    .gnum b { font-family:"Space Grotesk",sans-serif; font-size:2.6em; line-height:1; color: var(--green); display:block; }
+    .gnum.future b { color: var(--amber); }
+    .gnum span { font-family:"IBM Plex Mono",monospace; font-size:0.46em; letter-spacing:0.1em; text-transform:uppercase; color: var(--muted); }
+    .grow .track { flex:1; height:8px; border-radius:5px; background: linear-gradient(90deg, var(--green), var(--amber)); position:relative; }
+    .grow .track::after { content:"→"; position:absolute; right:-4px; top:-13px; color:var(--amber); font-size:1.1em; }
+    .protos { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+    .proto { border:1px solid var(--line); border-radius:14px; overflow:hidden; background: var(--card); }
+    .proto img { width:100%; height:118px; object-fit: cover; object-position: top; display:block; }
+    .proto .cap { padding:10px 14px; font-size:0.48em; }
+    .proto .cap b { font-family:"Space Grotesk",sans-serif; display:block; color: var(--ink); }
+    .proto .cap span { color: var(--muted); }
+
+    /* ---------- Mottos ---------- */
+    .mottos { display:grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .motto img { width:100%; height: 300px; object-fit: cover; border-radius: 18px; }
+    .motto .q { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.82em; margin-top: 0.6em; color: var(--ink); }
+    .motto .s { color: var(--muted); font-size: 0.56em; line-height:1.45; margin-top: 0.3em; }
+
+    /* ---------- Domains today ---------- */
+    .dom-grid { display:grid; grid-template-columns: 1.75fr 1fr; gap:30px; align-items:start; }
+    .row.cv { grid-template-columns: 170px 1fr 56px; }
+    .row .cvr { font-family:"IBM Plex Mono",monospace; font-size:0.46em; color: var(--ink); text-align:right; }
+    .row.head .cvr, .row.head .lbl { color: var(--muted); font-weight:400; font-family:"IBM Plex Mono",monospace; font-size:0.4em; letter-spacing:0.08em; text-transform:uppercase; }
+    .stats { display:grid; gap:12px; }
+    .stat { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+    .stat.g { background: var(--green-soft); border-color:#cfe8d8; }
+    .stat b { font-family:"Space Grotesk",sans-serif; font-size:1.5em; line-height:1; color: var(--green-dark); display:block; }
+    .stat span { font-size:0.48em; color: var(--muted); line-height:1.4; display:block; margin-top:4px; }
+
+    /* ---------- Trend chart ---------- */
+    .trend-grid { display:grid; grid-template-columns: 1.75fr 1fr; gap:30px; align-items:center; }
+    .trend svg { width:100%; height:auto; display:block; overflow:visible; }
+    .trend .ax { font-family:"IBM Plex Mono",monospace; font-size:11px; fill: var(--muted); }
+    .trend .grid line { stroke: var(--line); stroke-width:1; }
+    .trend .ln { fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; }
+    .trend .pt { stroke:#fff; stroke-width:2; }
+    .trend .pt:hover { r:7; }
+    .trend .dl { font-family:"Inter",sans-serif; font-size:13px; font-weight:600; fill: var(--ink); }
+
+    .share { display:flex; gap:2px; height:16px; border-radius:4px; overflow:hidden; }
+    .share i { display:block; height:100%; }
+    .share-lbl { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px; font-size:0.42em; color: var(--ink); }
+    .share-lbl span { display:inline-flex; align-items:center; gap:6px; margin:0; color: var(--ink); font-size:1em; }
+    .stat .share-lbl b { font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:1em; color: var(--ink); display:inline; line-height:1.4; }
+    .share-lbl .sw { width:11px; height:11px; border-radius:3px; display:inline-block; }
+
+    /* ---------- Page types ---------- */
+    .ptypes { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-top:0.3em; }
+    .ptype { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; display:flex; flex-direction:column; gap:8px; }
+    .ptype.g { border:2px solid var(--green); }
+    .ptype .pt-name { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.62em; }
+    .ptype .pt-desc { font-size:0.44em; color: var(--muted); line-height:1.4; min-height:4.3em; }
+    .ptype .m { font-family:"IBM Plex Mono",monospace; font-size:0.38em; color: var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+    .ptype .m b { font-family:"Space Grotesk",sans-serif; font-size:2.1em; color: var(--ink); text-transform:none; letter-spacing:-0.01em; display:block; }
+    .ptype .mbar { height:10px; border-radius:0 4px 4px 0; background: var(--green); min-width:3px; }
+    .ptype .mbar.a { background: var(--amber); }
+
+    /* ---------- Dev takeaways ---------- */
+    .take { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    .take .lever { font-size:0.54em; }
+
+    /* ---------- Business model ---------- */
+    .bm .flow-diag { margin-top:0.1em; }
+    .bm .fnode { padding:12px 10px; gap:5px; }
+    .bm .fnode .fic { width:40px; height:40px; font-size:0.9em; }
+    .kw { display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-top:16px; }
+    .kw .ccard { padding:14px 18px; }
+    .kw .q { font-family:"IBM Plex Mono",monospace; font-size:0.46em; background: var(--paper); border:1px solid var(--line); border-radius:8px; padding:6px 10px; display:inline-block; margin:6px 0 8px; color: var(--ink); }
+    .kw .ccard.g .q { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); color:#fff; }
+    .kw ul { margin:0 0 0 1em; font-size:0.5em; }
+    .kw .ccard.g li { color:#eafaf0; }
+    .formula { margin-top:14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.62em; background: var(--amber-soft); border-left:4px solid var(--amber); border-radius:0 10px 10px 0; padding:10px 18px; }
+    .formula .op { color: var(--amber); }
+    .formula .sub { font-family:"Inter",sans-serif; font-weight:400; font-size:0.8em; color: var(--muted); }
+    .shiftg { display:grid; grid-template-columns: 1fr 1.5fr; gap:26px; align-items:start; }
+    .tn { display:grid; gap:10px; }
+    .tn .band { padding:14px 18px; }
+    .tn .band .btag { font-size:0.42em; }
+    .tn .band p { margin:6px 0 0; font-size:0.54em; line-height:1.4; }
+    .tn .band.own p { color:#eafaf0; }
+
+    /* ---------- Seasons ---------- */
+    .cal { display:grid; grid-template-columns: 150px repeat(12, 1fr); column-gap:3px; row-gap:10px; align-items:center; margin-top:0.2em; }
+    .cal .mh { font-family:"IBM Plex Mono",monospace; font-size:0.38em; color: var(--muted); text-align:center; text-transform:uppercase; letter-spacing:0.06em; }
+    .cal .rl { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.52em; line-height:1.15; }
+    .cal .rl span { display:block; font-family:"Inter",sans-serif; font-weight:400; font-size:0.85em; color: var(--muted); }
+    .cal .ev { height:38px; border-radius:6px; background: var(--green-soft); border:1px solid #cfe8d8; color: var(--green-dark); font-size:0.42em; font-weight:600; display:flex; align-items:center; padding:0 8px; white-space:nowrap; overflow:hidden; }
+    .cal .ev.pk { background: var(--amber); border-color: var(--amber); color:#fff; }
+    .cal .sep { grid-column: 1 / -1; height:1px; background: var(--line); margin:2px 0; }
+
+    /* ---------- Competitors ---------- */
+    .glob { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background: var(--ink); border-radius:14px; padding:14px 20px; margin-bottom:14px; }
+    .glob .btag { font-family:"IBM Plex Mono",monospace; font-size:0.42em; letter-spacing:0.12em; text-transform:uppercase; color:#bfe6cd; margin-right:6px; }
+    .glob .chip { background: rgba(255,255,255,0.12); color:#fff; }
+    .mk { display:grid; grid-template-columns: repeat(3,1fr); gap:12px; }
+    .mk .box { padding:14px 18px; }
+    .mk h3 { font-size:0.58em; margin:0 0 8px; }
+    .mk .chips .chip { background: var(--paper); border:1px solid var(--line); color: var(--ink); }
+
+    /* ---------- Glossary ---------- */
+    .gloss { display:grid; grid-template-columns: repeat(3,1fr); gap:22px; }
+    .gloss h3 { font-size:0.56em; margin:0 0 6px; color: var(--green-dark); }
+    .gloss dl { margin:0; }
+    .gloss dt { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:0.44em; margin-top:7px; }
+    .gloss dd { margin:1px 0 0; font-size:0.38em; color: var(--muted); line-height:1.35; }
+
+    /* utilities */
+    .reveal .slide-number { background: var(--green); }
+    .foot { position: fixed; bottom: 16px; left: 26px; font-family:"IBM Plex Mono",monospace; font-size: 12px; color: #9aa8a0; z-index: 30; letter-spacing:0.06em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .slides section { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. Cover -->
+    <section id="cover" data-background-gradient="linear-gradient(135deg, #06682f 0%, #0a8a3f 60%, #12a24c 100%)">
+      <div class="brand-mono">idealo · Panther Holding</div>
+      <h1>The Whitelabels</h1>
+      <div class="flow-motif">Query <span class="ar">→</span> Offers <span class="ar">→</span> Reach</div>
+      <p class="sub">Onboarding · a 30-minute overview</p>
+      <aside class="notes">
+        Welcome. In 30 minutes you'll have a mental model of what the Whitelabels
+        are, why they exist, how they work, who's on the team and where we're headed.
+      </aside>
+    </section>
+
+    <!-- 2. What is a Whitelabel -->
+    <section>
+      <div class="eyebrow">01 · The idea</div>
+      <h2>What is a Whitelabel?</h2>
+      <ul>
+        <li>We run <strong>alternative price-comparison platforms</strong>, operated by idealo through its subsidiary <strong>Panther Holding</strong>.</li>
+        <li>We market idealo's and the merchants' inventory under <em>other brands</em>.</li>
+        <li>We operate in the same countries as idealo — multiple brands across
+          <strong>Germany, Spain, France, the UK, Italy and Austria</strong>.</li>
+        <li>Next: <em>new markets</em> beyond idealo's footprint — <strong>Ireland</strong> (pricefinder.ie) and <strong>Switzerland</strong> (auspreiser.ch).</li>
+      </ul>
+      <aside class="notes">
+        Same underlying marketplace, presented under different brands and domains.
+        We're part of idealo, not a competitor to it.
+      </aside>
+    </section>
+
+    <!-- 3. Core difference -->
+    <section>
+      <div class="eyebrow">02 · The mental model</div>
+      <h2>The core difference vs. idealo</h2>
+      <div class="contrast">
+        <div class="ccard">
+          <div class="tag">idealo</div>
+          <div class="flow">Product <span class="ar">→</span> Offers</div>
+          <p>The <strong>product</strong> is the central entity — content, SEO and marketing build on it. A user searches "iPhone 16" and lands on a product page.</p>
+        </div>
+        <div class="ccard g">
+          <div class="tag">Whitelabels</div>
+          <div class="flow">Query <span class="ar">→</span> Offers</div>
+          <p>Users traditionally search <strong style="color:#fff;">generic terms</strong> — e.g. "cheap smartphones" — and land on a query page. E.g. auspreiser.de → "Smartphones günstig".</p>
+        </div>
+      </div>
+      <div class="shift">→ Our strategy is increasingly moving <em>toward stronger product orientation</em>.</div>
+      <aside class="notes">
+        The single most important thing to remember. idealo is product-first;
+        the whitelabels were query-first — and that line is now blurring.
+      </aside>
+    </section>
+
+    <!-- 4. Why -->
+    <section>
+      <div class="eyebrow">03 · The rationale</div>
+      <h2>Why do we do this?</h2>
+      <p class="lead"><strong>More domains = more reach &amp; more market share for idealo.</strong></p>
+      <ul>
+        <li>Every brand is an <em>additional advertiser</em> on Google &amp; Bing — more ad slots for the same idealo inventory, fewer for competitors.</li>
+        <li>We buy <em>cheap long-tail keywords</em> instead of fighting over expensive, heavily-contested product keywords.</li>
+        <li>Low volume each, but a <em>huge variety</em> of keyword combinations → serious traffic at a lower acquisition cost.</li>
+      </ul>
+      <aside class="notes">
+        A different play from idealo: we are mostly a marketing project. Many cheap,
+        low-volume long-tail keywords add up to serious traffic — a volume game. How
+        exactly that turns into money follows in "How we make money".
+      </aside>
+    </section>
+
+    <!-- 5. Complement -->
+    <section>
+      <div class="eyebrow">04 · Where it fits</div>
+      <h2>A complement to idealo — and how we pick new domains</h2>
+      <div class="cols">
+        <div class="box">
+          <h3><span class="ic">🧩</span> Where it started</h3>
+          <ul>
+            <li>the <em>long tail</em>: categories that don't fit a strict product structure</li>
+            <li>no common identifier like an <strong>EAN</strong>, hard to consolidate</li>
+            <li>e.g. fashion, DIY, auto parts (purefashion.de, kfzteile.net)</li>
+          </ul>
+        </div>
+        <div class="box g">
+          <h3><span class="ic">🎯</span> How we choose new domains</h3>
+          <ul>
+            <li>find <strong>niches that already work well</strong> on idealo and our Whitelabels</li>
+            <li>look for <strong>gaps</strong> in the offer and in the competition</li>
+            <li>launch fast on the shared template — e.g. electronics 🇪🇸, groceries 🇫🇷, home &amp; garden 🇫🇷🇪🇸</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:1em;">Data-driven niche picking instead of "categories idealo can't structure" — and increasingly product-oriented.</p>
+      <aside class="notes">
+        Originally the Whitelabels covered the long tail idealo's product model
+        handles poorly. Today we pick new domains by looking at niches that already
+        perform on idealo and the Whitelabels, and at gaps in offer and competition.
+        That's why the new domains include EAN-heavy areas like electronics.
+      </aside>
+    </section>
+
+    <!-- 6. How it works -->
+    <section>
+      <div class="eyebrow">05 · The mechanics</div>
+      <h2>How it works</h2>
+      <div class="flow-diag">
+        <div class="fnode">
+          <div class="fic">🤝</div>
+          <div class="ft">Merchant contract</div>
+          <div class="fd">signs with <strong>idealo</strong></div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fnode">
+          <div class="fic">📦</div>
+          <div class="ft">Inventory delivered</div>
+          <div class="fd">offers flow into idealo</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fnode">
+          <div class="fic">🔍</div>
+          <div class="ft">Available in search</div>
+          <div class="fd">automatically</div>
+        </div>
+        <div class="farrow">→</div>
+        <div class="fnode g">
+          <div class="fic">🏷️</div>
+          <div class="ft">Mapped to a product</div>
+          <div class="fd">at idealo</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.9em;">We have essentially the same merchant inventory as idealo — unless a merchant opts out. Offers reach us via idealo's systems, not directly.</p>
+    </section>
+
+    <!-- 6b. Business model -->
+    <section class="bm">
+      <div class="eyebrow amber">06 · The business model</div>
+      <h2>How we make money</h2>
+      <div class="flow-diag">
+        <div class="fnode"><div class="fic">💶</div><div class="ft">We buy the click</div><div class="fd">ads on Google &amp; Bing — ~90% of our traffic is bought</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fic">🔍</div><div class="ft">User lands with us</div><div class="fd">query or product page with idealo's offers</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fic">↗️</div><div class="ft">Clickout</div><div class="fd">user is sent on to a merchant shop</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode g"><div class="fic">🤝</div><div class="ft">Merchant pays</div><div class="fd">per click we deliver</div></div>
+      </div>
+      <div class="kw">
+        <div class="ccard">
+          <div class="tag">Head term</div>
+          <div class="q">nike v5</div>
+          <ul><li>many people search it — big reach</li><li>contested by everyone → <strong>expensive</strong></li></ul>
+        </div>
+        <div class="ccard g">
+          <div class="tag">Our game: the long tail</div>
+          <div class="q">günstige laufschuhe herren schwarz</div>
+          <ul><li>less reach per keyword, but <strong style="color:#fff;">much cheaper</strong></li><li>endlessly combinable → <strong style="color:#fff;">huge reach in total</strong></li></ul>
+        </div>
+      </div>
+      <div class="formula">
+        <span>Margin</span><span class="op">=</span><span>what merchants pay per click</span><span class="op">−</span><span>what we pay per click</span>
+        <span class="sub">· plus low costs: we run on idealo's infrastructure (economies of scale)</span>
+      </div>
+      <aside class="notes">
+        Traditionally we are a marketing project. About 90% of our traffic is
+        bought (see the channel data later). We advertise on long-tail keywords like
+        "cheap black running shoes for men": less reach each than a branded
+        product search, but cheaper and endlessly combinable — so in sum we get
+        big reach at a lower price than what merchants pay us per click. That
+        difference is our margin. And because we reuse idealo's infrastructure,
+        our own costs stay low.
+      </aside>
+    </section>
+
+    <!-- 6c. Model shift -->
+    <section>
+      <div class="eyebrow amber">07 · The shift</div>
+      <h2>From queries to products — why the model is changing</h2>
+      <div class="shiftg">
+        <div class="tn">
+          <div class="band shared"><div class="btag">Yesterday</div><p><strong>Query-first:</strong> buy cheap long-tail keywords, land users on a generic query page.</p></div>
+          <div class="band-link">▼</div>
+          <div class="band own"><div class="btag">Today &amp; tomorrow</div><p><strong style="color:#fff;">Product-first:</strong> product feeds, product pages and product content — Shopping is our growth driver.</p></div>
+        </div>
+        <div class="levers">
+          <div class="lever"><b>AI runs the ad auctions</b>Google &amp; Bing increasingly match ads automatically (Smart Bidding, broad match, Performance Max). Long-tail combinations we used to find cheaply are now reached by everyone, including merchants themselves — the long-tail price advantage shrinks.</div>
+          <div class="lever"><b>Ads become product ads</b>Shopping ads are built from product feeds (title, price, image, EAN). They need a concrete product and a product page to land on.</div>
+          <div class="lever"><b>AI answers the generic question</b>AI Overviews and chat assistants answer "which cheap running shoes?" themselves. Users click later, when they already know <em>which product</em> they want.</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.8em;">Our data shows it: the <strong>product page</strong> now brings the most sessions and converts best.</p>
+      <aside class="notes">
+        Why the shift? Very likely AI, in three ways. First, ad platforms automate
+        keyword matching and bidding, so the cheap long-tail niches we exploited
+        get competed away. Second, the growing ad formats are product-based
+        Shopping ads that run on feeds and land on product pages. Third, AI
+        answers in search and chat handle the generic research question, so
+        clicks happen later in the funnel, on a specific product. Hence:
+        product pages, product feeds, product content.
+      </aside>
+    </section>
+
+    <!-- 7. Ours vs shared -->
+    <section>
+      <div class="eyebrow">08 · Ownership</div>
+      <h2>What's ours vs. what's shared</h2>
+      <p class="note" style="margin:-0.4em 0 1em;">We look independent from the outside — but we're deeply integrated into idealo's infrastructure.</p>
+      <div class="stackdiag">
+        <div class="band own">
+          <div class="bhead"><span class="bico">✎</span><span class="btag">Our layer — what we own</span></div>
+          <div class="chips">
+            <span class="chip">Frontends / platforms</span>
+            <span class="chip">Content</span>
+            <span class="chip">Marketing feeds</span>
+            <span class="chip">Own products &amp; brands</span>
+            <span class="chip">Parts of cloud infra</span>
+          </div>
+        </div>
+        <div class="band-link">▲ built on top of ▲</div>
+        <div class="band shared">
+          <div class="bhead"><span class="bico">⇄</span><span class="btag">Shared foundation — idealo</span></div>
+          <div class="chips">
+            <span class="chip">Merchant offers</span>
+            <span class="chip">Search infrastructure</span>
+            <span class="chip">Cloud infrastructure</span>
+            <span class="chip">Central services &amp; platform components</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Brands -->
+    <section>
+      <div class="eyebrow">09 · The portfolio</div>
+      <h2>The brands — today: 12 Whitelabels</h2>
+      <div class="brands">
+        <div class="tile shot s-ausde flag-brand">
+          <span class="mono" style="background:#0a8a3f;">a</span><span class="flag">🇩🇪</span>
+          <div class="body"><div class="dom">auspreiser.de</div><div class="vert">general · flagship</div></div>
+          <span class="star">★</span>
+        </div>
+        <div class="tile solid">
+          <span class="mono" style="background:#c0392b;">a</span><span class="flag">🇦🇹</span>
+          <div class="body"><div class="dom">auspreiser.at</div><div class="vert">general</div></div>
+        </div>
+        <div class="tile solid">
+          <span class="mono" style="background:#e67e22;">c</span><span class="flag">🇪🇸</span>
+          <div class="body"><div class="dom">comparar.net</div><div class="vert">general</div></div>
+        </div>
+        <div class="tile solid">
+          <span class="mono" style="background:#2980b9;">p</span><span class="flag">🇫🇷</span>
+          <div class="body"><div class="dom">prix.net</div><div class="vert">general</div></div>
+        </div>
+        <div class="tile solid">
+          <span class="mono" style="background:#16a085;">p</span><span class="flag">🇮🇹</span>
+          <div class="body"><div class="dom">prezzo.org</div><div class="vert">general</div></div>
+        </div>
+        <div class="tile solid">
+          <span class="mono" style="background:#8e44ad;">p</span><span class="flag">🇬🇧</span>
+          <div class="body"><div class="dom">pricehunter.co.uk</div><div class="vert">general</div></div>
+        </div>
+        <div class="tile shot s-fashion">
+          <span class="mono" style="background:#d81b60;">p</span><span class="flag">🇩🇪</span>
+          <div class="body"><div class="dom">purefashion.de</div><div class="vert">fashion</div></div>
+        </div>
+        <div class="tile shot s-kfz">
+          <span class="mono" style="background:#34495e;">k</span><span class="flag">🇩🇪</span>
+          <div class="body"><div class="dom">kfzteile.net</div><div class="vert">auto parts</div></div>
+        </div>
+        <div class="tile shot s-maison">
+          <span class="mono" style="background:#5a7d4f;">l</span><span class="flag">🇫🇷</span>
+          <div class="body"><div class="dom">lamaison-lejardin.fr<br>todojardincasa.es 🇪🇸</div><div class="vert">home &amp; garden · same theme</div></div>
+          <span class="new">new</span>
+        </div>
+        <div class="tile shot s-elec">
+          <span class="mono" style="background:#00bfa6;">e</span><span class="flag">🇪🇸</span>
+          <div class="body"><div class="dom">electronicaganga.es</div><div class="vert">electronics</div></div>
+          <span class="new">new</span>
+        </div>
+        <div class="tile shot s-epic">
+          <span class="mono" style="background:#7b1e3b;">m</span><span class="flag">🇫🇷</span>
+          <div class="body"><div class="dom">meilleur-prix-epicerie.fr</div><div class="vert">groceries</div></div>
+          <span class="new">new</span>
+        </div>
+        <div class="tile next">
+          <div class="body"><div class="dom">+ next up</div><div class="vert">ladenzeile.de · shopalike.fr · pricefinder.ie · auspreiser.ch</div></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.8em;">General price-comparison brands plus a growing set of <em>vertical specialists</em> — fashion, auto parts and, newly live, home &amp; garden, electronics and groceries.</p>
+      <aside class="notes">
+        Twelve live brands today: the eight from 2025 plus lamaison-lejardin,
+        todojardincasa, electronicaganga and meilleur-prix-epicerie. auspreiser.de is by far the
+        largest — our flagship. The new ones all share one template.
+      </aside>
+    </section>
+
+    <!-- 9. Most important domains -->
+    <section>
+      <div class="eyebrow amber">10 · Where the traffic is</div>
+      <h2>Our most important domains</h2>
+      <div class="dom-grid">
+        <div class="chart" style="margin-top:0;">
+          <div class="legend">
+            <span><i class="sw g"></i> Sessions</span>
+            <span><i class="sw a"></i> Clickouts</span>
+          </div>
+          <div class="bars" style="gap:9px;">
+          <div class="row cv head"><div class="lbl">domain</div><div></div><div class="cvr">CVR</div></div>
+          <div class="row cv hi">
+            <div class="lbl">auspreiser.de ★<span class="cc">🇩🇪 general</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:89.6%" title="auspreiser.de · sessions 9.85M"><span class="v">9.9M</span></div>
+              <div class="bar a" style="width:74.1%" title="auspreiser.de · clickouts 8.16M"><span class="v">8.2M</span></div>
+            </div>
+            <div class="cvr">83%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">prix.net<span class="cc">🇫🇷 general</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:25.6%" title="prix.net · sessions 2.82M"><span class="v">2.8M</span></div>
+              <div class="bar a" style="width:14.1%" title="prix.net · clickouts 1.55M"><span class="v">1.5M</span></div>
+            </div>
+            <div class="cvr">55%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">auspreiser.at<span class="cc">🇦🇹 general</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:15.9%" title="auspreiser.at · sessions 1.75M"><span class="v">1.8M</span></div>
+              <div class="bar a" style="width:11.3%" title="auspreiser.at · clickouts 1.25M"><span class="v">1.2M</span></div>
+            </div>
+            <div class="cvr">71%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">comparar.net<span class="cc">🇪🇸 general</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:13.2%" title="comparar.net · sessions 1.45M"><span class="v">1.4M</span></div>
+              <div class="bar a" style="width:7.7%" title="comparar.net · clickouts 0.85M"><span class="v">0.8M</span></div>
+            </div>
+            <div class="cvr">59%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">purefashion.de<span class="cc">🇩🇪 fashion</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:11.7%" title="purefashion.de · sessions 1.29M"><span class="v">1.3M</span></div>
+              <div class="bar a" style="width:10.8%" title="purefashion.de · clickouts 1.18M"><span class="v">1.2M</span></div>
+            </div>
+            <div class="cvr">92%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">prezzo.org<span class="cc">🇮🇹 general</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:10.9%" title="prezzo.org · sessions 1.20M"><span class="v">1.2M</span></div>
+              <div class="bar a" style="width:6.3%" title="prezzo.org · clickouts 0.70M"><span class="v">0.7M</span></div>
+            </div>
+            <div class="cvr">58%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">pricehunter.co.uk<span class="cc">🇬🇧 general</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:9.1%" title="pricehunter.co.uk · sessions 1.00M"><span class="v">1.0M</span></div>
+              <div class="bar a" style="width:5.4%" title="pricehunter.co.uk · clickouts 0.59M"><span class="v">0.6M</span></div>
+            </div>
+            <div class="cvr">59%</div>
+          </div>
+          <div class="row cv">
+            <div class="lbl">kfzteile.net<span class="cc">🇩🇪 auto parts</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:6.3%" title="kfzteile.net · sessions 0.69M"><span class="v">0.7M</span></div>
+              <div class="bar a" style="width:4.7%" title="kfzteile.net · clickouts 0.52M"><span class="v">0.5M</span></div>
+            </div>
+            <div class="cvr">74%</div>
+          </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat g"><b>48%</b><span>of all sessions and <strong>55%</strong> of clickouts come from <strong>auspreiser.de</strong></span></div>
+          <div class="stat"><b>74%</b><span>of sessions are <strong>mobile</strong> — and mobile converts better (CVR 74% vs. 65% desktop)</span></div>
+          <div class="stat"><b>71%</b><span>overall CVR (clickouts per session) — purefashion.de leads with 92%</span></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.6em;">Legacy domains, last 2 months (Tableau totals: 20.7M sessions · 14.8M clickouts). New domains are not tracked here yet.</p>
+      <aside class="notes">
+        auspreiser.de is half of everything — if something breaks there, it matters.
+        Three quarters of our users are on a phone, so mobile is the default, not
+        an afterthought. CVR = clickouts per session; a clickout is how we earn.
+      </aside>
+    </section>
+
+    <!-- 9a. Traffic trend & channels -->
+    <section>
+      <div class="eyebrow amber">11 · Growth &amp; channels</div>
+      <h2>Traffic +52% in a year — mostly paid, led by Shopping</h2>
+      <div class="trend-grid">
+        <div class="trend">
+          <div class="legend">
+            <span><i class="sw" style="background:#14231b"></i> All channels</span>
+            <span><i class="sw a"></i> Google/Bing Shopping</span>
+            <span><i class="sw" style="background:#3b6fd4"></i> SEA Generic</span>
+            <span><i class="sw g"></i> Display</span>
+          </div>
+          <svg viewBox="0 0 800 300" role="img" aria-label="Monthly sessions by channel, legacy domains, Dec 2025 to Nov 2026. All channels about 6.9M to 10.5M; Google/Bing Shopping 3.4M to 5.5M; SEA Generic 2.1M to 3.5M; Display flat around 0.6M.">
+            <g class="grid"><line x1="44" x2="694" y1="270.0" y2="270.0"/><text class="ax" x="36" y="274.0" text-anchor="end">0M</text><line x1="44" x2="694" y1="224.5" y2="224.5"/><text class="ax" x="36" y="228.5" text-anchor="end">2M</text><line x1="44" x2="694" y1="179.1" y2="179.1"/><text class="ax" x="36" y="183.1" text-anchor="end">4M</text><line x1="44" x2="694" y1="133.6" y2="133.6"/><text class="ax" x="36" y="137.6" text-anchor="end">6M</text><line x1="44" x2="694" y1="88.2" y2="88.2"/><text class="ax" x="36" y="92.2" text-anchor="end">8M</text><line x1="44" x2="694" y1="42.7" y2="42.7"/><text class="ax" x="36" y="46.7" text-anchor="end">10M</text></g><text class="ax" x="50" y="292" text-anchor="middle">Dec 25</text><text class="ax" x="166" y="292" text-anchor="middle">Feb</text><text class="ax" x="282" y="292" text-anchor="middle">Apr</text><text class="ax" x="398" y="292" text-anchor="middle">Jun</text><text class="ax" x="514" y="292" text-anchor="middle">Aug</text><text class="ax" x="630" y="292" text-anchor="middle">Oct</text><text class="ax" x="688" y="292" text-anchor="middle">Nov 26</text>
+            <polyline class="ln" stroke="#14231b" points="50,113.2 108,103.0 166,116.6 224,121.1 282,117.7 340,106.4 398,99.5 456,81.4 514,72.3 572,56.4 630,45.0 688,32.0" stroke-dasharray="6 5"/><circle class="pt" cx="50" cy="113.2" r="4.5" fill="#14231b"><title>All channels · Dec 25: ~6.90M sessions</title></circle><circle class="pt" cx="108" cy="103.0" r="4.5" fill="#14231b"><title>All channels · Jan: ~7.35M sessions</title></circle><circle class="pt" cx="166" cy="116.6" r="4.5" fill="#14231b"><title>All channels · Feb: ~6.75M sessions</title></circle><circle class="pt" cx="224" cy="121.1" r="4.5" fill="#14231b"><title>All channels · Mar: ~6.55M sessions</title></circle><circle class="pt" cx="282" cy="117.7" r="4.5" fill="#14231b"><title>All channels · Apr: ~6.70M sessions</title></circle><circle class="pt" cx="340" cy="106.4" r="4.5" fill="#14231b"><title>All channels · May: ~7.20M sessions</title></circle><circle class="pt" cx="398" cy="99.5" r="4.5" fill="#14231b"><title>All channels · Jun: ~7.50M sessions</title></circle><circle class="pt" cx="456" cy="81.4" r="4.5" fill="#14231b"><title>All channels · Jul: ~8.30M sessions</title></circle><circle class="pt" cx="514" cy="72.3" r="4.5" fill="#14231b"><title>All channels · Aug: ~8.70M sessions</title></circle><circle class="pt" cx="572" cy="56.4" r="4.5" fill="#14231b"><title>All channels · Sep: ~9.40M sessions</title></circle><circle class="pt" cx="630" cy="45.0" r="4.5" fill="#14231b"><title>All channels · Oct: ~9.90M sessions</title></circle><circle class="pt" cx="688" cy="32.0" r="4.5" fill="#14231b"><title>All channels · Nov 26: ~10.47M sessions</title></circle><text class="dl" x="700" y="36.0">All 10.5M</text><polyline class="ln" stroke="#e39a3b" points="50,192.7 108,206.4 166,210.9 224,214.3 282,208.6 340,206.4 398,207.5 456,188.2 514,182.5 572,170.0 630,156.4 688,144.5"/><circle class="pt" cx="50" cy="192.7" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Dec 25: ~3.40M sessions</title></circle><circle class="pt" cx="108" cy="206.4" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Jan: ~2.80M sessions</title></circle><circle class="pt" cx="166" cy="210.9" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Feb: ~2.60M sessions</title></circle><circle class="pt" cx="224" cy="214.3" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Mar: ~2.45M sessions</title></circle><circle class="pt" cx="282" cy="208.6" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Apr: ~2.70M sessions</title></circle><circle class="pt" cx="340" cy="206.4" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · May: ~2.80M sessions</title></circle><circle class="pt" cx="398" cy="207.5" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Jun: ~2.75M sessions</title></circle><circle class="pt" cx="456" cy="188.2" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Jul: ~3.60M sessions</title></circle><circle class="pt" cx="514" cy="182.5" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Aug: ~3.85M sessions</title></circle><circle class="pt" cx="572" cy="170.0" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Sep: ~4.40M sessions</title></circle><circle class="pt" cx="630" cy="156.4" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Oct: ~5.00M sessions</title></circle><circle class="pt" cx="688" cy="144.5" r="4.5" fill="#e39a3b"><title>Google/Bing Shopping · Nov 26: ~5.52M sessions</title></circle><text class="dl" x="700" y="148.5">Shopping 5.5M</text><polyline class="ln" stroke="#3b6fd4" points="50,222.3 108,198.4 166,207.5 224,209.8 282,214.3 340,206.4 398,211.4 456,203.6 514,208.2 572,196.1 630,191.1 688,191.6"/><circle class="pt" cx="50" cy="222.3" r="4.5" fill="#3b6fd4"><title>SEA Generic · Dec 25: ~2.10M sessions</title></circle><circle class="pt" cx="108" cy="198.4" r="4.5" fill="#3b6fd4"><title>SEA Generic · Jan: ~3.15M sessions</title></circle><circle class="pt" cx="166" cy="207.5" r="4.5" fill="#3b6fd4"><title>SEA Generic · Feb: ~2.75M sessions</title></circle><circle class="pt" cx="224" cy="209.8" r="4.5" fill="#3b6fd4"><title>SEA Generic · Mar: ~2.65M sessions</title></circle><circle class="pt" cx="282" cy="214.3" r="4.5" fill="#3b6fd4"><title>SEA Generic · Apr: ~2.45M sessions</title></circle><circle class="pt" cx="340" cy="206.4" r="4.5" fill="#3b6fd4"><title>SEA Generic · May: ~2.80M sessions</title></circle><circle class="pt" cx="398" cy="211.4" r="4.5" fill="#3b6fd4"><title>SEA Generic · Jun: ~2.58M sessions</title></circle><circle class="pt" cx="456" cy="203.6" r="4.5" fill="#3b6fd4"><title>SEA Generic · Jul: ~2.92M sessions</title></circle><circle class="pt" cx="514" cy="208.2" r="4.5" fill="#3b6fd4"><title>SEA Generic · Aug: ~2.72M sessions</title></circle><circle class="pt" cx="572" cy="196.1" r="4.5" fill="#3b6fd4"><title>SEA Generic · Sep: ~3.25M sessions</title></circle><circle class="pt" cx="630" cy="191.1" r="4.5" fill="#3b6fd4"><title>SEA Generic · Oct: ~3.47M sessions</title></circle><circle class="pt" cx="688" cy="191.6" r="4.5" fill="#3b6fd4"><title>SEA Generic · Nov 26: ~3.45M sessions</title></circle><text class="dl" x="700" y="195.6">Generic 3.5M</text><polyline class="ln" stroke="#0a8a3f" points="50,256.6 108,255.8 166,256.9 224,256.2 282,256.6 340,257.3 398,258.1 456,256.2 514,258.3 572,257.6 630,256.0 688,257.3"/><circle class="pt" cx="50" cy="256.6" r="4.5" fill="#0a8a3f"><title>Display · Dec 25: ~0.59M sessions</title></circle><circle class="pt" cx="108" cy="255.8" r="4.5" fill="#0a8a3f"><title>Display · Jan: ~0.62M sessions</title></circle><circle class="pt" cx="166" cy="256.9" r="4.5" fill="#0a8a3f"><title>Display · Feb: ~0.57M sessions</title></circle><circle class="pt" cx="224" cy="256.2" r="4.5" fill="#0a8a3f"><title>Display · Mar: ~0.60M sessions</title></circle><circle class="pt" cx="282" cy="256.6" r="4.5" fill="#0a8a3f"><title>Display · Apr: ~0.59M sessions</title></circle><circle class="pt" cx="340" cy="257.3" r="4.5" fill="#0a8a3f"><title>Display · May: ~0.56M sessions</title></circle><circle class="pt" cx="398" cy="258.1" r="4.5" fill="#0a8a3f"><title>Display · Jun: ~0.53M sessions</title></circle><circle class="pt" cx="456" cy="256.2" r="4.5" fill="#0a8a3f"><title>Display · Jul: ~0.60M sessions</title></circle><circle class="pt" cx="514" cy="258.3" r="4.5" fill="#0a8a3f"><title>Display · Aug: ~0.52M sessions</title></circle><circle class="pt" cx="572" cy="257.6" r="4.5" fill="#0a8a3f"><title>Display · Sep: ~0.55M sessions</title></circle><circle class="pt" cx="630" cy="256.0" r="4.5" fill="#0a8a3f"><title>Display · Oct: ~0.61M sessions</title></circle><circle class="pt" cx="688" cy="257.3" r="4.5" fill="#0a8a3f"><title>Display · Nov 26: ~0.56M sessions</title></circle><text class="dl" x="700" y="261.3">Display 0.6M</text>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span style="margin:0 0 8px;">Share of sessions · Nov 2026</span>
+            <div class="share"><i style="flex:53; background:#e39a3b;" title="Shopping: ~53% of sessions (Nov 2026)"></i><i style="flex:33; background:#3b6fd4;" title="Generic: ~33% of sessions (Nov 2026)"></i><i style="flex:5; background:#0a8a3f;" title="Display: ~5% of sessions (Nov 2026)"></i><i style="flex:9; background:#c9d2cc;" title="Other: ~9% of sessions (Nov 2026)"></i></div>
+            <div class="share-lbl"><span><i class="sw" style="background:#e39a3b"></i>Shopping <b>53%</b></span><span><i class="sw" style="background:#3b6fd4"></i>Generic <b>33%</b></span><span><i class="sw" style="background:#0a8a3f"></i>Display <b>5%</b></span><span><i class="sw" style="background:#c9d2cc"></i>Other <b>9%</b></span></div>
+          </div>
+          <div class="stat g"><b>~91%</b><span>of sessions come from <strong>paid channels</strong> — Shopping, SEA Generic (classic text ads) and Display</span></div>
+          <div class="stat"><b>+2.8M</b><span>monthly sessions gained by Shopping since June — the main growth driver (SEA Generic: +0.9M, Display flat)</span></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.5em;">Monthly sessions, legacy domains, values approximated from Tableau. "Other" = remainder (SEO, direct, …). December 2026 omitted (month just started).</p>
+      <aside class="notes">
+        Sessions grew from ~6.9M to ~10.5M per month. Our traffic is mostly bought:
+        Google/Bing Shopping (~53%), classic SEA text ads on generic keywords
+        (~33%) and Display (~5%). Shopping drives the growth. For developers:
+        Shopping and SEA run on the marketing feeds and landing pages we build —
+        feed quality and landing-page conversion directly decide whether a click
+        pays off.
+      </aside>
+    </section>
+
+    <!-- 9b. Page types -->
+    <section>
+      <div class="eyebrow">12 · Page types</div>
+      <h2>Four page templates — the product page leads</h2>
+      <div class="ptypes">
+        <div class="ptype g">
+          <div class="pt-name">Product Page</div>
+          <div class="pt-desc">One product, all its offers from many merchants. Our biggest page type today.</div>
+          <div class="m">sessions / month<b>~5.6M</b></div><div class="mbar" style="width:100%"></div>
+          <div class="m">CVR<b>~0.73</b></div><div class="mbar a" style="width:100%"></div>
+        </div>
+        <div class="ptype">
+          <div class="pt-name">Query Page</div>
+          <div class="pt-desc">Results for a generic search, e.g. "Smartphones günstig". The classic WL entry.</div>
+          <div class="m">sessions / month<b>~4.0M</b></div><div class="mbar" style="width:71%"></div>
+          <div class="m">CVR<b>~0.60</b></div><div class="mbar a" style="width:82%"></div>
+        </div>
+        <div class="ptype">
+          <div class="pt-name">Category Page</div>
+          <div class="pt-desc">Browsing a category tree. Small in traffic, CVR rising.</div>
+          <div class="m">sessions / month<b>&lt;0.1M</b></div><div class="mbar" style="width:1%"></div>
+          <div class="m">CVR<b>~0.50</b></div><div class="mbar a" style="width:68%"></div>
+        </div>
+        <div class="ptype">
+          <div class="pt-name">Other</div>
+          <div class="pt-desc">Index pages, content and everything else.</div>
+          <div class="m">sessions / month<b>~0.3M</b></div><div class="mbar" style="width:5%"></div>
+          <div class="m">CVR<b>~0.15</b></div><div class="mbar a" style="width:21%"></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.8em;">Sessions: Sept 2026 · CVR: recent months · legacy domains. The product page has led on both measures for most of the year — the shift <em>toward product orientation</em> is visible in the data.</p>
+      <aside class="notes">
+        Product pages bring the most traffic and convert best (~73%). Query pages
+        are the historic core and still big. Category and other pages are small.
+        Performance and quality work on the product page has the biggest leverage.
+      </aside>
+    </section>
+
+    <!-- 9c. Seasons -->
+    <section>
+      <div class="eyebrow amber">13 · Seasonality</div>
+      <h2>The seasons that matter</h2>
+      <div class="cal"><div></div><div class="mh">Jan</div><div class="mh">Feb</div><div class="mh">Mar</div><div class="mh">Apr</div><div class="mh">May</div><div class="mh">Jun</div><div class="mh">Jul</div><div class="mh">Aug</div><div class="mh">Sep</div><div class="mh">Oct</div><div class="mh">Nov</div><div class="mh">Dec</div><div class="rl" style="grid-row:2; grid-column:1;">All brands<span>retail calendar</span></div><div class="ev" style="grid-row:2; grid-column:2 / 3;" title="January sales">Sales</div><div class="ev" style="grid-row:2; grid-column:7 / 9;" title="Summer sales">Summer sales</div><div class="ev pk" style="grid-row:2; grid-column:12 / 13;" title="Black Friday · Cyber Week">Black Friday</div><div class="ev pk" style="grid-row:2; grid-column:13 / 14;" title="Christmas">Christmas</div><div class="rl" style="grid-row:3; grid-column:1;">Electronics<span>electronicaganga, general</span></div><div class="ev" style="grid-row:3; grid-column:8 / 9;" title="Prime Day">Prime Day</div><div class="ev" style="grid-row:3; grid-column:9 / 11;" title="Back to school">Back to school</div><div class="ev pk" style="grid-row:3; grid-column:12 / 14;" title="Gifts · deals peak">Gifts · deals peak</div><div class="rl" style="grid-row:4; grid-column:1;">Home &amp; garden<span>lamaison, todojardincasa</span></div><div class="ev pk" style="grid-row:4; grid-column:4 / 8;" title="Garden season">Garden season</div><div class="ev" style="grid-row:4; grid-column:11 / 13;" title="Winterize">Winterize</div><div class="rl" style="grid-row:5; grid-column:1;">Fashion<span>purefashion, Ladenzeile</span></div><div class="ev" style="grid-row:5; grid-column:2 / 3;" title="Sales">Sales</div><div class="ev" style="grid-row:5; grid-column:4 / 6;" title="Spring collection">Spring collection</div><div class="ev" style="grid-row:5; grid-column:8 / 9;" title="Sales">Sales</div><div class="ev" style="grid-row:5; grid-column:10 / 12;" title="Autumn / winter">Autumn / winter</div><div class="rl" style="grid-row:6; grid-column:1;">Auto parts<span>kfzteile</span></div><div class="ev pk" style="grid-row:6; grid-column:4 / 6;" title="Summer tyres">Summer tyres</div><div class="ev pk" style="grid-row:6; grid-column:11 / 13;" title="Winter tyres">Winter tyres</div><div class="rl" style="grid-row:7; grid-column:1;">Groceries<span>meilleur-prix-epicerie</span></div><div class="ev" style="grid-row:7; grid-column:5 / 6;" title="Easter">Easter</div><div class="ev pk" style="grid-row:7; grid-column:12 / 14;" title="Festive season">Festive season</div></div>
+      <div class="shift" style="margin-top:1em;"><strong>Q4 is our most important quarter</strong> — Black Friday and Christmas drive the peak (Nov 2026: record month with ~10.5M sessions). Feeds, campaigns and new domains should be ready <em>before</em> autumn.</div>
+      <aside class="notes">
+        The retail calendar sets our rhythm. Peaks for everyone: Black Friday /
+        Cyber Week and Christmas; January and summer sales (soldes, rebajas,
+        saldi) matter especially in FR, ES and IT. On top, each vertical has its
+        own season: garden in spring, tyre changes in spring and autumn, fashion
+        collections. Plan launches and big changes so they don't collide with the
+        peaks.
+      </aside>
+    </section>
+
+    <!-- 9b. Segments: Whitelabels vs idealo -->
+    <section>
+      <div class="eyebrow amber">14 · The bigger picture</div>
+      <h2>Three segments — how big are the Whitelabels? <span style="color:var(--muted); font-weight:500;">(2025)</span></h2>
+      <div class="chart">
+        <div class="legend">
+          <span><i class="sw g"></i> Lead-ins (visits in)</span>
+          <span><i class="sw a"></i> Clickouts (sent to merchants)</span>
+          <span>· full year 2025 · 8 legacy brands</span>
+        </div>
+        <div class="bars">
+          <div class="row">
+            <div class="lbl">Whitelabels<span class="cc">8 brands</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:5.9%"><span class="v">73.9M</span></div>
+              <div class="bar a" style="width:3.6%"><span class="v">45.7M</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="lbl">idealo international<span class="cc">🇮🇹🇫🇷🇪🇸🇬🇧🇦🇹</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:23.9%"><span class="v">301.5M</span></div>
+              <div class="bar a" style="width:10.4%"><span class="v">131.2M</span></div>
+            </div>
+          </div>
+          <div class="row hi">
+            <div class="lbl">idealo.de<span class="cc">🇩🇪 the core</span></div>
+            <div class="stack">
+              <div class="bar g" style="width:88.0%"><span class="v">1,108M</span></div>
+              <div class="bar a" style="width:50.1%"><span class="v">630.4M</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.9em;"><strong>Full year 2025, lead-ins</strong> (a different metric than the sessions shown before). Across all idealo, the Whitelabels are a <strong>~5–6% segment</strong> by clickouts — a small but efficient add-on next to the German core. <em>idealo.de dwarfs everything.</em></p>
+      <aside class="notes">
+        Honest framing: the Whitelabels are ~5–6% of total idealo volume. Not
+        small vs. the international sites alone (~25–35%), but idealo.de is the
+        business. The story is efficiency: a ~10-person team drives this.
+      </aside>
+    </section>
+
+    <!-- 9d. Competitors -->
+    <section>
+      <div class="eyebrow">15 · The market</div>
+      <h2>Who we compete with in Europe</h2>
+      <div class="glob"><span class="btag">Everywhere</span>
+        <span class="chip">Google Shopping &amp; CSS partners</span><span class="chip">Amazon — the default start of product search</span><span class="chip">AI assistants (ChatGPT, Gemini, …)</span><span class="chip">merchants bidding on the same keywords</span>
+      </div>
+      <div class="mk">
+        <div class="box"><h3>🇩🇪🇦🇹 Germany &amp; Austria</h3><div class="chips"><span class="chip">Geizhals</span><span class="chip">billiger.de</span><span class="chip">Check24</span><span class="chip">guenstiger.de</span></div></div>
+        <div class="box"><h3>🇫🇷 France</h3><div class="chips"><span class="chip">Kelkoo</span><span class="chip">LeDénicheur</span></div></div>
+        <div class="box"><h3>🇪🇸 Spain</h3><div class="chips"><span class="chip">Kelkoo</span></div></div>
+        <div class="box"><h3>🇮🇹 Italy</h3><div class="chips"><span class="chip">Trovaprezzi</span><span class="chip">Kelkoo</span></div></div>
+        <div class="box"><h3>🇬🇧🇮🇪 UK &amp; Ireland</h3><div class="chips"><span class="chip">PriceRunner</span><span class="chip">PriceSpy</span></div></div>
+        <div class="box"><h3>🇨🇭 Switzerland</h3><div class="chips"><span class="chip">Toppreise</span><span class="chip">Comparis</span></div></div>
+      </div>
+      <p class="note" style="margin-top:0.8em;">For our model the real competition is in the <strong>ad auction</strong>: everyone bidding on the same keywords and Shopping slots drives up our cost per click.</p>
+      <aside class="notes">
+        Classic price-comparison competitors differ per market: Geizhals,
+        billiger.de and Check24 in DACH, Kelkoo and LeDénicheur in France,
+        Trovaprezzi in Italy, PriceRunner and PriceSpy in the UK, Toppreise in
+        Switzerland. But the bigger forces are pan-European: Google Shopping with
+        its CSS partners, Amazon as the place many people start product searches,
+        and increasingly AI assistants. Because we buy traffic, every bidder on our
+        keywords is a competitor — they set our cost per click.
+      </aside>
+    </section>
+
+    <!-- 10. Team -->
+    <section>
+      <div class="eyebrow">16 · The people</div>
+      <h2>Who's behind it — a small team</h2>
+      <div class="team">
+        <div class="member">
+          <img class="photo" src="assets/team/RaikLasner.jpeg" alt="Raik Lasner">
+          <div class="name">Raik Lasner</div><div class="role">Product Owner · Team Lead</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/francois-xavier-thiebaud.webp" alt="François Xavier Thiébaud">
+          <div class="name">François X. Thiébaud</div><div class="role">Head of Whitelabels</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/Steven Ladewig.png" alt="Steven Ladewig">
+          <div class="name">Steven Ladewig</div><div class="role">Developer</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/MartenLosansky.jpeg" alt="Marten Losansky">
+          <div class="name">Marten Losansky</div><div class="role">Developer</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/OlehTsymaienko.png" alt="Oleh Tsymaienko">
+          <div class="name">Oleh Tsymaienko</div><div class="role">Developer</div>
+        </div>
+        <div class="member" style="border:2px solid var(--amber); background:var(--amber-soft); position:relative;">
+          <span style="position:absolute; top:8px; right:10px; font-family:'IBM Plex Mono',monospace; font-size:0.34em; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; background:var(--amber); color:#fff; padding:2px 7px; border-radius:999px;">welcome</span>
+          <img class="photo" src="assets/team/Anirudh.jpeg" alt="Anirudh">
+          <div class="name">Anirudh</div><div class="role">Developer · new</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/veronicabahr.webp" alt="Veronica Bahr">
+          <div class="name">Veronica Bahr</div><div class="role">Content</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/emelinenatter.avif" alt="Emeline Natter">
+          <div class="name">Emeline Natter</div><div class="role">Content</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/janachtermann.png" alt="Jan Achtermann">
+          <div class="name">Jan Achtermann</div><div class="role">SEO</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/CarloBöhm.jpeg" alt="Carlo Böhm">
+          <div class="name">Carlo Böhm</div><div class="role">Display</div>
+        </div>
+        <div class="member">
+          <img class="photo" src="assets/team/jorgebravocastrejon.jpg" alt="Jorge Bravo Castrejón">
+          <div class="name">Jorge Bravo Castrejón</div><div class="role">SEA</div>
+        </div>
+        <div class="member" style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--green-soft); border-color:#cfe8d8;">
+          <div class="name" style="font-size:0.72em; color:var(--green-dark);">Small team</div>
+          <div class="role" style="margin-top:6px;">focused · pragmatic · fast</div>
+        </div>
+      </div>
+      <aside class="notes">
+        A deliberately small team — and Anirudh, welcome aboard! That's why we work focused, pragmatic and fast.
+      </aside>
+    </section>
+
+    <!-- 11. AI -->
+    <section>
+      <div class="eyebrow">17 · Focus 1 of 2 · AI Transformation</div>
+      <h2>The challenge: more domains, same small team</h2>
+      <div class="scale">
+        <div>
+          <div class="gap">
+            <div class="col"><b>8</b><i style="height:75px"></i><span>2025</span></div>
+            <div class="col"><b>12</b><i style="height:113px"></i><span>today</span></div>
+            <div class="col f"><b>16</b><i style="height:150px"></i><span>mid 2027</span></div>
+            <div class="col" style="opacity:0.75;"><b>~10</b><i style="height:94px; background:var(--line);"></i><span>people</span></div>
+          </div>
+          <p class="note" style="margin-top:0.8em;">Domains double — the team doesn't. Every new domain has to cost us <em>less effort</em> than the last one.</p>
+        </div>
+        <div class="levers">
+          <div class="lever"><b>MCP — AI plugged into our tools</b>AI assistants work directly in Jira &amp; Confluence via MCP: e.g. turning feature wishes into refined WL tickets.</div>
+          <div class="lever"><b>One template, many brands</b>New domains are built from a shared template — logo, colours, categories and language vary, the rest is reused.</div>
+          <div class="lever"><b>Configure instead of code</b>Index-page parts (top shops, manufacturers, category showcases) are configurable via AiCon.</div>
+          <div class="lever"><b>Content at scale</b>AI-assisted content and formats, so each new market doesn't start from zero.</div>
+        </div>
+      </div>
+      <aside class="notes">
+        This is the core challenge of the next two years: we go from 8 to 16
+        domains with roughly the same team. That only works if AI becomes part of
+        how we work — MCP lets AI act directly in our tools instead of us copying
+        things around. Goal: systems more automated, leaner to operate, AI-ready.
+      </aside>
+    </section>
+
+    <!-- 12. Growth -->
+    <section>
+      <div class="eyebrow amber">18 · Focus 2 of 2</div>
+      <h2>Growth &amp; Expansion</h2>
+      <div class="grow">
+        <div class="gnum"><b>12</b><span>today</span></div>
+        <div class="track"></div>
+        <div class="gnum future"><b>16</b><span>target · mid 2027</span></div>
+      </div>
+      <p class="note" style="margin:0 0 0.7em;">Next in the pipeline — new verticals and <strong>new markets</strong>:</p>
+      <div class="pipe">
+        <div class="pcard"><img src="assets/brands/ladenzeile.webp" alt="Ladenzeile.de prototype"><div class="cap"><b>ladenzeile.de</b><span>🇩🇪 fashion, home &amp; tech</span><br><span class="kind">theme ready</span></div></div>
+        <div class="pcard"><div class="ph">🛍️</div><div class="cap"><b>shopalike.fr</b><span>🇫🇷 French sister of Ladenzeile</span><br><span class="kind">reactivation</span></div></div>
+        <div class="pcard"><div class="ph">🇮🇪</div><div class="cap"><b>pricefinder.ie</b><span>Ireland · general</span><br><span class="kind">new market</span></div></div>
+        <div class="pcard"><div class="ph">🇨🇭</div><div class="cap"><b>auspreiser.ch</b><span>Switzerland · general</span><br><span class="kind">new market</span></div></div>
+      </div>
+      <aside class="notes">
+        Four new domains are already live. Next: Ladenzeile and Shopalike, then
+        pricefinder.ie and auspreiser.ch — our first markets where idealo itself
+        isn't present. Goal remains to double the 2025 portfolio by mid 2027.
+      </aside>
+    </section>
+
+    <!-- 13. New formats -->
+    <section>
+      <div class="eyebrow">19 · Beyond the query page</div>
+      <h2>New formats — planned for preis.de</h2>
+      <div class="cols">
+        <div class="proto"><img src="assets/formats/scrollytelling.webp" alt="Scrollytelling draft" style="height:250px;"><div class="cap"><b>Scrollytelling</b><span>Guides &amp; product stories told while scrolling — ending in the best price.</span></div></div>
+        <div class="proto"><img src="assets/formats/produktvergleich.webp" alt="Product comparison draft" style="height:250px;"><div class="cap"><b>Product comparison</b><span>A product vs. its variants and similar models, with the key differences.</span></div></div>
+      </div>
+      <p class="note" style="margin-top:0.9em;">Drafts, shown here in the auspreiser.de look — planned under the <strong>preis.de</strong> brand. Part of the shift <em>toward stronger product orientation</em>.</p>
+      <aside class="notes">
+        Two drafts, planned for the preis.de brand (mock-ups use the auspreiser.de look): scrollytelling (e.g. "winterize your garden",
+        Huawei Watch GT 5 Pro story) and a product comparison page. Both move us
+        from pure query pages toward product-centric content.
+      </aside>
+    </section>
+
+    <!-- 13b. Dev takeaways -->
+    <section>
+      <div class="eyebrow">20 · For you as a developer</div>
+      <h2>What this means for your work</h2>
+      <div class="take">
+        <div class="lever"><b>auspreiser.de is the reference</b>Half of our traffic. New domains reuse the auspreiser-like schema and a shared template.</div>
+        <div class="lever"><b>Mobile first</b>3 of 4 sessions are on a phone. Test on mobile first and keep pages fast.</div>
+        <div class="lever"><b>Product page = biggest lever</b>Most sessions, best conversion. Changes there have the largest impact.</div>
+        <div class="lever"><b>Feeds &amp; landing pages pay for traffic</b>~91% of sessions are paid (Shopping, SEA, Display). Feed quality and conversion decide if a click pays off.</div>
+        <div class="lever"><b>Clickouts are revenue</b>Every change should keep the path to the merchant short. Tracking must be correct.</div>
+        <div class="lever"><b>Built to scale</b>12 → 16 domains with the same team. Configure instead of code, reuse, automate with AI.</div>
+      </div>
+      <aside class="notes">
+        Six things to take away as a developer. If you remember only one: a
+        mobile user landing on a product page and clicking out to a merchant —
+        that is the core path of our business.
+      </aside>
+    </section>
+
+    <!-- 13. Mottos -->
+    <section>
+      <div class="eyebrow">21 · The mindset</div>
+      <h2>Two mottos to remember</h2>
+      <div class="mottos">
+        <div class="motto">
+          <img src="assets/misc/cashcow.webp" alt="cash cow in a field">
+          <div class="q">"Better be a cash cow than a poor dog."</div>
+          <div class="s">We don't have to be the most glamorous product — we create sustainable value, efficiently.</div>
+        </div>
+        <div class="motto">
+          <img src="assets/misc/Good enough to move, smart enough to improve.jpg" alt="paper jet">
+          <div class="q">"Good enough to move, smart enough to improve."</div>
+          <div class="s">Stay small, agile and lightweight: decide fast, test fast, adapt fast.</div>
+        </div>
+      </div>
+      <aside class="notes">
+        These two lines capture the mindset: be a reliable cash cow, and ship fast
+        while staying smart enough to keep improving. Welcome aboard.
+      </aside>
+    </section>
+
+    <!-- Appendix: Glossary -->
+    <section>
+      <div class="eyebrow">22 · Appendix</div>
+      <h2>Glossary</h2>
+      <div class="gloss"><div class="gcol"><h3>Business &amp; brands</h3><dl><dt>Whitelabel (WL)</dt><dd>Alternative price-comparison brand run by idealo via Panther Holding, using idealo's offers.</dd><dt>Legacy domains</dt><dd>The 8 WL brands live before 2026 — what Tableau data currently covers.</dd><dt>auspreiser-like</dt><dd>The shared page schema/theme of the general brands, based on auspreiser.de.</dd><dt>Merchant</dt><dd>Online shop that lists offers at idealo and pays per click.</dd><dt>EAN</dt><dd>Product barcode number — the key for matching offers to one product.</dd><dt>AiCon</dt><dd>Tool to configure parts of WL index pages (top shops, manufacturers, category showcases).</dd><dt>MCP</dt><dd>Model Context Protocol — connects AI assistants directly to tools like Jira and Confluence.</dd></dl></div><div class="gcol"><h3>Traffic &amp; marketing</h3><dl><dt>SEA / SEM</dt><dd>Paid search ads on Google &amp; Bing — text ads (Generic) and Shopping.</dd><dt>SEA Generic</dt><dd>Classic text ads on (long-tail) keywords.</dd><dt>Shopping</dt><dd>Google/Bing product ads with image &amp; price, built from our product feeds.</dd><dt>CSS</dt><dd>Comparison Shopping Service — partners that place Shopping ads in the EU.</dd><dt>Display</dt><dd>Banner/visual ads on third-party sites.</dd><dt>Head term / long tail</dt><dd>Popular, expensive keyword vs. cheap, specific keyword combination.</dd><dt>Marketing feed</dt><dd>Product data we send to ad platforms (title, price, image, EAN).</dd></dl></div><div class="gcol"><h3>Pages &amp; metrics</h3><dl><dt>Query page</dt><dd>Results for a generic search, e.g. "Smartphones günstig".</dd><dt>Product page</dt><dd>One product with all its offers — our biggest page type.</dd><dt>Category page</dt><dd>Browsing a category tree.</dd><dt>Session</dt><dd>One visit to one of our sites.</dd><dt>Lead-in</dt><dd>Incoming visit as counted in idealo reporting (used for 2025 totals).</dd><dt>Clickout</dt><dd>A user clicks an offer and leaves for the merchant — this is how we earn.</dd><dt>CVR / CPC</dt><dd>Clickouts per session · cost (or price) per click.</dd></dl></div></div>
+      <aside class="notes">
+        Reference slide — the terms you'll hear in your first weeks. Keep it open
+        while reading Tableau dashboards and Jira tickets.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<div class="foot">The Whitelabels · Onboarding</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    width: 1280,
+    height: 720,
+    margin: 0.055,
+    plugins: [ RevealNotes ]
+  });
+</script>
+</body>
+</html>
