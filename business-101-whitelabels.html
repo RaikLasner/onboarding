@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business 101 — The Whitelabels</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#0d3b24; --green:#0a8a3f; --leaf:#5fd08b; --mint:#eaf5ee; --mint2:#d5ecdd;
+      --ink:#102018; --mute:#5d6d64; --line:#dde7e0; --amber:#f2a43a; --amber-soft:#fdf1de;
+      --red:#d9473b; --red-soft:#fbe7e5; --white:#fff;
+    }
+    .reveal{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);font-size:26px;}
+    .reveal .slides{text-align:left;}
+    .reveal .slides section{padding:0;}
+    .reveal h1,.reveal h2,.reveal h3{font-family:"Bricolage Grotesque",sans-serif;text-transform:none;color:inherit;margin:0;letter-spacing:-0.025em;}
+    .reveal p{margin:0;line-height:1.45;}
+    .reveal ul{margin:0;}
+    .page{height:720px;box-sizing:border-box;padding:104px 72px 48px;display:flex;flex-direction:column;justify-content:center;gap:34px;}
+    .page.top{justify-content:flex-start;padding-top:118px;}
+
+    /* headline system */
+    .hl{font-size:56px;font-weight:700;line-height:1.02;max-width:20ch;}
+    .hl.xl{font-size:76px;max-width:16ch;}
+    .hl.md{font-size:46px;max-width:24ch;}
+    .sub{font-size:23px;color:var(--mute);max-width:52ch;line-height:1.45;}
+    .q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;}
+
+    /* feature row — website style */
+    .feat{display:grid;gap:36px;}
+    .feat.c2{grid-template-columns:repeat(2,1fr);} .feat.c3{grid-template-columns:repeat(3,1fr);} .feat.c4{grid-template-columns:repeat(4,1fr);}
+    .feat > div{border-top:3px solid var(--green);padding-top:14px;}
+    .feat > div.a{border-top-color:var(--amber);}
+    .feat > div.r{border-top-color:var(--red);}
+    .feat > div.o{border-top-color:var(--line);}
+    .feat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:700;line-height:1.15;margin-bottom:6px;}
+    .feat span{display:block;font-size:18px;color:var(--mute);line-height:1.4;}
+    .feat.lg b{font-size:30px;}
+
+    .pull{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:28px;line-height:1.2;color:var(--green);max-width:40ch;}
+    .pull.a{color:#b86d0e;}
+    .small{font-size:17px;color:var(--mute);max-width:70ch;}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    .split.w{grid-template-columns:1.15fr 1fr;}
+    .split.n{grid-template-columns:0.9fr 1.1fr;}
+
+    /* fixed site nav */
+    #site-nav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:40;font-family:"Instrument Sans",sans-serif;font-size:14px;transition:color .3s;}
+    #site-nav .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;}
+    #site-nav .logo i{width:22px;height:22px;border-radius:6px;background:var(--green);display:inline-block;position:relative;}
+    #site-nav .logo i::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:12px;border-radius:2px;background:#fff;box-shadow:7px 0 0 rgba(255,255,255,.55);}
+    #site-nav nav{display:flex;gap:4px;}
+    #site-nav button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;color:var(--mute);font-weight:500;}
+    #site-nav button:hover{background:var(--mint);color:var(--ink);}
+    #site-nav button:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+    #site-nav button.on{background:var(--ink);color:#fff;}
+    #site-nav.dark .logo{color:#fff;}
+    #site-nav.dark button{color:rgba(255,255,255,.7);}
+    #site-nav.dark button:hover{background:rgba(255,255,255,.12);color:#fff;}
+    #site-nav.dark button.on{background:#fff;color:var(--forest);}
+    .reveal .slide-number{background:transparent;color:var(--mute);font-family:"Instrument Sans";font-size:13px;left:28px;right:auto;bottom:16px;}
+    .reveal .controls{color:var(--green);}
+
+    /* dark chapter hero */
+    .dark{color:#fff;}
+    .chapter .page{justify-content:flex-end;padding-bottom:72px;gap:26px;}
+    .chapter .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:200px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.22);position:absolute;right:64px;top:120px;}
+    .chapter .hl{font-size:72px;max-width:15ch;color:#fff;}
+    .chapter .answer{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:30px;color:var(--leaf);max-width:32ch;}
+    .chapter .answer small{display:block;font-family:"Instrument Sans";font-size:16px;color:rgba(255,255,255,.55);margin-bottom:6px;font-weight:500;}
+    .chapter .inside{display:flex;gap:10px;flex-wrap:wrap;}
+    .chapter .inside span{font-size:16px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);}
+
+    /* cover */
+    .cover .page{justify-content:center;gap:28px;}
+    .cover .hl{font-size:120px;line-height:.92;color:#fff;max-width:none;letter-spacing:-0.04em;}
+    .cover .sub{color:rgba(255,255,255,.75);font-size:24px;}
+    .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:620px;position:relative;margin-top:12px;}
+    .mini .col{border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);height:150px;padding:10px;box-sizing:border-box;}
+    .mini .col em{font-style:normal;font-size:13px;color:rgba(255,255,255,.6);display:block;margin-bottom:8px;}
+    .mini .ghost{height:26px;border-radius:7px;background:rgba(255,255,255,.1);margin-bottom:7px;}
+    .mini .mover{position:absolute;left:10px;top:38px;width:135px;height:46px;border-radius:9px;background:#fff;color:var(--forest);font-weight:600;font-size:13px;padding:7px 10px;box-sizing:border-box;box-shadow:0 10px 24px rgba(0,0,0,.25);}
+    .mini .mover small{display:block;color:var(--green);font-size:11px;}
+    .present .mini .mover{animation:travel 5.5s cubic-bezier(.6,0,.25,1) .6s infinite;}
+    @keyframes travel{0%,14%{transform:translateX(0)}28%,42%{transform:translateX(158px)}56%,70%{transform:translateX(316px)}84%,100%{transform:translateX(474px)}}
+
+    /* cadence ladder */
+    .ladder{display:grid;gap:14px;}
+    .ladder .rw{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center;}
+    .ladder .fq{font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;color:var(--mute);text-align:right;}
+    .ladder .ms{display:flex;gap:12px;flex-wrap:wrap;}
+    .mt{background:var(--mint);border-radius:14px;padding:11px 18px;}
+    .mt b{font-family:"Bricolage Grotesque";font-size:21px;display:block;}
+    .mt span{font-size:15px;color:var(--mute);}
+    .mt.a{background:var(--amber-soft);}
+    .mt.g{background:var(--green);color:#fff;} .mt.g span{color:rgba(255,255,255,.8);}
+
+    /* metro line */
+    .metro{position:relative;padding-top:4px;}
+    .metro .lbl{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;margin-bottom:14px;}
+    .metro .lbl span{font-family:"Instrument Sans";font-weight:400;color:var(--mute);font-size:16px;margin-left:8px;}
+    .metro .ln{display:flex;position:relative;}
+    .metro .ln::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:4px;background:var(--mint2);border-radius:2px;}
+    .metro .st{flex:1;position:relative;padding-top:30px;font-size:15px;line-height:1.25;color:var(--ink);padding-right:8px;}
+    .metro .st::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--green);box-sizing:border-box;}
+    .metro .st.end::before{background:var(--green);}
+    .metro .st.end{font-weight:600;color:var(--green);}
+    .metro.b .st::before{border-color:var(--amber);} .metro.b .st.end::before{background:var(--amber);border-color:var(--amber);} .metro.b .st.end{color:#b86d0e;}
+
+    /* streams merge */
+    .streams{display:grid;grid-template-columns:1.55fr 56px 1fr;align-items:center;gap:0;}
+    .streams .in{display:grid;gap:18px;}
+    .chainx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;}
+    .chainx i{font-style:normal;color:var(--amber);font-weight:700;}
+    .chainx span{background:var(--mint);padding:6px 11px;border-radius:999px;white-space:nowrap;}
+    .chainx .h{font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;background:none;padding:0;width:100%;}
+    .merge{height:150px;position:relative;}
+    .merge::before,.merge::after{content:"";position:absolute;left:0;right:10px;height:50%;border:3px solid var(--amber);}
+    .merge::before{top:0;border-left:0;border-bottom:0;border-top-right-radius:30px;}
+    .merge::after{bottom:0;border-left:0;border-top:0;border-bottom-right-radius:30px;}
+    .out{display:grid;gap:10px;}
+    .out div{background:var(--green);color:#fff;border-radius:14px;padding:12px 18px;font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;}
+    .out div:nth-child(1){background:var(--forest);} .out div:nth-child(4){background:var(--leaf);color:var(--forest);}
+
+    /* kanban board */
+    .board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .bc{background:#f4f8f5;border-radius:16px;padding:12px;min-height:270px;}
+    .bc h4{margin:0 0 10px;font-family:"Bricolage Grotesque";font-size:17px;display:flex;flex-direction:column;color:var(--ink);line-height:1.15;min-height:38px;}
+    .bc h4 small{font-family:"Instrument Sans";font-weight:500;color:var(--mute);font-size:13px;}
+    .bc.red{background:var(--red-soft);} .bc.red h4,.bc.red h4 small{color:var(--red);}
+    .tk{background:#fff;border-radius:9px;padding:9px 10px;font-size:14px;margin-bottom:8px;box-shadow:0 1px 0 var(--line);}
+    .tk.p{border-left:4px solid var(--green);}
+    .tk small{color:var(--mute);display:block;font-size:11px;}
+
+    /* big steps (true sequences) */
+    .seq{display:grid;gap:22px;}
+    .seq.h{grid-template-columns:repeat(var(--n),1fr);gap:26px;}
+    .seq .s{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;}
+    .seq.h .s{grid-template-columns:1fr;gap:12px;}
+    .seq .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:48px;line-height:.9;color:var(--green);}
+    .seq b{font-family:"Bricolage Grotesque";font-size:23px;display:block;line-height:1.15;}
+    .seq span{font-size:17px;color:var(--mute);display:block;margin-top:4px;line-height:1.4;}
+
+    .callout{background:var(--forest);color:#fff;border-radius:22px;padding:28px 30px;}
+    .callout .q{font-size:30px;line-height:1.1;margin-bottom:12px;}
+    .callout p{color:rgba(255,255,255,.78);font-size:18px;}
+    .callout.mint{background:var(--mint);color:var(--ink);} .callout.mint p{color:var(--mute);}
+    .callout.amb{background:var(--amber-soft);color:var(--ink);} .callout.amb p{color:var(--mute);}
+    .callout.red{background:var(--red-soft);color:var(--ink);} .callout.red .q{color:var(--red);} .callout.red p{color:var(--ink);}
+    .callout ul{padding-left:1.1em;font-size:18px;line-height:1.5;}
+    .callout.dark-l li{color:rgba(255,255,255,.85);}
+
+    /* big words list */
+    .words{display:flex;flex-direction:column;gap:2px;}
+    .words div{font-family:"Bricolage Grotesque";font-weight:700;font-size:40px;line-height:1.2;color:var(--ink);display:flex;align-items:baseline;gap:18px;}
+    .words div span{font-family:"Instrument Sans";font-weight:400;font-size:18px;color:var(--mute);}
+    .words div.g{color:var(--green);}
+
+    /* RICE */
+    .rice{display:flex;align-items:flex-start;gap:20px;}
+    .rice .t{text-align:center;width:180px;}
+    .rice .t b{font-family:"Bricolage Grotesque";font-weight:800;font-size:110px;line-height:1;color:var(--green);display:block;}
+    .rice .t.e b{color:var(--amber);}
+    .rice .t strong{display:block;font-size:22px;font-family:"Bricolage Grotesque";}
+    .rice .t span{font-size:15px;color:var(--mute);display:block;line-height:1.35;margin-top:4px;}
+    .rice .op{font-family:"Bricolage Grotesque";font-size:60px;color:var(--line);font-weight:700;padding-top:22px;}
+    .rice .div{display:flex;flex-direction:column;align-items:center;}
+
+    /* question list */
+    .qs{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;}
+    .qs div{font-family:"Bricolage Grotesque";font-weight:500;font-size:25px;line-height:1.2;padding-left:30px;position:relative;}
+    .qs div::before{content:"?";position:absolute;left:0;top:0;color:var(--green);font-weight:800;}
+    .qs div.a::before{color:var(--amber);}
+
+    /* lifecycle track */
+    .track{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+    .track .st{background:#f4f8f5;border-radius:12px;padding:14px 12px;min-height:96px;}
+    .track .st b{font-family:"Bricolage Grotesque";font-size:20px;display:block;}
+    .track .st span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:5px;}
+    .track .st.d{background:var(--green);color:#fff;} .track .st.d span{color:rgba(255,255,255,.8);}
+    .owners{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;font-size:14px;font-weight:600;}
+    .owners div{border-top:3px solid var(--line);padding-top:6px;color:var(--mute);}
+    .owners .dv{grid-column:3 / 7;border-top-color:var(--green);color:var(--green);}
+    .owners .po{grid-column:7;border-top-color:var(--amber);color:#b86d0e;}
+
+    /* checks */
+    .checks{display:grid;gap:10px;}
+    .checks div{font-size:19px;padding-left:34px;position:relative;line-height:1.35;}
+    .checks div::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--green);}
+    .checks div::after{content:"";position:absolute;left:7px;top:8px;width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+    .checks.x div::before{background:var(--amber);}
+    .checks.x div::after{border:none;width:10px;height:2.5px;background:#fff;transform:none;left:6px;top:13px;}
+
+    /* chat mock */
+    .chat{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(13,59,36,.10);display:grid;grid-template-columns:230px 1fr;height:330px;}
+    .chat .side{background:var(--forest);color:#fff;padding:18px 14px;font-size:15px;}
+    .chat .side .ws{font-family:"Bricolage Grotesque";font-weight:700;font-size:17px;margin-bottom:14px;}
+    .chat .side div.c{padding:6px 10px;border-radius:8px;color:rgba(255,255,255,.75);margin-bottom:2px;}
+    .chat .side div.c.on{background:rgba(255,255,255,.14);color:#fff;}
+    .chat .side div.c small{display:block;font-size:11px;color:rgba(255,255,255,.45);}
+    .chat .side .sep{font-size:11px;color:rgba(255,255,255,.45);margin:10px 10px 4px;}
+    .chat .main{padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:15px;}
+    .msg{display:grid;grid-template-columns:34px 1fr;gap:10px;}
+    .msg .av{width:34px;height:34px;border-radius:9px;background:var(--mint2);}
+    .msg .av.a{background:var(--amber);} .msg .av.r{background:var(--red);}
+    .msg b{font-size:14px;} .msg p{font-size:15px;line-height:1.35;}
+    .msg .alert{color:var(--red);font-weight:700;}
+    .msg .th{font-size:12px;color:var(--green);font-weight:600;margin-top:3px;}
+
+    /* jira mock */
+    .jira{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 20px 50px rgba(13,59,36,.10);font-size:15px;}
+    .jira .key{color:var(--mute);font-size:13px;}
+    .jira .ttl{font-family:"Bricolage Grotesque";font-weight:700;font-size:21px;margin:2px 0 12px;}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .tag{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#f4f8f5;}
+    .tag.r{background:var(--red-soft);color:var(--red);} .tag.a{background:var(--amber-soft);color:#b86d0e;} .tag.g{background:var(--mint);color:var(--green);}
+    .cm{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;display:grid;grid-template-columns:28px 1fr;gap:10px;}
+    .cm .av{width:28px;height:28px;border-radius:50%;background:var(--mint2);}
+    .cm p{font-size:14px;color:var(--ink);} .cm p small{color:var(--mute);display:block;}
+
+    /* staircase */
+    .stairs{display:grid;gap:8px;}
+    .stairs .sr{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:20px;}
+    .stairs .who{font-size:16px;color:var(--mute);text-align:right;}
+    .stairs .bar{border-radius:12px;padding:11px 18px;font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;background:var(--mint);}
+    .stairs .sr:nth-child(1) .bar{width:40%;background:#f4f8f5;}
+    .stairs .sr:nth-child(2) .bar{width:52%;background:#eef6f1;}
+    .stairs .sr:nth-child(3) .bar{width:64%;background:var(--mint);}
+    .stairs .sr:nth-child(4) .bar{width:76%;background:var(--mint2);}
+    .stairs .sr:nth-child(5) .bar{width:88%;background:var(--leaf);}
+    .stairs .sr:nth-child(6) .bar{width:100%;background:var(--green);color:#fff;}
+
+    /* severity scale */
+    .sev{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:22px;overflow:hidden;}
+    .sev > div{padding:26px 26px 28px;}
+    .sev .s1{background:var(--red);color:#fff;} .sev .s2{background:var(--amber);color:var(--ink);} .sev .s3{background:#f4f8f5;}
+    .sev .lv{font-size:15px;font-weight:600;opacity:.8;margin-bottom:8px;}
+    .sev b{font-family:"Bricolage Grotesque";font-size:32px;display:block;line-height:1.05;margin-bottom:10px;}
+    .sev p{font-size:17px;line-height:1.4;}
+
+    /* freeze banner */
+    .freeze{background:var(--red);color:#fff;border-radius:22px;padding:26px 30px;}
+    .freeze .q{font-size:30px;margin-bottom:12px;}
+    .freeze div.no{font-size:20px;padding:6px 0 6px 34px;position:relative;}
+    .freeze div.no::before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border:2.5px solid #fff;border-radius:50%;box-sizing:border-box;}
+    .freeze div.no::after{content:"";position:absolute;left:3px;top:18px;width:14px;height:2.5px;background:#fff;transform:rotate(-45deg);}
+
+    /* fork */
+    .fork{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .fork .root{grid-column:1 / -1;text-align:center;font-family:"Bricolage Grotesque";font-weight:700;font-size:26px;background:var(--forest);color:#fff;border-radius:16px;padding:16px;}
+    .fork .br{border-radius:16px;padding:18px 20px;background:var(--mint);}
+    .fork .br.a{background:var(--amber-soft);}
+    .fork .br small{font-size:14px;color:var(--mute);font-weight:600;display:block;margin-bottom:4px;}
+    .fork .br b{font-family:"Bricolage Grotesque";font-size:22px;display:block;}
+    .fork .br span{font-size:15px;color:var(--mute);}
+
+    /* retro board */
+    .retro{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .retro div{border-radius:16px;padding:18px 20px;min-height:92px;}
+    .retro div b{font-family:"Bricolage Grotesque";font-size:23px;display:block;}
+    .retro div span{font-size:16px;color:var(--mute);}
+    .retro .r1{background:var(--mint);} .retro .r2{background:var(--mint2);} .retro .r3{background:var(--amber-soft);} .retro .r4{background:var(--red-soft);}
+
+    /* hybrid */
+    .people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .people .p{text-align:center;}
+    .people img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;display:block;margin:0 auto 10px;}
+    .people b{font-family:"Bricolage Grotesque";font-size:20px;display:block;}
+    .people span{font-size:14px;color:var(--mute);}
+    .where{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--green);}
+    .where.r{background:var(--amber-soft);color:#b86d0e;}
+    .day{position:relative;margin-top:6px;}
+    .day .bar{height:54px;border-radius:14px;background:#f4f8f5;position:relative;overflow:hidden;}
+    .day .core{position:absolute;top:0;bottom:0;left:20%;width:40%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;}
+    .day .flex{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mute);}
+    .day .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;}
+
+    /* principles */
+    .princ{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px;}
+    .princ div{font-family:"Bricolage Grotesque";font-weight:700;font-size:25px;line-height:1.15;color:#fff;display:grid;grid-template-columns:44px 1fr;}
+    .princ div i{font-style:normal;color:var(--leaf);font-weight:800;}
+
+    @media (prefers-reduced-motion: reduce){
+      .present .mini .mover{animation:none;transform:translateX(316px);}
+      .reveal .slides section{transition:none !important;}
+    }
+  
+    /* ================= Business 101 additions ================= */
+    /* search hero */
+    .search{display:flex;align-items:center;gap:14px;background:#fff;border-radius:999px;padding:14px 22px;width:640px;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink);font-size:22px;}
+    .search .mag{width:20px;height:20px;border:3px solid var(--green);border-radius:50%;position:relative;flex:none;box-sizing:border-box;}
+    .search .mag::after{content:"";position:absolute;width:3px;height:9px;background:var(--green);right:-5px;bottom:-7px;transform:rotate(-45deg);border-radius:2px;}
+    .search .txt{white-space:nowrap;overflow:hidden;}
+    .present .search .txt{animation:type 2.4s steps(34) .5s both;}
+    .search .caret{width:2px;height:26px;background:var(--green);margin-left:-10px;}
+    .present .search .caret{animation:blink 1s steps(1) infinite;}
+    @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes blink{50%{opacity:0}}
+    .results{display:flex;gap:12px;margin-top:6px;}
+    .results div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 16px;font-size:15px;color:rgba(255,255,255,.85);}
+    .results div b{display:block;font-family:"Bricolage Grotesque";font-size:18px;color:#fff;}
+    .present .results div{animation:rise .5s ease-out both;}
+    .present .results div:nth-child(1){animation-delay:3.1s}.present .results div:nth-child(2){animation-delay:3.25s}.present .results div:nth-child(3){animation-delay:3.4s}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .sq{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:18px;}
+    .sq::before{content:"";width:13px;height:13px;border:2.5px solid var(--mute);border-radius:50%;box-sizing:border-box;}
+    .callout .sq{color:var(--ink);}
+    .vs .side.g .sq{color:var(--ink);}
+
+    .flags{display:flex;gap:10px;flex-wrap:wrap;}
+    .flags span{font-size:17px;background:var(--mint);border-radius:999px;padding:8px 14px;}
+    .flags span.n{background:var(--amber-soft);}
+
+    .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .vs .side{border-radius:24px;padding:30px 32px;background:#f4f8f5;display:grid;gap:14px;align-content:start;}
+    .vs .side.g{background:var(--forest);color:#fff;}
+    .vs .who{font-size:16px;font-weight:600;color:var(--mute);}
+    .vs .side.g .who{color:var(--leaf);}
+    .vs .eq{font-family:"Bricolage Grotesque";font-weight:800;font-size:50px;line-height:1;letter-spacing:-0.03em;}
+    .vs .eq i{font-style:normal;color:var(--amber);}
+    .vs p{font-size:18px;color:var(--mute);}
+    .vs .side.g p{color:rgba(255,255,255,.75);}
+
+    .formula2{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-family:"Bricolage Grotesque";font-weight:700;font-size:26px;}
+    .formula2 .t{background:var(--mint);border-radius:14px;padding:10px 18px;}
+    .formula2 .t.m{background:var(--green);color:#fff;}
+    .formula2 .op{color:var(--amber);font-size:34px;}
+    .formula2 small{font-family:"Instrument Sans";font-weight:400;font-size:16px;color:var(--mute);}
+
+    /* layer stack */
+    .layers{display:grid;gap:10px;}
+    .layer{border-radius:22px;padding:22px 26px;}
+    .layer.own{background:var(--green);color:#fff;}
+    .layer.base{background:#f4f8f5;}
+    .layer .lh{font-family:"Bricolage Grotesque";font-weight:700;font-size:24px;margin-bottom:12px;}
+    .layer .lh small{font-family:"Instrument Sans";font-weight:500;font-size:15px;opacity:.75;margin-left:10px;}
+    .pl{display:flex;flex-wrap:wrap;gap:8px;}
+    .pl span{font-size:17px;padding:8px 14px;border-radius:999px;background:#fff;}
+    .layer.own .pl span{background:rgba(255,255,255,.16);color:#fff;}
+
+    /* brand tiles */
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .tl{position:relative;height:118px;border-radius:16px;overflow:hidden;background:#f4f8f5;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;box-sizing:border-box;}
+    .tl.img{background-size:cover;background-position:top center;color:#fff;}
+    .tl.img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,36,0) 25%,rgba(13,59,36,.88) 100%);}
+    .tl > *{position:relative;}
+    .tl b{font-family:"Bricolage Grotesque";font-size:18px;line-height:1.1;}
+    .tl span{font-size:13px;opacity:.8;}
+    .tl .fl{position:absolute;top:10px;right:12px;font-size:20px;}
+    .tl .nw{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;background:var(--amber);color:var(--ink);padding:3px 9px;border-radius:999px;}
+    .tl.flag{outline:3px solid var(--green);outline-offset:-3px;}
+    .tl.next{background:var(--amber-soft);border:2px dashed var(--amber);}
+    .tl.next b{color:#b86d0e;}
+
+    /* domain bars */
+    .dgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center;}
+    .dbars{display:grid;gap:9px;}
+    .dr{display:grid;grid-template-columns:150px 1fr 48px;gap:14px;align-items:center;}
+    .dr .n{font-size:15px;font-weight:600;text-align:right;line-height:1.1;}
+    .dr .n small{display:block;font-weight:400;color:var(--mute);font-size:12px;}
+    .dr .bb{display:grid;gap:3px;}
+    .dr .bb i{display:block;height:11px;border-radius:0 6px 6px 0;background:var(--green);position:relative;min-width:3px;}
+    .dr .bb i.c{background:var(--amber);}
+    .dr .bb i em{position:absolute;left:100%;margin-left:6px;top:-3px;font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap;}
+    .dr .cv{font-size:15px;font-weight:600;text-align:right;}
+    .dr.hd .n,.dr.hd .cv{font-size:12px;color:var(--mute);font-weight:500;}
+    .lg{display:flex;gap:18px;font-size:14px;color:var(--mute);margin-bottom:6px;}
+    .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+    .bignum{display:grid;gap:22px;}
+    .bignum div b{font-family:"Bricolage Grotesque";font-weight:800;font-size:64px;line-height:.95;color:var(--green);display:block;letter-spacing:-0.03em;}
+    .bignum div span{font-size:17px;color:var(--mute);line-height:1.35;display:block;margin-top:4px;}
+    .bignum div.a b{color:var(--amber);}
+
+    /* trend */
+    .trend svg{width:100%;height:auto;display:block;overflow:visible;}
+    .trend .ax{font-family:"Instrument Sans";font-size:12px;fill:var(--mute);}
+    .trend .grid line{stroke:var(--line);stroke-width:1;}
+    .trend .ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+    .trend .pt{stroke:#fff;stroke-width:2;}
+    .trend .dl{font-family:"Instrument Sans";font-size:13px;font-weight:600;fill:var(--ink);}
+    .sharebar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:8px 0;}
+    .sharebar i{display:block;height:100%;}
+
+    /* page types */
+    .pt4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .pt4 > div{border-radius:20px;padding:22px;background:#f4f8f5;display:grid;gap:8px;align-content:start;}
+    .pt4 > div.g{background:var(--forest);color:#fff;}
+    .pt4 b{font-family:"Bricolage Grotesque";font-size:24px;}
+    .pt4 p{font-size:15px;color:var(--mute);min-height:64px;}
+    .pt4 .g p{color:rgba(255,255,255,.75);}
+    .pt4 .k{font-size:13px;color:var(--mute);margin-top:6px;}
+    .pt4 .g .k{color:rgba(255,255,255,.6);}
+    .pt4 .v{font-family:"Bricolage Grotesque";font-weight:800;font-size:40px;line-height:1;}
+    .pt4 .g .v{color:var(--leaf);}
+
+    /* season calendar */
+    .cal{display:grid;grid-template-columns:170px repeat(12,1fr);column-gap:3px;row-gap:9px;align-items:center;}
+    .cal .mh{font-size:13px;color:var(--mute);text-align:center;}
+    .cal .rl{font-family:"Bricolage Grotesque";font-weight:700;font-size:17px;line-height:1.1;}
+    .cal .rl span{display:block;font-family:"Instrument Sans";font-weight:400;font-size:12px;color:var(--mute);}
+    .cal .ev{height:36px;border-radius:8px;background:var(--mint);color:var(--green);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden;}
+    .cal .ev.pk{background:var(--amber);color:var(--ink);}
+
+    /* segments */
+    .seg{display:grid;gap:18px;}
+    .sg{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;}
+    .sg .n{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;text-align:right;line-height:1.1;}
+    .sg .n small{display:block;font-family:"Instrument Sans";font-weight:400;font-size:13px;color:var(--mute);}
+    .sg .bb{display:grid;gap:4px;}
+    .sg .bb i{display:block;height:18px;border-radius:0 8px 8px 0;background:var(--green);position:relative;min-width:3px;}
+    .sg .bb i.c{background:var(--amber);}
+    .sg .bb i em{position:absolute;left:100%;margin-left:8px;top:0;font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;}
+    .sg.wl .n{color:var(--green);}
+
+    /* competitors */
+    .comp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 36px;}
+    .comp div{border-top:3px solid var(--line);padding-top:12px;}
+    .comp b{font-family:"Bricolage Grotesque";font-size:20px;display:block;margin-bottom:4px;}
+    .comp span{font-size:17px;color:var(--mute);}
+    .big4{display:flex;gap:10px;flex-wrap:wrap;}
+    .big4 span{background:var(--forest);color:#fff;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:500;}
+
+    /* team */
+    .crew{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 16px;}
+    .crew .p{text-align:center;}
+    .crew img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:top;display:block;margin:0 auto 10px;}
+    .crew b{font-family:"Bricolage Grotesque";font-size:17px;display:block;line-height:1.1;}
+    .crew span{font-size:13px;color:var(--mute);}
+    .crew .p.new img{outline:4px solid var(--amber);outline-offset:3px;}
+    .crew .p.new span{color:#b86d0e;font-weight:600;}
+
+    /* scale chart */
+    .scl{display:flex;align-items:flex-end;gap:22px;height:250px;}
+    .scl .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;}
+    .scl .c b{font-family:"Bricolage Grotesque";font-weight:800;font-size:40px;line-height:1;}
+    .scl .c i{display:block;width:100%;border-radius:12px 12px 0 0;background:var(--green);}
+    .scl .c.f i{background:var(--amber);}
+    .scl .c.p i{background:var(--line);}
+    .scl .c.p b{color:var(--mute);}
+    .scl .c span{font-size:14px;color:var(--mute);}
+
+    /* growth */
+    .gr{display:flex;align-items:center;gap:30px;}
+    .gr b{font-family:"Bricolage Grotesque";font-weight:800;font-size:110px;line-height:.9;color:var(--green);letter-spacing:-0.04em;}
+    .gr b.f{color:var(--amber);}
+    .gr small{display:block;font-family:"Instrument Sans";font-weight:500;font-size:15px;color:var(--mute);letter-spacing:0;}
+    .gr .tr{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--amber));}
+    .pipe4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+    .pc{border-radius:18px;overflow:hidden;background:#f4f8f5;}
+    .pc .im{height:120px;background-size:cover;background-position:top;}
+    .pc .ph{height:120px;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:44px;color:var(--amber);background:var(--amber-soft);}
+    .pc .cp{padding:12px 16px;}
+    .pc .cp b{font-family:"Bricolage Grotesque";font-size:19px;display:block;}
+    .pc .cp span{font-size:14px;color:var(--mute);display:block;}
+    .pc .cp em{font-style:normal;font-size:13px;font-weight:600;color:#b86d0e;display:block;margin-top:6px;}
+
+    .fmt{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    .fmt img{width:100%;height:290px;object-fit:cover;object-position:top;border-radius:20px;display:block;box-shadow:0 20px 50px rgba(13,59,36,.12);}
+    .fmt b{font-family:"Bricolage Grotesque";font-size:22px;display:block;margin-top:14px;}
+    .fmt span{font-size:16px;color:var(--mute);}
+
+    .mot{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+    .mot img{width:100%;height:290px;object-fit:cover;border-radius:22px;display:block;}
+    .mot .q{font-size:30px;line-height:1.1;margin-top:18px;color:#fff;}
+    .mot p{color:rgba(255,255,255,.7);font-size:17px;margin-top:8px;}
+
+    .gl{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+    .gl h3{font-size:20px;color:var(--green);margin-bottom:8px;}
+    .gl dl{margin:0;}
+    .gl dt{font-family:"Bricolage Grotesque";font-weight:700;font-size:15px;margin-top:8px;}
+    .gl dd{margin:1px 0 0;font-size:13px;color:var(--mute);line-height:1.35;}
+    @media (prefers-reduced-motion: reduce){
+      .present .search .txt,.present .results div,.present .search .caret{animation:none;}
+    }
+  </style>
+</head>
+<body>
+<header id="site-nav">
+  <div class="logo"><i></i>The Whitelabels</div>
+  <nav>
+    <button data-go="idea">The idea</button>
+    <button data-go="model">Business model</button>
+    <button data-go="brands">Brands</button>
+    <button data-go="numbers">Numbers</button>
+    <button data-go="market">Market</button>
+    <button data-go="people">People</button>
+    <button data-go="future">What's next</button>
+    <button data-go="you">For you</button>
+  </nav>
+</header>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 COVER -->
+<section class="dark cover" data-background-color="#0d3b24">
+  <div class="page">
+    <h1 class="hl">The<br>Whitelabels.</h1>
+    <p class="sub">Business 101: what we are, how we earn money and where we're headed.</p>
+    <div style="display:grid;gap:14px;">
+      <div class="search" aria-label="Example search"><span class="mag"></span><span class="txt">günstige laufschuhe herren schwarz</span><span class="caret"></span></div>
+      <div class="results" aria-hidden="true">
+        <div><b>auspreiser.de</b>Query page</div>
+        <div><b>1,240 offers</b>from idealo's merchants</div>
+        <div><b>Clickout</b>to the shop</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Welcome. In 30 minutes you'll have a mental model of what the Whitelabels are, why they exist, how they work, who's on the team and where we're headed. The search on screen is our business in one line: a cheap long-tail query, idealo's offers, a clickout to the merchant.</aside>
+</section>
+
+<!-- 2 WHAT IS A WL -->
+<section id="idea" data-chapter="idea">
+  <div class="page">
+    <div>
+      <h2 class="hl">Alternative price-comparison brands, powered by idealo.</h2>
+      <p class="sub" style="margin-top:16px;">Operated by idealo through its subsidiary Panther Holding. Same merchant inventory, other brands. Part of idealo, not a competitor.</p>
+    </div>
+    <div class="split" style="align-items:start;">
+      <div><p class="q" style="font-size:20px;margin-bottom:12px;">Where we are today: idealo's countries</p>
+        <div class="flags"><span>🇩🇪 Germany</span><span>🇪🇸 Spain</span><span>🇫🇷 France</span><span>🇬🇧 UK</span><span>🇮🇹 Italy</span><span>🇦🇹 Austria</span></div></div>
+      <div><p class="q" style="font-size:20px;margin-bottom:12px;">Next: beyond idealo's footprint</p>
+        <div class="flags"><span class="n">🇮🇪 Ireland · pricefinder.ie</span><span class="n">🇨🇭 Switzerland · auspreiser.ch</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">We run alternative price-comparison platforms, operated by idealo through its subsidiary Panther Holding. We market idealo's and the merchants' inventory under other brands. We operate in the same countries as idealo — multiple brands across Germany, Spain, France, the UK, Italy and Austria. Next: new markets beyond idealo's footprint — Ireland (pricefinder.ie) and Switzerland (auspreiser.ch). Same underlying marketplace, different brands and domains.</aside>
+</section>
+
+<!-- 3 CORE DIFFERENCE -->
+<section data-chapter="idea">
+  <div class="page">
+    <h2 class="hl md">The one thing to remember</h2>
+    <div class="vs">
+      <div class="side">
+        <div class="who">idealo</div>
+        <div class="eq">Product <i>→</i> Offers</div>
+        <div><span class="sq">iPhone 16</span></div>
+        <p>The product is the central entity. Content, SEO and marketing build on it — users land on a product page.</p>
+      </div>
+      <div class="side g">
+        <div class="who">Whitelabels</div>
+        <div class="eq">Query <i>→</i> Offers</div>
+        <div><span class="sq">Smartphones günstig</span></div>
+        <p>Users traditionally search generic terms and land on a query page, e.g. on auspreiser.de.</p>
+      </div>
+    </div>
+    <p class="pull a">And that line is blurring: our strategy is moving toward stronger product orientation.</p>
+  </div>
+  <aside class="notes">The single most important thing to remember. idealo is product-first: a user searches "iPhone 16" and lands on a product page. The Whitelabels were query-first: users search generic terms like "cheap smartphones" and land on a query page, e.g. auspreiser.de → "Smartphones günstig". Our strategy is increasingly moving toward stronger product orientation.</aside>
+</section>
+
+<!-- 4 WHY -->
+<section data-chapter="idea">
+  <div class="page">
+    <h2 class="hl">More domains, more reach — more market share for idealo.</h2>
+    <div class="feat c3">
+      <div><b>One more advertiser</b><span>Every brand takes extra ad slots on Google &amp; Bing — slots competitors don't get.</span></div>
+      <div><b>Cheap long tail</b><span>We buy cheap long-tail keywords instead of fighting over expensive product terms.</span></div>
+      <div class="a"><b>Volume game</b><span>Low volume each, huge variety — serious traffic at lower acquisition cost.</span></div>
+    </div>
+  </div>
+  <aside class="notes">A different play from idealo: we are mostly a marketing project. Every brand is an additional advertiser on Google & Bing — more ad slots for the same idealo inventory, fewer for competitors. We buy cheap long-tail keywords instead of fighting over expensive, heavily contested product keywords. Low volume each, but a huge variety of keyword combinations → serious traffic at a lower acquisition cost.</aside>
+</section>
+
+<!-- 5 COMPLEMENT -->
+<section data-chapter="idea">
+  <div class="page">
+    <h2 class="hl md">A complement to idealo — and how we pick new domains</h2>
+    <div class="split" style="align-items:stretch;">
+      <div class="callout mint">
+        <div class="q">Where it started</div>
+        <p>The long tail: categories without a strict product structure or a common identifier like the EAN — fashion, DIY, auto parts.</p>
+        <p style="margin-top:12px;"><b style="color:var(--ink);">purefashion.de · kfzteile.net</b></p>
+      </div>
+      <div class="callout">
+        <div class="q">How we choose today</div>
+        <p>Niches that already work on idealo and our Whitelabels, plus gaps in offer and competition. Then launch fast on the shared template.</p>
+        <p style="margin-top:12px;"><b style="color:#fff;">Electronics 🇪🇸 · Groceries 🇫🇷 · Home &amp; garden 🇫🇷🇪🇸</b></p>
+      </div>
+    </div>
+    <p class="small">Data-driven niche picking instead of "categories idealo can't structure" — and increasingly product-oriented.</p>
+  </div>
+  <aside class="notes">Originally the Whitelabels covered the long tail idealo's product model handles poorly: categories that don't fit a strict product structure, no common identifier like an EAN, hard to consolidate. Today we pick new domains by looking at niches that already perform on idealo and the Whitelabels, and at gaps in offer and competition — and launch fast on the shared template. That's why the new domains include EAN-heavy areas like electronics.</aside>
+</section>
+
+<!-- 6 HOW IT WORKS -->
+<section id="model" data-chapter="model">
+  <div class="page">
+    <h2 class="hl">Same offers as idealo. They reach us automatically.</h2>
+    <div class="seq h" style="--n:4;">
+      <div class="s"><div class="n">1</div><div><b>Merchant contract</b><span>The merchant signs with idealo.</span></div></div>
+      <div class="s"><div class="n">2</div><div><b>Inventory delivered</b><span>Offers flow into idealo.</span></div></div>
+      <div class="s"><div class="n">3</div><div><b>In our search</b><span>Available automatically.</span></div></div>
+      <div class="s"><div class="n">4</div><div><b>Mapped to a product</b><span>At idealo.</span></div></div>
+    </div>
+    <p class="small">Unless a merchant opts out. Offers reach us via idealo's systems, not directly.</p>
+  </div>
+  <aside class="notes">We have essentially the same merchant inventory as idealo — unless a merchant opts out. A merchant signs with idealo, delivers its inventory into idealo, the offers become available in search automatically and are mapped to a product at idealo. Offers reach us via idealo's systems, not directly.</aside>
+</section>
+
+<!-- 7 MONEY -->
+<section data-chapter="model">
+  <div class="page">
+    <h2 class="hl md">How we make money</h2>
+    <div class="seq h" style="--n:4;gap:20px;">
+      <div class="s"><div class="n">1</div><div><b>We buy the click</b><span>Ads on Google &amp; Bing. ~90% of our traffic is bought.</span></div></div>
+      <div class="s"><div class="n">2</div><div><b>User lands with us</b><span>Query or product page with idealo's offers.</span></div></div>
+      <div class="s"><div class="n">3</div><div><b>Clickout</b><span>The user goes on to a merchant.</span></div></div>
+      <div class="s"><div class="n">4</div><div><b>Merchant pays</b><span>Per click we deliver.</span></div></div>
+    </div>
+    <div class="split" style="gap:20px;align-items:stretch;">
+      <div class="callout mint" style="padding:20px 24px;"><div class="q" style="font-size:22px;">Head term <span class="sq" style="margin-left:8px;font-size:15px;">nike v5</span></div><p>Big reach — but everyone bids on it. Expensive.</p></div>
+      <div class="callout" style="padding:20px 24px;"><div class="q" style="font-size:22px;">Our game: the long tail</div><div style="margin-bottom:8px;"><span class="sq" style="font-size:15px;">günstige laufschuhe herren schwarz</span></div><p>Less reach each, much cheaper — endlessly combinable.</p></div>
+    </div>
+    <div class="formula2"><span class="t m">Margin</span><span class="op">=</span><span class="t">merchant pays per click</span><span class="op">−</span><span class="t">we pay per click</span><small>plus low costs on idealo's infrastructure</small></div>
+  </div>
+  <aside class="notes">Traditionally we are a marketing project. About 90% of our traffic is bought (see the channel data later). We advertise on long-tail keywords like "cheap black running shoes for men": less reach each than a branded product search like "nike v5", but cheaper and endlessly combinable — so in sum we get big reach at a lower price than what merchants pay us per click. That difference is our margin. And because we reuse idealo's infrastructure (economies of scale), our own costs stay low.</aside>
+</section>
+
+<!-- 8 SHIFT -->
+<section data-chapter="model">
+  <div class="page">
+    <div class="split n" style="align-items:center;">
+      <div style="display:grid;gap:18px;">
+        <h2 class="hl md">From queries to products.</h2>
+        <div class="seq" style="gap:14px;">
+          <div class="s"><div class="n" style="color:var(--line);">←</div><div><b>Yesterday: query-first</b><span>Cheap long-tail keywords, generic query pages.</span></div></div>
+          <div class="s"><div class="n">→</div><div><b>Today: product-first</b><span>Feeds, product pages, product content. Shopping drives growth.</span></div></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px;">
+        <p class="q" style="font-size:20px;">Why? Very likely AI, in three ways.</p>
+        <div class="feat" style="gap:16px;">
+          <div class="o"><b>AI runs the ad auctions</b><span>Automated matching levels the long-tail advantage.</span></div>
+          <div class="o"><b>Ads become product ads</b><span>Shopping ads need a feed and a product page.</span></div>
+          <div class="a"><b>AI answers the generic question</b><span>Users click later, already knowing the product.</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="pull">Our data agrees: the product page brings the most sessions and converts best.</p>
+  </div>
+  <aside class="notes">Why the shift? Very likely AI, in three ways. First, Google & Bing increasingly match ads automatically (Smart Bidding, broad match, Performance Max). Long-tail combinations we used to find cheaply are now reached by everyone, including merchants themselves — the long-tail price advantage shrinks. Second, the growing ad formats are product-based Shopping ads built from product feeds (title, price, image, EAN); they need a concrete product and a product page to land on. Third, AI Overviews and chat assistants answer "which cheap running shoes?" themselves, so users click later, when they already know which product they want. Hence: product pages, product feeds, product content.</aside>
+</section>
+
+<!-- 9 OURS VS SHARED -->
+<section data-chapter="model">
+  <div class="page">
+    <div>
+      <h2 class="hl md">Independent on the outside. Built on idealo inside.</h2>
+    </div>
+    <div class="layers">
+      <div class="layer own"><div class="lh">Our layer<small>what we own</small></div>
+        <div class="pl"><span>Frontends / platforms</span><span>Content</span><span>Marketing feeds</span><span>Own products &amp; brands</span><span>Parts of cloud infra</span></div></div>
+      <div class="layer base"><div class="lh">idealo's foundation<small>what we share</small></div>
+        <div class="pl"><span>Merchant offers</span><span>Search infrastructure</span><span>Cloud infrastructure</span><span>Central services &amp; platform components</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">We look independent from the outside — but we're deeply integrated into idealo's infrastructure. Our layer: frontends/platforms, content, marketing feeds, own products & brands and parts of the cloud infrastructure. Built on top of the shared idealo foundation: merchant offers, search infrastructure, cloud infrastructure, central services and platform components.</aside>
+</section>
+
+<!-- 10 BRANDS -->
+<section id="brands" data-chapter="brands">
+  <div class="page">
+    <h2 class="hl md">12 Whitelabels, live today</h2>
+    <div class="tiles">
+      <div class="tl img flag" style="background-image:url('assets/brands/auspreiser.png')"><span class="fl">🇩🇪</span><b>auspreiser.de</b><span>general · flagship</span></div>
+      <div class="tl"><span class="fl">🇦🇹</span><b>auspreiser.at</b><span>general</span></div>
+      <div class="tl"><span class="fl">🇪🇸</span><b>comparar.net</b><span>general</span></div>
+      <div class="tl"><span class="fl">🇫🇷</span><b>prix.net</b><span>general</span></div>
+      <div class="tl"><span class="fl">🇮🇹</span><b>prezzo.org</b><span>general</span></div>
+      <div class="tl"><span class="fl">🇬🇧</span><b>pricehunter.co.uk</b><span>general</span></div>
+      <div class="tl img" style="background-image:url('assets/brands/purefashion.png')"><span class="fl">🇩🇪</span><b>purefashion.de</b><span>fashion</span></div>
+      <div class="tl img" style="background-image:url('assets/brands/kfzteile.png')"><span class="fl">🇩🇪</span><b>kfzteile.net</b><span>auto parts</span></div>
+      <div class="tl img" style="background-image:url('assets/brands/lamaison.png')"><span class="nw">new</span><span class="fl">🇫🇷🇪🇸</span><b>lamaison-lejardin.fr<br>todojardincasa.es</b><span>home &amp; garden · same theme</span></div>
+      <div class="tl img" style="background-image:url('assets/brands/electronicanga.png')"><span class="nw">new</span><span class="fl">🇪🇸</span><b>electronicaganga.es</b><span>electronics</span></div>
+      <div class="tl img" style="background-image:url('assets/brands/meilleur-prix-epicerie.png')"><span class="nw">new</span><span class="fl">🇫🇷</span><b>meilleur-prix-epicerie.fr</b><span>groceries</span></div>
+      <div class="tl next"><b>Next up</b><span style="opacity:1;color:var(--mute);">ladenzeile.de · shopalike.fr · pricefinder.ie · auspreiser.ch</span></div>
+    </div>
+  </div>
+  <aside class="notes">General price-comparison brands plus a growing set of vertical specialists — fashion, auto parts and, newly live, home & garden, electronics and groceries. Twelve live brands today: the eight from 2025 plus lamaison-lejardin, todojardincasa, electronicaganga and meilleur-prix-epicerie. auspreiser.de is by far the largest — our flagship. The new ones all share one template.</aside>
+</section>
+
+<!-- 11 DOMAINS -->
+<section data-chapter="brands">
+  <div class="page">
+    <h2 class="hl md">auspreiser.de is half of everything.</h2>
+    <div class="dgrid">
+      <div>
+        <div class="lg"><span><i style="background:var(--green)"></i>Sessions</span><span><i style="background:var(--amber)"></i>Clickouts</span></div>
+        <div class="dbars">
+          <div class="dr hd"><div class="n">Domain</div><div></div><div class="cv">CVR</div></div>
+          <div class="dr"><div class="n" style="color:var(--green);">auspreiser.de<small>🇩🇪 general</small></div><div class="bb"><i style="width:89.6%"><em>9.9M</em></i><i class="c" style="width:74.1%"><em>8.2M</em></i></div><div class="cv">83%</div></div>
+          <div class="dr"><div class="n">prix.net<small>🇫🇷 general</small></div><div class="bb"><i style="width:25.6%"><em>2.8M</em></i><i class="c" style="width:14.1%"><em>1.5M</em></i></div><div class="cv">55%</div></div>
+          <div class="dr"><div class="n">auspreiser.at<small>🇦🇹 general</small></div><div class="bb"><i style="width:15.9%"><em>1.8M</em></i><i class="c" style="width:11.3%"><em>1.2M</em></i></div><div class="cv">71%</div></div>
+          <div class="dr"><div class="n">comparar.net<small>🇪🇸 general</small></div><div class="bb"><i style="width:13.2%"><em>1.4M</em></i><i class="c" style="width:7.7%"><em>0.8M</em></i></div><div class="cv">59%</div></div>
+          <div class="dr"><div class="n">purefashion.de<small>🇩🇪 fashion</small></div><div class="bb"><i style="width:11.7%"><em>1.3M</em></i><i class="c" style="width:10.8%"><em>1.2M</em></i></div><div class="cv">92%</div></div>
+          <div class="dr"><div class="n">prezzo.org<small>🇮🇹 general</small></div><div class="bb"><i style="width:10.9%"><em>1.2M</em></i><i class="c" style="width:6.3%"><em>0.7M</em></i></div><div class="cv">58%</div></div>
+          <div class="dr"><div class="n">pricehunter.co.uk<small>🇬🇧 general</small></div><div class="bb"><i style="width:9.1%"><em>1.0M</em></i><i class="c" style="width:5.4%"><em>0.6M</em></i></div><div class="cv">59%</div></div>
+          <div class="dr"><div class="n">kfzteile.net<small>🇩🇪 auto parts</small></div><div class="bb"><i style="width:6.3%"><em>0.7M</em></i><i class="c" style="width:4.7%"><em>0.5M</em></i></div><div class="cv">74%</div></div>
+        </div>
+      </div>
+      <div class="bignum">
+        <div><b>48%</b><span>of sessions and 55% of clickouts come from auspreiser.de</span></div>
+        <div class="a"><b>74%</b><span>of sessions are mobile — and mobile converts better (74% vs. 65%)</span></div>
+        <div><b>71%</b><span>overall CVR — purefashion.de leads with 92%</span></div>
+      </div>
+    </div>
+    <p class="small">Legacy domains, last 2 months (Tableau: 20.7M sessions · 14.8M clickouts). New domains not tracked here yet.</p>
+  </div>
+  <aside class="notes">auspreiser.de is half of everything — if something breaks there, it matters. Three quarters of our users are on a phone, so mobile is the default, not an afterthought. CVR = clickouts per session; a clickout is how we earn. Data: legacy domains, last 2 months, Tableau totals 20.7M sessions and 14.8M clickouts; new domains are not tracked here yet.</aside>
+</section>
+
+<!-- 12 TRAFFIC -->
+<section id="numbers" data-chapter="numbers">
+  <div class="page">
+    <h2 class="hl md">Traffic +52% in a year — mostly paid, led by Shopping</h2>
+    <div class="dgrid" style="grid-template-columns:1.75fr 1fr;gap:40px;">
+      <div class="trend">
+        <div class="lg"><span><i style="background:#102018"></i>All channels</span><span><i style="background:#f2a43a"></i>Google/Bing Shopping</span><span><i style="background:#3b6fd4"></i>SEA Generic</span><span><i style="background:#0a8a3f"></i>Display</span></div>
+        <svg viewBox="0 0 800 300" role="img" aria-label="Monthly sessions by channel, legacy domains, Dec 2025 to Nov 2026. All channels about 6.9M to 10.5M; Google/Bing Shopping 3.4M to 5.5M; SEA Generic 2.1M to 3.5M; Display flat around 0.6M.">
+            <g class="grid"><line x1="44" x2="694" y1="270.0" y2="270.0"/><text class="ax" x="36" y="274.0" text-anchor="end">0M</text><line x1="44" x2="694" y1="224.5" y2="224.5"/><text class="ax" x="36" y="228.5" text-anchor="end">2M</text><line x1="44" x2="694" y1="179.1" y2="179.1"/><text class="ax" x="36" y="183.1" text-anchor="end">4M</text><line x1="44" x2="694" y1="133.6" y2="133.6"/><text class="ax" x="36" y="137.6" text-anchor="end">6M</text><line x1="44" x2="694" y1="88.2" y2="88.2"/><text class="ax" x="36" y="92.2" text-anchor="end">8M</text><line x1="44" x2="694" y1="42.7" y2="42.7"/><text class="ax" x="36" y="46.7" text-anchor="end">10M</text></g><text class="ax" x="50" y="292" text-anchor="middle">Dec 25</text><text class="ax" x="166" y="292" text-anchor="middle">Feb</text><text class="ax" x="282" y="292" text-anchor="middle">Apr</text><text class="ax" x="398" y="292" text-anchor="middle">Jun</text><text class="ax" x="514" y="292" text-anchor="middle">Aug</text><text class="ax" x="630" y="292" text-anchor="middle">Oct</text><text class="ax" x="688" y="292" text-anchor="middle">Nov 26</text>
+            <polyline class="ln" stroke="#102018" points="50,113.2 108,103.0 166,116.6 224,121.1 282,117.7 340,106.4 398,99.5 456,81.4 514,72.3 572,56.4 630,45.0 688,32.0" stroke-dasharray="6 5"/><circle class="pt" cx="50" cy="113.2" r="4.5" fill="#102018"><title>All channels · Dec 25: ~6.90M sessions</title></circle><circle class="pt" cx="108" cy="103.0" r="4.5" fill="#102018"><title>All channels · Jan: ~7.35M sessions</title></circle><circle class="pt" cx="166" cy="116.6" r="4.5" fill="#102018"><title>All channels · Feb: ~6.75M sessions</title></circle><circle class="pt" cx="224" cy="121.1" r="4.5" fill="#102018"><title>All channels · Mar: ~6.55M sessions</title></circle><circle class="pt" cx="282" cy="117.7" r="4.5" fill="#102018"><title>All channels · Apr: ~6.70M sessions</title></circle><circle class="pt" cx="340" cy="106.4" r="4.5" fill="#102018"><title>All channels · May: ~7.20M sessions</title></circle><circle class="pt" cx="398" cy="99.5" r="4.5" fill="#102018"><title>All channels · Jun: ~7.50M sessions</title></circle><circle class="pt" cx="456" cy="81.4" r="4.5" fill="#102018"><title>All channels · Jul: ~8.30M sessions</title></circle><circle class="pt" cx="514" cy="72.3" r="4.5" fill="#102018"><title>All channels · Aug: ~8.70M sessions</title></circle><circle class="pt" cx="572" cy="56.4" r="4.5" fill="#102018"><title>All channels · Sep: ~9.40M sessions</title></circle><circle class="pt" cx="630" cy="45.0" r="4.5" fill="#102018"><title>All channels · Oct: ~9.90M sessions</title></circle><circle class="pt" cx="688" cy="32.0" r="4.5" fill="#102018"><title>All channels · Nov 26: ~10.47M sessions</title></circle><text class="dl" x="700" y="36.0">All 10.5M</text><polyline class="ln" stroke="#f2a43a" points="50,192.7 108,206.4 166,210.9 224,214.3 282,208.6 340,206.4 398,207.5 456,188.2 514,182.5 572,170.0 630,156.4 688,144.5"/><circle class="pt" cx="50" cy="192.7" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Dec 25: ~3.40M sessions</title></circle><circle class="pt" cx="108" cy="206.4" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Jan: ~2.80M sessions</title></circle><circle class="pt" cx="166" cy="210.9" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Feb: ~2.60M sessions</title></circle><circle class="pt" cx="224" cy="214.3" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Mar: ~2.45M sessions</title></circle><circle class="pt" cx="282" cy="208.6" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Apr: ~2.70M sessions</title></circle><circle class="pt" cx="340" cy="206.4" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · May: ~2.80M sessions</title></circle><circle class="pt" cx="398" cy="207.5" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Jun: ~2.75M sessions</title></circle><circle class="pt" cx="456" cy="188.2" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Jul: ~3.60M sessions</title></circle><circle class="pt" cx="514" cy="182.5" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Aug: ~3.85M sessions</title></circle><circle class="pt" cx="572" cy="170.0" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Sep: ~4.40M sessions</title></circle><circle class="pt" cx="630" cy="156.4" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Oct: ~5.00M sessions</title></circle><circle class="pt" cx="688" cy="144.5" r="4.5" fill="#f2a43a"><title>Google/Bing Shopping · Nov 26: ~5.52M sessions</title></circle><text class="dl" x="700" y="148.5">Shopping 5.5M</text><polyline class="ln" stroke="#3b6fd4" points="50,222.3 108,198.4 166,207.5 224,209.8 282,214.3 340,206.4 398,211.4 456,203.6 514,208.2 572,196.1 630,191.1 688,191.6"/><circle class="pt" cx="50" cy="222.3" r="4.5" fill="#3b6fd4"><title>SEA Generic · Dec 25: ~2.10M sessions</title></circle><circle class="pt" cx="108" cy="198.4" r="4.5" fill="#3b6fd4"><title>SEA Generic · Jan: ~3.15M sessions</title></circle><circle class="pt" cx="166" cy="207.5" r="4.5" fill="#3b6fd4"><title>SEA Generic · Feb: ~2.75M sessions</title></circle><circle class="pt" cx="224" cy="209.8" r="4.5" fill="#3b6fd4"><title>SEA Generic · Mar: ~2.65M sessions</title></circle><circle class="pt" cx="282" cy="214.3" r="4.5" fill="#3b6fd4"><title>SEA Generic · Apr: ~2.45M sessions</title></circle><circle class="pt" cx="340" cy="206.4" r="4.5" fill="#3b6fd4"><title>SEA Generic · May: ~2.80M sessions</title></circle><circle class="pt" cx="398" cy="211.4" r="4.5" fill="#3b6fd4"><title>SEA Generic · Jun: ~2.58M sessions</title></circle><circle class="pt" cx="456" cy="203.6" r="4.5" fill="#3b6fd4"><title>SEA Generic · Jul: ~2.92M sessions</title></circle><circle class="pt" cx="514" cy="208.2" r="4.5" fill="#3b6fd4"><title>SEA Generic · Aug: ~2.72M sessions</title></circle><circle class="pt" cx="572" cy="196.1" r="4.5" fill="#3b6fd4"><title>SEA Generic · Sep: ~3.25M sessions</title></circle><circle class="pt" cx="630" cy="191.1" r="4.5" fill="#3b6fd4"><title>SEA Generic · Oct: ~3.47M sessions</title></circle><circle class="pt" cx="688" cy="191.6" r="4.5" fill="#3b6fd4"><title>SEA Generic · Nov 26: ~3.45M sessions</title></circle><text class="dl" x="700" y="195.6">Generic 3.5M</text><polyline class="ln" stroke="#0a8a3f" points="50,256.6 108,255.8 166,256.9 224,256.2 282,256.6 340,257.3 398,258.1 456,256.2 514,258.3 572,257.6 630,256.0 688,257.3"/><circle class="pt" cx="50" cy="256.6" r="4.5" fill="#0a8a3f"><title>Display · Dec 25: ~0.59M sessions</title></circle><circle class="pt" cx="108" cy="255.8" r="4.5" fill="#0a8a3f"><title>Display · Jan: ~0.62M sessions</title></circle><circle class="pt" cx="166" cy="256.9" r="4.5" fill="#0a8a3f"><title>Display · Feb: ~0.57M sessions</title></circle><circle class="pt" cx="224" cy="256.2" r="4.5" fill="#0a8a3f"><title>Display · Mar: ~0.60M sessions</title></circle><circle class="pt" cx="282" cy="256.6" r="4.5" fill="#0a8a3f"><title>Display · Apr: ~0.59M sessions</title></circle><circle class="pt" cx="340" cy="257.3" r="4.5" fill="#0a8a3f"><title>Display · May: ~0.56M sessions</title></circle><circle class="pt" cx="398" cy="258.1" r="4.5" fill="#0a8a3f"><title>Display · Jun: ~0.53M sessions</title></circle><circle class="pt" cx="456" cy="256.2" r="4.5" fill="#0a8a3f"><title>Display · Jul: ~0.60M sessions</title></circle><circle class="pt" cx="514" cy="258.3" r="4.5" fill="#0a8a3f"><title>Display · Aug: ~0.52M sessions</title></circle><circle class="pt" cx="572" cy="257.6" r="4.5" fill="#0a8a3f"><title>Display · Sep: ~0.55M sessions</title></circle><circle class="pt" cx="630" cy="256.0" r="4.5" fill="#0a8a3f"><title>Display · Oct: ~0.61M sessions</title></circle><circle class="pt" cx="688" cy="257.3" r="4.5" fill="#0a8a3f"><title>Display · Nov 26: ~0.56M sessions</title></circle><text class="dl" x="700" y="261.3">Display 0.6M</text>
+          </svg>
+      </div>
+      <div class="bignum">
+        <div><b>~91%</b><span>of sessions come from paid channels</span></div>
+        <div class="a"><b>+2.8M</b><span>monthly sessions gained by Shopping since June</span></div>
+        <div>
+          <span style="margin:0;">Share of sessions · Nov 2026</span>
+          <div class="sharebar"><i style="flex:53;background:#f2a43a"></i><i style="flex:33;background:#3b6fd4"></i><i style="flex:5;background:#0a8a3f"></i><i style="flex:9;background:#cfd8d2"></i></div>
+          <span style="font-size:14px;">Shopping 53% · Generic 33% · Display 5% · Other 9%</span>
+        </div>
+      </div>
+    </div>
+    <p class="small">Monthly sessions, legacy domains, approximated from Tableau. "Other" = SEO, direct, … December 2026 omitted.</p>
+  </div>
+  <aside class="notes">Sessions grew from ~6.9M to ~10.5M per month. Our traffic is mostly bought: Google/Bing Shopping (~53%), classic SEA text ads on generic keywords (~33%) and Display (~5%). Shopping drives the growth: +2.8M monthly sessions since June (SEA Generic +0.9M, Display flat). For developers: Shopping and SEA run on the marketing feeds and landing pages we build — feed quality and landing-page conversion directly decide whether a click pays off.</aside>
+</section>
+
+<!-- 13 PAGE TYPES -->
+<section data-chapter="numbers">
+  <div class="page">
+    <h2 class="hl">Four page templates. The product page leads.</h2>
+    <div class="pt4">
+      <div class="g"><b>Product page</b><p>One product, all its offers from many merchants.</p><div class="k">sessions / month</div><div class="v">5.6M</div><div class="k">CVR</div><div class="v">0.73</div></div>
+      <div><b>Query page</b><p>Results for a generic search — the classic WL entry.</p><div class="k">sessions / month</div><div class="v">4.0M</div><div class="k">CVR</div><div class="v">0.60</div></div>
+      <div><b>Category page</b><p>Browsing a category tree. Small, CVR rising.</p><div class="k">sessions / month</div><div class="v">&lt;0.1M</div><div class="k">CVR</div><div class="v">0.50</div></div>
+      <div><b>Other</b><p>Index pages, content and everything else.</p><div class="k">sessions / month</div><div class="v">0.3M</div><div class="k">CVR</div><div class="v">0.15</div></div>
+    </div>
+    <p class="small">Sessions: Sept 2026 · CVR: recent months · legacy domains. The product page has led on both for most of the year.</p>
+  </div>
+  <aside class="notes">Product pages bring the most traffic and convert best (~73%). Query pages, e.g. "Smartphones günstig", are the historic core and still big. Category and other pages are small. The shift toward product orientation is visible in the data. Performance and quality work on the product page has the biggest leverage.</aside>
+</section>
+
+<!-- 14 SEASONS -->
+<section data-chapter="numbers">
+  <div class="page">
+    <h2 class="hl md">Q4 is our most important quarter.</h2>
+    <div class="cal"><div></div><div class="mh">Jan</div><div class="mh">Feb</div><div class="mh">Mar</div><div class="mh">Apr</div><div class="mh">May</div><div class="mh">Jun</div><div class="mh">Jul</div><div class="mh">Aug</div><div class="mh">Sep</div><div class="mh">Oct</div><div class="mh">Nov</div><div class="mh">Dec</div><div class="rl" style="grid-row:2; grid-column:1;">All brands<span>retail calendar</span></div><div class="ev" style="grid-row:2; grid-column:2 / 3;" title="January sales">Sales</div><div class="ev" style="grid-row:2; grid-column:7 / 9;" title="Summer sales">Summer sales</div><div class="ev pk" style="grid-row:2; grid-column:12 / 13;" title="Black Friday · Cyber Week">Black Friday</div><div class="ev pk" style="grid-row:2; grid-column:13 / 14;" title="Christmas">Christmas</div><div class="rl" style="grid-row:3; grid-column:1;">Electronics<span>electronicaganga, general</span></div><div class="ev" style="grid-row:3; grid-column:8 / 9;" title="Prime Day">Prime Day</div><div class="ev" style="grid-row:3; grid-column:9 / 11;" title="Back to school">Back to school</div><div class="ev pk" style="grid-row:3; grid-column:12 / 14;" title="Gifts · deals peak">Gifts · deals peak</div><div class="rl" style="grid-row:4; grid-column:1;">Home &amp; garden<span>lamaison, todojardincasa</span></div><div class="ev pk" style="grid-row:4; grid-column:4 / 8;" title="Garden season">Garden season</div><div class="ev" style="grid-row:4; grid-column:11 / 13;" title="Winterize">Winterize</div><div class="rl" style="grid-row:5; grid-column:1;">Fashion<span>purefashion, Ladenzeile</span></div><div class="ev" style="grid-row:5; grid-column:2 / 3;" title="Sales">Sales</div><div class="ev" style="grid-row:5; grid-column:4 / 6;" title="Spring collection">Spring collection</div><div class="ev" style="grid-row:5; grid-column:8 / 9;" title="Sales">Sales</div><div class="ev" style="grid-row:5; grid-column:10 / 12;" title="Autumn / winter">Autumn / winter</div><div class="rl" style="grid-row:6; grid-column:1;">Auto parts<span>kfzteile</span></div><div class="ev pk" style="grid-row:6; grid-column:4 / 6;" title="Summer tyres">Summer tyres</div><div class="ev pk" style="grid-row:6; grid-column:11 / 13;" title="Winter tyres">Winter tyres</div><div class="rl" style="grid-row:7; grid-column:1;">Groceries<span>meilleur-prix-epicerie</span></div><div class="ev" style="grid-row:7; grid-column:5 / 6;" title="Easter">Easter</div><div class="ev pk" style="grid-row:7; grid-column:12 / 14;" title="Festive season">Festive season</div></div>
+
+    <p class="pull a">Feeds, campaigns and new domains should be ready before autumn.</p>
+  </div>
+  <aside class="notes">Black Friday and Christmas drive the peak (Nov 2026: record month with ~10.5M sessions). The retail calendar sets our rhythm. Peaks for everyone: Black Friday / Cyber Week and Christmas; January and summer sales (soldes, rebajas, saldi) matter especially in FR, ES and IT. On top, each vertical has its own season: garden in spring, tyre changes in spring and autumn, fashion collections. Plan launches and big changes so they don't collide with the peaks.</aside>
+</section>
+
+<!-- 15 SEGMENTS -->
+<section id="market" data-chapter="market">
+  <div class="page">
+    <div>
+      <h2 class="hl">A ~5–6% segment of idealo. Small, but efficient.</h2>
+      <p class="sub" style="margin-top:14px;">Full year 2025, lead-ins and clickouts — idealo.de dwarfs everything.</p>
+    </div>
+    <div class="lg"><span><i style="background:var(--green)"></i>Lead-ins (visits in)</span><span><i style="background:var(--amber)"></i>Clickouts (to merchants)</span></div>
+    <div class="seg">
+      <div class="sg wl"><div class="n">Whitelabels<small>8 legacy brands</small></div><div class="bb"><i style="width:5.9%"><em>73.9M</em></i><i class="c" style="width:3.6%"><em>45.7M</em></i></div></div>
+      <div class="sg"><div class="n">idealo international<small>🇮🇹🇫🇷🇪🇸🇬🇧🇦🇹</small></div><div class="bb"><i style="width:23.9%"><em>301.5M</em></i><i class="c" style="width:10.4%"><em>131.2M</em></i></div></div>
+      <div class="sg"><div class="n">idealo.de<small>🇩🇪 the core</small></div><div class="bb"><i style="width:88%"><em>1,108M</em></i><i class="c" style="width:50.1%"><em>630.4M</em></i></div></div>
+    </div>
+  </div>
+  <aside class="notes">Lead-ins are a different metric than the sessions shown before. Honest framing: across all idealo, the Whitelabels are a ~5–6% segment by clickouts. Not small vs. the international sites alone (~25–35%), but idealo.de is the business. The story is efficiency: a ~10-person team drives this.</aside>
+</section>
+
+<!-- 16 COMPETITORS -->
+<section data-chapter="market">
+  <div class="page">
+    <h2 class="hl md">Our real competition sits in the ad auction.</h2>
+    <div class="big4"><span>Google Shopping &amp; CSS partners</span><span>Amazon</span><span>AI assistants</span><span>Merchants bidding on our keywords</span></div>
+    <div class="comp">
+      <div><b>🇩🇪🇦🇹 Germany &amp; Austria</b><span>Geizhals · billiger.de · Check24 · guenstiger.de</span></div>
+      <div><b>🇫🇷 France</b><span>Kelkoo · LeDénicheur</span></div>
+      <div><b>🇪🇸 Spain</b><span>Kelkoo</span></div>
+      <div><b>🇮🇹 Italy</b><span>Trovaprezzi · Kelkoo</span></div>
+      <div><b>🇬🇧🇮🇪 UK &amp; Ireland</b><span>PriceRunner · PriceSpy</span></div>
+      <div><b>🇨🇭 Switzerland</b><span>Toppreise · Comparis</span></div>
+    </div>
+  </div>
+  <aside class="notes">Everyone bidding on the same keywords and Shopping slots drives up our cost per click. Classic price-comparison competitors differ per market: Geizhals, billiger.de, Check24 and guenstiger.de in DACH; Kelkoo and LeDénicheur in France; Kelkoo in Spain; Trovaprezzi and Kelkoo in Italy; PriceRunner and PriceSpy in the UK & Ireland; Toppreise and Comparis in Switzerland. The bigger forces are pan-European: Google Shopping with its CSS partners, Amazon as the default start of product search, and increasingly AI assistants (ChatGPT, Gemini, …). Because we buy traffic, every bidder on our keywords is a competitor. (Competitor list to be checked.)</aside>
+</section>
+
+<!-- 17 TEAM -->
+<section id="people" data-chapter="people">
+  <div class="page">
+    <div>
+      <h2 class="hl md">A small team. Focused, pragmatic, fast.</h2>
+    </div>
+    <div class="crew">
+      <div class="p"><img src="assets/team/RaikLasner.jpeg" alt="Raik Lasner"><b>Raik Lasner</b><span>Product Owner · Team Lead</span></div>
+      <div class="p"><img src="assets/team/francois-xavier-thiebaud.webp" alt="François Xavier Thiébaud"><b>François X. Thiébaud</b><span>Head of Whitelabels</span></div>
+      <div class="p"><img src="assets/team/Steven Ladewig.png" alt="Steven Ladewig"><b>Steven Ladewig</b><span>Developer</span></div>
+      <div class="p"><img src="assets/team/MartenLosansky.jpeg" alt="Marten Losansky"><b>Marten Losansky</b><span>Developer</span></div>
+      <div class="p"><img src="assets/team/OlehTsymaienko.png" alt="Oleh Tsymaienko"><b>Oleh Tsymaienko</b><span>Developer</span></div>
+      <div class="p new"><img src="assets/team/Anirudh.jpeg" alt="Anirudh"><b>Anirudh</b><span>Developer · welcome!</span></div>
+      <div class="p"><img src="assets/team/veronicabahr.webp" alt="Veronica Bahr"><b>Veronica Bahr</b><span>Content</span></div>
+      <div class="p"><img src="assets/team/emelinenatter.avif" alt="Emeline Natter"><b>Emeline Natter</b><span>Content</span></div>
+      <div class="p"><img src="assets/team/janachtermann.png" alt="Jan Achtermann"><b>Jan Achtermann</b><span>SEO</span></div>
+      <div class="p"><img src="assets/team/CarloBöhm.jpeg" alt="Carlo Böhm"><b>Carlo Böhm</b><span>Display</span></div>
+      <div class="p"><img src="assets/team/jorgebravocastrejon.jpg" alt="Jorge Bravo Castrejón"><b>Jorge Bravo Castrejón</b><span>SEA</span></div>
+    </div>
+  </div>
+  <aside class="notes">A deliberately small team — and Anirudh, welcome aboard! That's why we work focused, pragmatic and fast.</aside>
+</section>
+
+<!-- 18 AI CHALLENGE -->
+<section id="future" data-chapter="future">
+  <div class="page">
+    <div class="split" style="align-items:center;">
+      <div style="display:grid;gap:24px;">
+        <h2 class="hl md">Domains double. The team doesn't.</h2>
+        <div class="scl" aria-label="Domains vs team size">
+          <div class="c"><b>8</b><i style="height:90px"></i><span>2025</span></div>
+          <div class="c"><b>12</b><i style="height:135px"></i><span>today</span></div>
+          <div class="c f"><b>16</b><i style="height:180px"></i><span>mid 2027</span></div>
+          <div class="c p"><b>~10</b><i style="height:112px"></i><span>people</span></div>
+        </div>
+        <p class="small">Every new domain has to cost us less effort than the last one. Focus 1 of 2: AI transformation.</p>
+      </div>
+      <div class="feat" style="gap:18px;">
+        <div><b>MCP: AI in our tools</b><span>Assistants work directly in Jira &amp; Confluence — e.g. feature wishes to refined tickets.</span></div>
+        <div><b>One template, many brands</b><span>Logo, colours, categories and language vary; the rest is reused.</span></div>
+        <div><b>Configure, don't code</b><span>Top shops, manufacturers, category showcases via AiCon.</span></div>
+        <div class="a"><b>Content at scale</b><span>AI-assisted content, so new markets don't start from zero.</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">This is the core challenge of the next two years: we go from 8 to 16 domains with roughly the same team. That only works if AI becomes part of how we work — MCP lets AI act directly in our tools instead of us copying things around. New domains are built from a shared template; index-page parts are configurable via AiCon; AI-assisted content and formats help each new market. Goal: systems more automated, leaner to operate, AI-ready.</aside>
+</section>
+
+<!-- 19 GROWTH -->
+<section data-chapter="future">
+  <div class="page">
+    <div class="gr"><b>12<small>live today</small></b><div class="tr"></div><b class="f">16<small>target · mid 2027</small></b></div>
+    <div>
+      <p class="q" style="font-size:22px;margin-bottom:14px;">Focus 2 of 2: growth &amp; expansion — next in the pipeline</p>
+      <div class="pipe4">
+        <div class="pc"><div class="im" style="background-image:url('assets/brands/ladenzeile.webp')"></div><div class="cp"><b>ladenzeile.de</b><span>🇩🇪 fashion, home &amp; tech</span><em>theme ready</em></div></div>
+        <div class="pc"><div class="ph">FR</div><div class="cp"><b>shopalike.fr</b><span>French sister of Ladenzeile</span><em>reactivation</em></div></div>
+        <div class="pc"><div class="ph">IE</div><div class="cp"><b>pricefinder.ie</b><span>Ireland · general</span><em>new market</em></div></div>
+        <div class="pc"><div class="ph">CH</div><div class="cp"><b>auspreiser.ch</b><span>Switzerland · general</span><em>new market</em></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Four new domains are already live. Next: Ladenzeile and Shopalike, then pricefinder.ie and auspreiser.ch — our first markets where idealo itself isn't present. Goal remains to double the 2025 portfolio by mid 2027.</aside>
+</section>
+
+<!-- 20 FORMATS -->
+<section data-chapter="future">
+  <div class="page">
+    <div>
+      <h2 class="hl md">Beyond the query page: new formats for preis.de</h2>
+    </div>
+    <div class="fmt">
+      <div><img src="assets/formats/scrollytelling.webp" alt="Scrollytelling draft"><b>Scrollytelling</b><span>Guides and product stories told while scrolling — ending in the best price.</span></div>
+      <div><img src="assets/formats/produktvergleich.webp" alt="Product comparison draft"><b>Product comparison</b><span>A product vs. its variants and similar models, with the key differences.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Two drafts, planned under the preis.de brand (mock-ups use the auspreiser.de look): scrollytelling (e.g. "winterize your garden", Huawei Watch GT 5 Pro story) and a product comparison page. Both move us from pure query pages toward product-centric content — part of the shift toward stronger product orientation.</aside>
+</section>
+
+<!-- 21 FOR YOU -->
+<section id="you" data-chapter="you">
+  <div class="page">
+    <h2 class="hl">What this means for your work</h2>
+    <div class="feat c3" style="gap:26px 36px;">
+      <div><b>auspreiser.de is the reference</b><span>Half our traffic. New domains reuse its schema and the shared template.</span></div>
+      <div><b>Mobile first</b><span>3 of 4 sessions are on a phone. Test there first, keep pages fast.</span></div>
+      <div><b>Product page = biggest lever</b><span>Most sessions, best conversion.</span></div>
+      <div><b>Feeds pay for traffic</b><span>~91% is paid. Feed quality and conversion decide if a click pays off.</span></div>
+      <div><b>Clickouts are revenue</b><span>Keep the path to the merchant short. Tracking must be right.</span></div>
+      <div class="a"><b>Built to scale</b><span>12 → 16 domains, same team: configure, reuse, automate with AI.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Six things to take away as a developer. auspreiser.de is the reference: half of our traffic; new domains reuse the auspreiser-like schema and a shared template. Mobile first: 3 of 4 sessions are on a phone. Product page = biggest lever: most sessions, best conversion — changes there have the largest impact. Feeds & landing pages pay for traffic: ~91% of sessions are paid (Shopping, SEA, Display). Clickouts are revenue: every change should keep the path to the merchant short; tracking must be correct. Built to scale: 12 → 16 domains with the same team. If you remember only one: a mobile user landing on a product page and clicking out to a merchant — that is the core path of our business.</aside>
+</section>
+
+<!-- 22 MOTTOS -->
+<section class="dark" data-chapter="you" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="mot">
+      <div><img src="assets/misc/cashcow.webp" alt="Cash cow in a field"><div class="q">"Better be a cash cow than a poor dog."</div><p>We don't have to be the most glamorous product — we create sustainable value, efficiently.</p></div>
+      <div><img src="assets/misc/Good enough to move, smart enough to improve.jpg" alt="Paper jet"><div class="q">"Good enough to move, smart enough to improve."</div><p>Stay small, agile and lightweight: decide fast, test fast, adapt fast.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Two mottos to remember. These lines capture the mindset: be a reliable cash cow, and ship fast while staying smart enough to keep improving. Welcome aboard.</aside>
+</section>
+
+<!-- 23 GLOSSARY -->
+<section data-chapter="you">
+  <div class="page top">
+    <h2 class="hl md">Glossary</h2>
+    <div class="gl">
+      <div><h3>Business &amp; brands</h3><dl><dt>Whitelabel (WL)</dt><dd>Alternative price-comparison brand run by idealo via Panther Holding, using idealo's offers.</dd><dt>Legacy domains</dt><dd>The 8 WL brands live before 2026 — what Tableau data currently covers.</dd><dt>auspreiser-like</dt><dd>The shared page schema/theme of the general brands, based on auspreiser.de.</dd><dt>Merchant</dt><dd>Online shop that lists offers at idealo and pays per click.</dd><dt>EAN</dt><dd>Product barcode number — the key for matching offers to one product.</dd><dt>AiCon</dt><dd>Tool to configure parts of WL index pages (top shops, manufacturers, category showcases).</dd><dt>MCP</dt><dd>Model Context Protocol — connects AI assistants directly to tools like Jira and Confluence.</dd></dl></div>
+      <div><h3>Traffic &amp; marketing</h3><dl><dt>SEA / SEM</dt><dd>Paid search ads on Google &amp; Bing — text ads (Generic) and Shopping.</dd><dt>SEA Generic</dt><dd>Classic text ads on (long-tail) keywords.</dd><dt>Shopping</dt><dd>Google/Bing product ads with image &amp; price, built from our product feeds.</dd><dt>CSS</dt><dd>Comparison Shopping Service — partners that place Shopping ads in the EU.</dd><dt>Display</dt><dd>Banner/visual ads on third-party sites.</dd><dt>Head term / long tail</dt><dd>Popular, expensive keyword vs. cheap, specific keyword combination.</dd><dt>Marketing feed</dt><dd>Product data we send to ad platforms (title, price, image, EAN).</dd></dl></div>
+      <div><h3>Pages &amp; metrics</h3><dl><dt>Query page</dt><dd>Results for a generic search, e.g. "Smartphones günstig".</dd><dt>Product page</dt><dd>One product with all its offers — our biggest page type.</dd><dt>Category page</dt><dd>Browsing a category tree.</dd><dt>Session</dt><dd>One visit to one of our sites.</dd><dt>Lead-in</dt><dd>Incoming visit as counted in idealo reporting (used for 2025 totals).</dd><dt>Clickout</dt><dd>A user clicks an offer and leaves for the merchant — this is how we earn.</dd><dt>CVR / CPC</dt><dd>Clickouts per session · cost (or price) per click.</dd></dl></div>
+    </div>
+  </div>
+  <aside class="notes">Reference slide — the terms you'll hear in your first weeks. Keep it open while reading Tableau dashboards and Jira tickets.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'fade', backgroundTransition: 'fade',
+    width: 1280, height: 720, margin: 0, center: false, plugins: [ RevealNotes ]
+  });
+  const nav = document.getElementById('site-nav');
+  const btns = nav.querySelectorAll('button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    const i = Reveal.getIndices(document.getElementById(b.dataset.go)); Reveal.slide(i.h, i.v);
+  }));
+  function sync(e){
+    const s = e.currentSlide;
+    nav.classList.toggle('dark', s.classList.contains('dark'));
+    btns.forEach(b => b.classList.toggle('on', b.dataset.go === s.dataset.chapter));
+  }
+  Reveal.on('ready', sync); Reveal.on('slidechanged', sync);
+</script>
+</body>
+</html>

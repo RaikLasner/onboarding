@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How we work — The Whitelabels</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#0d3b24; --green:#0a8a3f; --leaf:#5fd08b; --mint:#eaf5ee; --mint2:#d5ecdd;
+      --ink:#102018; --mute:#5d6d64; --line:#dde7e0; --amber:#f2a43a; --amber-soft:#fdf1de;
+      --red:#d9473b; --red-soft:#fbe7e5; --white:#fff;
+    }
+    .reveal{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);font-size:26px;}
+    .reveal .slides{text-align:left;}
+    .reveal .slides section{padding:0;}
+    .reveal h1,.reveal h2,.reveal h3{font-family:"Bricolage Grotesque",sans-serif;text-transform:none;color:inherit;margin:0;letter-spacing:-0.025em;}
+    .reveal p{margin:0;line-height:1.45;}
+    .reveal ul{margin:0;}
+    .page{height:720px;box-sizing:border-box;padding:104px 72px 48px;display:flex;flex-direction:column;justify-content:center;gap:34px;}
+    .page.top{justify-content:flex-start;padding-top:118px;}
+
+    /* headline system */
+    .hl{font-size:56px;font-weight:700;line-height:1.02;max-width:20ch;}
+    .hl.xl{font-size:76px;max-width:16ch;}
+    .hl.md{font-size:46px;max-width:24ch;}
+    .sub{font-size:23px;color:var(--mute);max-width:52ch;line-height:1.45;}
+    .q{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;}
+
+    /* feature row — website style */
+    .feat{display:grid;gap:36px;}
+    .feat.c2{grid-template-columns:repeat(2,1fr);} .feat.c3{grid-template-columns:repeat(3,1fr);} .feat.c4{grid-template-columns:repeat(4,1fr);}
+    .feat > div{border-top:3px solid var(--green);padding-top:14px;}
+    .feat > div.a{border-top-color:var(--amber);}
+    .feat > div.r{border-top-color:var(--red);}
+    .feat > div.o{border-top-color:var(--line);}
+    .feat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:700;line-height:1.15;margin-bottom:6px;}
+    .feat span{display:block;font-size:18px;color:var(--mute);line-height:1.4;}
+    .feat.lg b{font-size:30px;}
+
+    .pull{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:28px;line-height:1.2;color:var(--green);max-width:40ch;}
+    .pull.a{color:#b86d0e;}
+    .small{font-size:17px;color:var(--mute);max-width:70ch;}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    .split.w{grid-template-columns:1.15fr 1fr;}
+    .split.n{grid-template-columns:0.9fr 1.1fr;}
+
+    /* fixed site nav */
+    #site-nav{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:40;font-family:"Instrument Sans",sans-serif;font-size:14px;transition:color .3s;}
+    #site-nav .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;}
+    #site-nav .logo i{width:22px;height:22px;border-radius:6px;background:var(--green);display:inline-block;position:relative;}
+    #site-nav .logo i::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:12px;border-radius:2px;background:#fff;box-shadow:7px 0 0 rgba(255,255,255,.55);}
+    #site-nav nav{display:flex;gap:4px;}
+    #site-nav button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;color:var(--mute);font-weight:500;}
+    #site-nav button:hover{background:var(--mint);color:var(--ink);}
+    #site-nav button:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+    #site-nav button.on{background:var(--ink);color:#fff;}
+    #site-nav.dark .logo{color:#fff;}
+    #site-nav.dark button{color:rgba(255,255,255,.7);}
+    #site-nav.dark button:hover{background:rgba(255,255,255,.12);color:#fff;}
+    #site-nav.dark button.on{background:#fff;color:var(--forest);}
+    .reveal .slide-number{background:transparent;color:var(--mute);font-family:"Instrument Sans";font-size:13px;left:28px;right:auto;bottom:16px;}
+    .reveal .controls{color:var(--green);}
+
+    /* dark chapter hero */
+    .dark{color:#fff;}
+    .chapter .page{justify-content:flex-end;padding-bottom:72px;gap:26px;}
+    .chapter .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:200px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.22);position:absolute;right:64px;top:120px;}
+    .chapter .hl{font-size:72px;max-width:15ch;color:#fff;}
+    .chapter .answer{font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-size:30px;color:var(--leaf);max-width:32ch;}
+    .chapter .answer small{display:block;font-family:"Instrument Sans";font-size:16px;color:rgba(255,255,255,.55);margin-bottom:6px;font-weight:500;}
+    .chapter .inside{display:flex;gap:10px;flex-wrap:wrap;}
+    .chapter .inside span{font-size:16px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);}
+
+    /* cover */
+    .cover .page{justify-content:center;gap:28px;}
+    .cover .hl{font-size:120px;line-height:.92;color:#fff;max-width:none;letter-spacing:-0.04em;}
+    .cover .sub{color:rgba(255,255,255,.75);font-size:24px;}
+    .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:620px;position:relative;margin-top:12px;}
+    .mini .col{border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);height:150px;padding:10px;box-sizing:border-box;}
+    .mini .col em{font-style:normal;font-size:13px;color:rgba(255,255,255,.6);display:block;margin-bottom:8px;}
+    .mini .ghost{height:26px;border-radius:7px;background:rgba(255,255,255,.1);margin-bottom:7px;}
+    .mini .mover{position:absolute;left:10px;top:38px;width:135px;height:46px;border-radius:9px;background:#fff;color:var(--forest);font-weight:600;font-size:13px;padding:7px 10px;box-sizing:border-box;box-shadow:0 10px 24px rgba(0,0,0,.25);}
+    .mini .mover small{display:block;color:var(--green);font-size:11px;}
+    .present .mini .mover{animation:travel 5.5s cubic-bezier(.6,0,.25,1) .6s infinite;}
+    @keyframes travel{0%,14%{transform:translateX(0)}28%,42%{transform:translateX(158px)}56%,70%{transform:translateX(316px)}84%,100%{transform:translateX(474px)}}
+
+    /* cadence ladder */
+    .ladder{display:grid;gap:14px;}
+    .ladder .rw{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center;}
+    .ladder .fq{font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;color:var(--mute);text-align:right;}
+    .ladder .ms{display:flex;gap:12px;flex-wrap:wrap;}
+    .mt{background:var(--mint);border-radius:14px;padding:11px 18px;}
+    .mt b{font-family:"Bricolage Grotesque";font-size:21px;display:block;}
+    .mt span{font-size:15px;color:var(--mute);}
+    .mt.a{background:var(--amber-soft);}
+    .mt.g{background:var(--green);color:#fff;} .mt.g span{color:rgba(255,255,255,.8);}
+
+    /* metro line */
+    .metro{position:relative;padding-top:4px;}
+    .metro .lbl{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;margin-bottom:14px;}
+    .metro .lbl span{font-family:"Instrument Sans";font-weight:400;color:var(--mute);font-size:16px;margin-left:8px;}
+    .metro .ln{display:flex;position:relative;}
+    .metro .ln::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:4px;background:var(--mint2);border-radius:2px;}
+    .metro .st{flex:1;position:relative;padding-top:30px;font-size:15px;line-height:1.25;color:var(--ink);padding-right:8px;}
+    .metro .st::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--green);box-sizing:border-box;}
+    .metro .st.end::before{background:var(--green);}
+    .metro .st.end{font-weight:600;color:var(--green);}
+    .metro.b .st::before{border-color:var(--amber);} .metro.b .st.end::before{background:var(--amber);border-color:var(--amber);} .metro.b .st.end{color:#b86d0e;}
+
+    /* streams merge */
+    .streams{display:grid;grid-template-columns:1.55fr 56px 1fr;align-items:center;gap:0;}
+    .streams .in{display:grid;gap:18px;}
+    .chainx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;}
+    .chainx i{font-style:normal;color:var(--amber);font-weight:700;}
+    .chainx span{background:var(--mint);padding:6px 11px;border-radius:999px;white-space:nowrap;}
+    .chainx .h{font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;background:none;padding:0;width:100%;}
+    .merge{height:150px;position:relative;}
+    .merge::before,.merge::after{content:"";position:absolute;left:0;right:10px;height:50%;border:3px solid var(--amber);}
+    .merge::before{top:0;border-left:0;border-bottom:0;border-top-right-radius:30px;}
+    .merge::after{bottom:0;border-left:0;border-top:0;border-bottom-right-radius:30px;}
+    .out{display:grid;gap:10px;}
+    .out div{background:var(--green);color:#fff;border-radius:14px;padding:12px 18px;font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;}
+    .out div:nth-child(1){background:var(--forest);} .out div:nth-child(4){background:var(--leaf);color:var(--forest);}
+
+    /* kanban board */
+    .board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .bc{background:#f4f8f5;border-radius:16px;padding:12px;min-height:270px;}
+    .bc h4{margin:0 0 10px;font-family:"Bricolage Grotesque";font-size:17px;display:flex;flex-direction:column;color:var(--ink);line-height:1.15;min-height:38px;}
+    .bc h4 small{font-family:"Instrument Sans";font-weight:500;color:var(--mute);font-size:13px;}
+    .bc.red{background:var(--red-soft);} .bc.red h4,.bc.red h4 small{color:var(--red);}
+    .tk{background:#fff;border-radius:9px;padding:9px 10px;font-size:14px;margin-bottom:8px;box-shadow:0 1px 0 var(--line);}
+    .tk.p{border-left:4px solid var(--green);}
+    .tk small{color:var(--mute);display:block;font-size:11px;}
+
+    /* big steps (true sequences) */
+    .seq{display:grid;gap:22px;}
+    .seq.h{grid-template-columns:repeat(var(--n),1fr);gap:26px;}
+    .seq .s{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;}
+    .seq.h .s{grid-template-columns:1fr;gap:12px;}
+    .seq .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:48px;line-height:.9;color:var(--green);}
+    .seq b{font-family:"Bricolage Grotesque";font-size:23px;display:block;line-height:1.15;}
+    .seq span{font-size:17px;color:var(--mute);display:block;margin-top:4px;line-height:1.4;}
+
+    .callout{background:var(--forest);color:#fff;border-radius:22px;padding:28px 30px;}
+    .callout .q{font-size:30px;line-height:1.1;margin-bottom:12px;}
+    .callout p{color:rgba(255,255,255,.78);font-size:18px;}
+    .callout.mint{background:var(--mint);color:var(--ink);} .callout.mint p{color:var(--mute);}
+    .callout.amb{background:var(--amber-soft);color:var(--ink);} .callout.amb p{color:var(--mute);}
+    .callout.red{background:var(--red-soft);color:var(--ink);} .callout.red .q{color:var(--red);} .callout.red p{color:var(--ink);}
+    .callout ul{padding-left:1.1em;font-size:18px;line-height:1.5;}
+    .callout.dark-l li{color:rgba(255,255,255,.85);}
+
+    /* big words list */
+    .words{display:flex;flex-direction:column;gap:2px;}
+    .words div{font-family:"Bricolage Grotesque";font-weight:700;font-size:40px;line-height:1.2;color:var(--ink);display:flex;align-items:baseline;gap:18px;}
+    .words div span{font-family:"Instrument Sans";font-weight:400;font-size:18px;color:var(--mute);}
+    .words div.g{color:var(--green);}
+
+    /* RICE */
+    .rice{display:flex;align-items:flex-start;gap:20px;}
+    .rice .t{text-align:center;width:180px;}
+    .rice .t b{font-family:"Bricolage Grotesque";font-weight:800;font-size:110px;line-height:1;color:var(--green);display:block;}
+    .rice .t.e b{color:var(--amber);}
+    .rice .t strong{display:block;font-size:22px;font-family:"Bricolage Grotesque";}
+    .rice .t span{font-size:15px;color:var(--mute);display:block;line-height:1.35;margin-top:4px;}
+    .rice .op{font-family:"Bricolage Grotesque";font-size:60px;color:var(--line);font-weight:700;padding-top:22px;}
+    .rice .div{display:flex;flex-direction:column;align-items:center;}
+
+    /* question list */
+    .qs{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;}
+    .qs div{font-family:"Bricolage Grotesque";font-weight:500;font-size:25px;line-height:1.2;padding-left:30px;position:relative;}
+    .qs div::before{content:"?";position:absolute;left:0;top:0;color:var(--green);font-weight:800;}
+    .qs div.a::before{color:var(--amber);}
+
+    /* lifecycle track */
+    .track{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+    .track .st{background:#f4f8f5;border-radius:12px;padding:14px 12px;min-height:96px;}
+    .track .st b{font-family:"Bricolage Grotesque";font-size:20px;display:block;}
+    .track .st span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:5px;}
+    .track .st.d{background:var(--green);color:#fff;} .track .st.d span{color:rgba(255,255,255,.8);}
+    .owners{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;font-size:14px;font-weight:600;}
+    .owners div{border-top:3px solid var(--line);padding-top:6px;color:var(--mute);}
+    .owners .dv{grid-column:3 / 7;border-top-color:var(--green);color:var(--green);}
+    .owners .po{grid-column:7;border-top-color:var(--amber);color:#b86d0e;}
+
+    /* checks */
+    .checks{display:grid;gap:10px;}
+    .checks div{font-size:19px;padding-left:34px;position:relative;line-height:1.35;}
+    .checks div::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--green);}
+    .checks div::after{content:"";position:absolute;left:7px;top:8px;width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+    .checks.x div::before{background:var(--amber);}
+    .checks.x div::after{border:none;width:10px;height:2.5px;background:#fff;transform:none;left:6px;top:13px;}
+
+    /* chat mock */
+    .chat{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(13,59,36,.10);display:grid;grid-template-columns:230px 1fr;height:330px;}
+    .chat .side{background:var(--forest);color:#fff;padding:18px 14px;font-size:15px;}
+    .chat .side .ws{font-family:"Bricolage Grotesque";font-weight:700;font-size:17px;margin-bottom:14px;}
+    .chat .side div.c{padding:6px 10px;border-radius:8px;color:rgba(255,255,255,.75);margin-bottom:2px;}
+    .chat .side div.c.on{background:rgba(255,255,255,.14);color:#fff;}
+    .chat .side div.c small{display:block;font-size:11px;color:rgba(255,255,255,.45);}
+    .chat .side .sep{font-size:11px;color:rgba(255,255,255,.45);margin:10px 10px 4px;}
+    .chat .main{padding:18px 20px;display:flex;flex-direction:column;gap:12px;font-size:15px;}
+    .msg{display:grid;grid-template-columns:34px 1fr;gap:10px;}
+    .msg .av{width:34px;height:34px;border-radius:9px;background:var(--mint2);}
+    .msg .av.a{background:var(--amber);} .msg .av.r{background:var(--red);}
+    .msg b{font-size:14px;} .msg p{font-size:15px;line-height:1.35;}
+    .msg .alert{color:var(--red);font-weight:700;}
+    .msg .th{font-size:12px;color:var(--green);font-weight:600;margin-top:3px;}
+
+    /* jira mock */
+    .jira{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 20px 50px rgba(13,59,36,.10);font-size:15px;}
+    .jira .key{color:var(--mute);font-size:13px;}
+    .jira .ttl{font-family:"Bricolage Grotesque";font-weight:700;font-size:21px;margin:2px 0 12px;}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+    .tag{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#f4f8f5;}
+    .tag.r{background:var(--red-soft);color:var(--red);} .tag.a{background:var(--amber-soft);color:#b86d0e;} .tag.g{background:var(--mint);color:var(--green);}
+    .cm{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;display:grid;grid-template-columns:28px 1fr;gap:10px;}
+    .cm .av{width:28px;height:28px;border-radius:50%;background:var(--mint2);}
+    .cm p{font-size:14px;color:var(--ink);} .cm p small{color:var(--mute);display:block;}
+
+    /* staircase */
+    .stairs{display:grid;gap:8px;}
+    .stairs .sr{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:20px;}
+    .stairs .who{font-size:16px;color:var(--mute);text-align:right;}
+    .stairs .bar{border-radius:12px;padding:11px 18px;font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;background:var(--mint);}
+    .stairs .sr:nth-child(1) .bar{width:40%;background:#f4f8f5;}
+    .stairs .sr:nth-child(2) .bar{width:52%;background:#eef6f1;}
+    .stairs .sr:nth-child(3) .bar{width:64%;background:var(--mint);}
+    .stairs .sr:nth-child(4) .bar{width:76%;background:var(--mint2);}
+    .stairs .sr:nth-child(5) .bar{width:88%;background:var(--leaf);}
+    .stairs .sr:nth-child(6) .bar{width:100%;background:var(--green);color:#fff;}
+
+    /* severity scale */
+    .sev{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:22px;overflow:hidden;}
+    .sev > div{padding:26px 26px 28px;}
+    .sev .s1{background:var(--red);color:#fff;} .sev .s2{background:var(--amber);color:var(--ink);} .sev .s3{background:#f4f8f5;}
+    .sev .lv{font-size:15px;font-weight:600;opacity:.8;margin-bottom:8px;}
+    .sev b{font-family:"Bricolage Grotesque";font-size:32px;display:block;line-height:1.05;margin-bottom:10px;}
+    .sev p{font-size:17px;line-height:1.4;}
+
+    /* freeze banner */
+    .freeze{background:var(--red);color:#fff;border-radius:22px;padding:26px 30px;}
+    .freeze .q{font-size:30px;margin-bottom:12px;}
+    .freeze div.no{font-size:20px;padding:6px 0 6px 34px;position:relative;}
+    .freeze div.no::before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border:2.5px solid #fff;border-radius:50%;box-sizing:border-box;}
+    .freeze div.no::after{content:"";position:absolute;left:3px;top:18px;width:14px;height:2.5px;background:#fff;transform:rotate(-45deg);}
+
+    /* fork */
+    .fork{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .fork .root{grid-column:1 / -1;text-align:center;font-family:"Bricolage Grotesque";font-weight:700;font-size:26px;background:var(--forest);color:#fff;border-radius:16px;padding:16px;}
+    .fork .br{border-radius:16px;padding:18px 20px;background:var(--mint);}
+    .fork .br.a{background:var(--amber-soft);}
+    .fork .br small{font-size:14px;color:var(--mute);font-weight:600;display:block;margin-bottom:4px;}
+    .fork .br b{font-family:"Bricolage Grotesque";font-size:22px;display:block;}
+    .fork .br span{font-size:15px;color:var(--mute);}
+
+    /* retro board */
+    .retro{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .retro div{border-radius:16px;padding:18px 20px;min-height:92px;}
+    .retro div b{font-family:"Bricolage Grotesque";font-size:23px;display:block;}
+    .retro div span{font-size:16px;color:var(--mute);}
+    .retro .r1{background:var(--mint);} .retro .r2{background:var(--mint2);} .retro .r3{background:var(--amber-soft);} .retro .r4{background:var(--red-soft);}
+
+    /* hybrid */
+    .people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .people .p{text-align:center;}
+    .people img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;display:block;margin:0 auto 10px;}
+    .people b{font-family:"Bricolage Grotesque";font-size:20px;display:block;}
+    .people span{font-size:14px;color:var(--mute);}
+    .where{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--green);}
+    .where.r{background:var(--amber-soft);color:#b86d0e;}
+    .day{position:relative;margin-top:6px;}
+    .day .bar{height:54px;border-radius:14px;background:#f4f8f5;position:relative;overflow:hidden;}
+    .day .core{position:absolute;top:0;bottom:0;left:20%;width:40%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque";font-weight:700;font-size:19px;}
+    .day .flex{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mute);}
+    .day .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px;}
+
+    /* principles */
+    .princ{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px;}
+    .princ div{font-family:"Bricolage Grotesque";font-weight:700;font-size:25px;line-height:1.15;color:#fff;display:grid;grid-template-columns:44px 1fr;}
+    .princ div i{font-style:normal;color:var(--leaf);font-weight:800;}
+
+    @media (prefers-reduced-motion: reduce){
+      .present .mini .mover{animation:none;transform:translateX(316px);}
+      .reveal .slides section{transition:none !important;}
+    }
+  </style>
+</head>
+<body>
+<header id="site-nav">
+  <div class="logo"><i></i>How we work</div>
+  <nav>
+    <button data-go="organize">Organize</button>
+    <button data-go="sources">Sources</button>
+    <button data-go="prioritize">Prioritize</button>
+    <button data-go="deliver">Deliver</button>
+    <button data-go="communicate">Communicate</button>
+    <button data-go="stakeholders">Stakeholders</button>
+    <button data-go="decisions">Decisions</button>
+    <button data-go="wrong">When it breaks</button>
+    <button data-go="culture">Culture</button>
+  </nav>
+</header>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- COVER -->
+<section class="dark cover" data-background-color="#0d3b24">
+  <div class="page">
+    <h1 class="hl">How we<br>work.</h1>
+    <p class="sub">The Whitelabel team's operating manual. Nine questions, from how we organize to what we stand for.</p>
+    <div class="mini" aria-hidden="true">
+      <div class="col"><em>ToDo</em><div class="ghost"></div><div class="ghost"></div></div>
+      <div class="col"><em>In Progress</em><div class="ghost"></div></div>
+      <div class="col"><em>Code Review</em><div class="ghost"></div></div>
+      <div class="col"><em>Done</em><div class="ghost"></div><div class="ghost"></div></div>
+      <div class="mover"><small>WL-1024</small>Your first ticket</div>
+    </div>
+  </div>
+  <aside class="notes">The business onboarding covered what the Whitelabels are. This part is about how we work as a team: nine questions, one chapter each, closing with our principles. Use the navigation at the top to jump between chapters.</aside>
+</section>
+
+<!-- ============ 1 ORGANIZE ============ -->
+<section class="dark chapter" id="organize" data-chapter="organize" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">01</div>
+    <h2 class="hl">How do we organize ourselves?</h2>
+    <p class="answer"><small>The short answer</small>Stop starting, start finishing.</p>
+    <div class="inside"><span>Kanban</span><span>Meetings</span><span>Planning</span><span>The board</span><span>Picking work</span><span>Autonomy</span></div>
+  </div>
+</section>
+
+<section data-chapter="organize">
+  <div class="page">
+    <h2 class="hl">We optimize for team throughput, not individual utilization.</h2>
+    <div class="feat c3">
+      <div><b>Kanban, plus a little Scrum</b><span>Kanban as the system, Story Points borrowed from Scrum.</span></div>
+      <div><b>Fewer things at once</b><span>Limiting work in progress raises throughput and creates slack.</span></div>
+      <div class="a"><b>Points measure complexity</b><span>A shared estimate — never a performance metric.</span></div>
+    </div>
+  </div>
+  <aside class="notes">We organize our work using Kanban, complemented by selected Scrum practices such as Story Points. We aim to give developers as much autonomy as possible. Kanban teaches us that focusing on fewer things at a time leads to higher throughput. Limiting work in progress creates slack time and gives developers the autonomy to use their available capacity where it adds the most value. We use Story Points to align our understanding of the complexity of a task, not to measure individual performance.</aside>
+</section>
+
+<section data-chapter="organize">
+  <div class="page">
+    <h2 class="hl md">Our rhythm</h2>
+    <div class="ladder">
+      <div class="rw"><div class="fq">Daily</div><div class="ms"><div class="mt g"><b>Stand-up</b><span>progress, next steps, blockers</span></div></div></div>
+      <div class="rw"><div class="fq">Weekly</div><div class="ms"><div class="mt"><b>Refinement ×2</b><span>shared understanding, max. 45 min</span></div><div class="mt"><b>Tech Roundtable</b><span>dev exchange on technical topics</span></div></div></div>
+      <div class="rw"><div class="fq">Every 2 weeks</div><div class="ms"><div class="mt"><b>Stakeholder Sync</b><span>updates, progress, business figures</span></div><div class="mt"><b>1:1 with the Product Lead</b><span>feedback and development</span></div></div></div>
+      <div class="rw"><div class="fq">Monthly</div><div class="ms"><div class="mt"><b>Retrospective</b><span>start of the month</span></div></div></div>
+      <div class="rw"><div class="fq">Per initiative</div><div class="ms"><div class="mt a"><b>Project Kickoff</b><span>epic → work packages, stories, tasks</span></div></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    Daily Stand-up: align on current work, progress and next steps; make blockers visible and coordinate support within the team.
+    Refinement, twice a week, max. 45 minutes: establish a shared understanding before moving tickets to ToDo. Does everyone understand what needs to be done? Which services and components are affected? Do we share an understanding of complexity and scope? Do we understand the acceptance criteria and the priority? Developers are encouraged to create their own tickets and propose them for refinement.
+    Tech Roundtable, weekly: a dedicated space for developers to exchange ideas and discuss technical topics.
+    Stakeholder Sync, every two weeks: align with our stakeholders; share updates, progress and business figures from the past two weeks.
+    Developer / Product Lead 1:1, every two weeks: reflect on the past two weeks; feedback, personal and professional development.
+    Retrospective, monthly at the beginning of the month, with four questions: What helped us move forward? What made us feel good? What held us back? What future risks do we see ahead?
+    Project Kickoff, once per major initiative during the quarter: discuss the epic, establish a shared understanding and break it down into work packages, stories and tasks.
+  </aside>
+</section>
+
+<section data-chapter="organize">
+  <div class="page">
+    <h2 class="hl md">Two streams, one backlog</h2>
+    <div class="streams">
+      <div class="in">
+        <div class="chainx"><span class="h">Strategic work</span><span>Quarterly alignment</span><i>→</i><span>Priority projects</span><i>→</i><span>Epics</span><i>→</i><span>Kickoff</span><i>→</i><span>Stories &amp; Tasks</span></div>
+        <div class="chainx"><span class="h">Maintenance</span><span>Continuous activities</span><i>→</i><span>Bug fixes</span><span>Small improvements</span><span>Tech initiatives</span><i>→</i><span>Stories &amp; Tasks</span></div>
+      </div>
+      <div class="merge"></div>
+      <div class="out"><div>Backlog</div><div>Grooming &amp; prioritization</div><div>Team refinement</div><div>ToDo</div></div>
+    </div>
+    <p class="pull">The Product Lead keeps strategic commitments and maintenance in balance.</p>
+  </div>
+  <aside class="notes">Both streams feed into the backlog, then grooming and prioritization, team refinement and finally ToDo. Backlog management: stakeholders, developers and the Product Lead can create tickets. The Product Owner selects candidates for refinement. We keep the backlog lean, relevant and actionable — vague ideas should not become backlog items prematurely, and outdated or irrelevant tickets are regularly removed. The backlog is not a storage place for every idea we have ever had.</aside>
+</section>
+
+<section data-chapter="organize">
+  <div class="page">
+    <div class="split w">
+      <div class="board" aria-label="Illustrative Kanban board">
+        <div class="bc"><h4>ToDo</h4><div class="tk p"><small>Priority 1</small>Ticket</div><div class="tk p"><small>Priority 1</small>Ticket</div><div class="tk"><small>Priority 2</small>Ticket</div><div class="tk"><small>Priority 3</small>Ticket</div></div>
+        <div class="bc"><h4>In Progress <small>max 2</small></h4><div class="tk">Story</div><div class="tk">Story</div></div>
+        <div class="bc red"><h4>Review <small>over limit</small></h4><div class="tk">PR</div><div class="tk">PR</div><div class="tk">PR</div><div class="tk">PR</div></div>
+        <div class="bc"><h4>Done</h4><div class="tk">Ticket</div></div>
+      </div>
+      <div style="display:grid;gap:22px;">
+        <h2 class="hl md">Stop starting, start finishing.</h2>
+        <div class="feat c2" style="gap:22px;">
+          <div><b>Pull, don't push</b><span>Take the top ticket — the board is sorted by priority.</span></div>
+          <div><b>Two stories max</b><span>Work in progress at the same time.</span></div>
+          <div class="r"><b>Red lane</b><span>WIP limit exceeded: fix the bottleneck first.</span></div>
+          <div class="a"><b>Usually: review</b><span>Code review is our most frequent bottleneck.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Illustrative board: ToDo, In Progress, Code Review, Done. We follow the pull principle; tasks are ordered by priority; we aim for a maximum of two stories in progress at the same time. A lane turns red when its WIP limit is exceeded — a signal to prioritize resolving the bottleneck. In practice, Code Review is frequently our bottleneck. Continuous improvement: distinguish between intended processes and how we work in practice — the Code Review WIP limit is regularly exceeded. Our processes are not set in stone, and everyone can contribute to improving them.</aside>
+</section>
+
+<section data-chapter="organize">
+  <div class="page">
+    <div class="split">
+      <div style="display:grid;gap:30px;">
+        <h2 class="hl md">How do I pick my next task?</h2>
+        <div class="seq">
+          <div class="s"><div class="n">1</div><div><b>Highest priority first</b><span>The top ticket, or one with equal priority.</span></div></div>
+          <div class="s"><div class="n">2</div><div><b>Otherwise, a lower priority</b><span>And tell the team you did.</span></div></div>
+          <div class="s"><div class="n">3</div><div><b>Still nothing? Raise it</b><span>Or create a meaningful task — and keep the team informed.</span></div></div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="q">Blocked?<br>Talk to the team first.</div>
+        <p>It's the most important rule. Then pull another task — or find meaningful work yourself.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">1. Pick the highest-priority available task: take the top ticket or one with equal priority. 2. If that is not possible, pick a lower-priority task and communicate your decision to the team. 3. If that is not possible either, raise the issue and/or create a meaningful task; take ownership and keep the team informed. What if I am blocked? Talk to the team first — this is the most important rule. Pull another task if the blocker cannot be resolved. Identify meaningful work yourself if necessary.</aside>
+</section>
+
+<section data-chapter="organize">
+  <div class="page">
+    <div>
+      <h2 class="hl xl">You are the expert.</h2>
+      <p class="sub" style="margin-top:16px;">Use your capacity where it adds the most value. Autonomy comes with responsibility.</p>
+    </div>
+    <div class="feat c4 lg">
+      <div><b>Autonomy</b><span>Decide how to approach your work.</span></div>
+      <div><b>Transparency</b><span>The team knows what you're working on.</span></div>
+      <div><b>Ownership</b><span>You stand behind your decisions.</span></div>
+      <div class="a"><b>Commitment</b><span>Prioritized work comes first.</span></div>
+    </div>
+  </div>
+  <aside class="notes">You have the autonomy to decide how to use your available capacity where it adds the most value. Autonomy: decide how to approach your work. Transparency: make sure the team knows what you are working on. Ownership: take responsibility for your decisions. Commitment: do not compromise our prioritized work. Autonomy comes with responsibility.</aside>
+</section>
+
+<!-- ============ 2 SOURCES ============ -->
+<section class="dark chapter" id="sources" data-chapter="sources" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">02</div>
+    <h2 class="hl">Where does our work come from?</h2>
+    <p class="answer"><small>The short answer</small>From anywhere — we turn it into valuable, prioritized work.</p>
+    <div class="inside"><span>Four sources</span><span>From idea to task</span><span>Shaping the product</span></div>
+  </div>
+</section>
+
+<section data-chapter="sources">
+  <div class="page">
+    <h2 class="hl md">Four sources of work</h2>
+    <div class="feat c4">
+      <div class="o"><b>C-level &amp; senior management</b><span>Strategic, company-wide initiatives.</span><span style="margin-top:14px;color:var(--green);font-weight:600;">Ladenzeile relaunch</span></div>
+      <div class="o"><b>Business plan</b><span>Annual targets and budgets per domain and country.</span><span style="margin-top:14px;color:var(--green);font-weight:600;">auspreiser.ch</span></div>
+      <div class="o"><b>Stakeholders</b><span>Business goals, seasons and operational needs.</span><span style="margin-top:14px;color:var(--green);font-weight:600;">We support and enable</span></div>
+      <div><b>Product &amp; engineering</b><span>Innovation, scalability, efficiency and cost.</span><span style="margin-top:14px;color:var(--green);font-weight:600;">We shape the platform</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    C-Level & Senior Management: strategic initiatives and company-wide objectives, e.g. the Ladenzeile relaunch. A relatively new source — Whitelabels play an increasingly important role in the overall company strategy.
+    Business Plan: annual financial targets, budgets, growth opportunities and focus areas per domain and country, e.g. auspreiser.ch. François, our Head, prepares it with the team every year; it defines budgets, spending and revenue targets, and gives direction on which channels to grow and where to improve quality.
+    Stakeholders: business objectives, seasonal opportunities and operational needs. They have their own initiatives based on the business plan, seasons and performance — we support them and make their daily work easier.
+    Product & Engineering: innovation, scalability, efficiency, product improvements and cost optimization. We understand our platform, identify its gaps, recognize technological opportunities and know how to make it more efficient, scalable and cost-effective.
+  </aside>
+</section>
+
+<section data-chapter="sources">
+  <div class="page">
+    <h2 class="hl md">From idea to ready for development</h2>
+    <div class="metro">
+      <div class="lbl">Quarterly planning<span>larger initiatives</span></div>
+      <div class="ln">
+        <div class="st">Identify projects</div><div class="st">Business value with stakeholders</div><div class="st">T-shirt effort with devs</div><div class="st">Cost-benefit</div><div class="st">Prioritize</div><div class="st">Epics &amp; kickoff</div><div class="st">Stories &amp; tasks</div><div class="st">Refinement</div><div class="st end">Ready</div>
+      </div>
+    </div>
+    <div class="metro b">
+      <div class="lbl">Day-to-day<span>smaller initiatives</span></div>
+      <div class="ln">
+        <div class="st">Identify a requirement</div><div class="st">Scope &amp; complexity</div><div class="st">Priority vs. commitments</div><div class="st">Create a ticket</div><div class="st">Backlog</div><div class="st">Refinement</div><div class="st end">Ready</div>
+      </div>
+    </div>
+    <p class="pull a">Does the source set the priority? Usually not — value, urgency, effort and commitments do.</p>
+  </div>
+  <aside class="notes">We prioritize based on expected value in relation to the required effort. Smaller or spontaneous initiatives can enter regular refinement, provided they do not compromise higher-priority commitments or are deliberately prioritized above them. Does the source automatically determine the priority? Not necessarily — we prioritize based on business value, urgency, effort and existing commitments. However, direct strategic mandates from the CEO may override our regular process; then we adjust priorities and reassess existing commitments. The source influences the context, but does not usually determine the priority.</aside>
+</section>
+
+<section data-chapter="sources">
+  <div class="page">
+    <div class="split n">
+      <div style="display:grid;gap:18px;">
+        <h2 class="hl md">We don't just implement requirements. We shape the product.</h2>
+        <p class="sub">Product development is a shared responsibility.</p>
+      </div>
+      <div class="words">
+        <div>Spot opportunities <span>gaps &amp; improvements</span></div>
+        <div>Scale the platform <span>ready for growth</span></div>
+        <div>Cut costs <span>remove inefficiencies</span></div>
+        <div>Push tech forward <span>expertise &amp; ideas</span></div>
+        <div class="g">Make it a ticket <span>propose it for refinement</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">As developers, we are encouraged to proactively identify opportunities and bring them into our planning process: recognize product gaps and opportunities for improvement; make our platform ready for future growth; identify inefficiencies and reduce unnecessary costs; bring in technical expertise and new ideas; make it actionable — create a ticket and propose it for refinement. Key takeaway: requirements can come from anywhere. Our responsibility as a product and engineering team is to turn them into valuable, actionable and prioritized work.</aside>
+</section>
+
+<!-- ============ 3 PRIORITIZE ============ -->
+<section class="dark chapter" id="prioritize" data-chapter="prioritize" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">03</div>
+    <h2 class="hl">How do we prioritize our work?</h2>
+    <p class="answer"><small>The short answer</small>By value, effort and strategic relevance — together.</p>
+    <div class="inside"><span>Who decides</span><span>RICE</span><span>Tech debt</span><span>Conflicts</span><span>Tech initiatives</span><span>Innovation</span></div>
+  </div>
+</section>
+
+<section data-chapter="prioritize">
+  <div class="page">
+    <h2 class="hl">Developers are stakeholders, too.</h2>
+    <div class="feat c4">
+      <div class="o"><b>Strategic</b><span>Set in quarterly stakeholder alignment.</span></div>
+      <div class="o"><b>Operational</b><span>The PO preselects and prioritizes with the team.</span></div>
+      <div><b>Technical</b><span>Developers identify and advocate initiatives.</span></div>
+      <div class="a"><b>CEO mandate</b><span>Can override regular prioritization.</span></div>
+    </div>
+    <p class="small">Large technical initiatives and refactorings get the same consideration in quarterly planning as marketing-driven projects.</p>
+  </div>
+  <aside class="notes">Prioritization is a collaborative process. Strategic priorities: quarterly stakeholder alignment. Operational priorities: the Product Owner preselects and prioritizes tasks in alignment with the team. Technical priorities: developers identify and advocate for technical initiatives. Strategic mandates: direct CEO mandates may override regular prioritization. Developers are stakeholders, too.</aside>
+</section>
+
+<section data-chapter="prioritize">
+  <div class="page">
+    <h2 class="hl md">RICE supports our decisions. It doesn't make them.</h2>
+    <div class="rice">
+      <div class="t"><b>R</b><strong>Reach</strong><span>How many users does the channel reach?</span></div>
+      <div class="op">×</div>
+      <div class="t"><b>I</b><strong>Impact</strong><span>Expected effect, e.g. on CVR</span></div>
+      <div class="op">×</div>
+      <div class="t"><b>C</b><strong>Confidence</strong><span>How sure are we?</span></div>
+      <div class="op">÷</div>
+      <div class="t e"><b>E</b><strong>Effort</strong><span>Development effort — T-shirt sizes for larger initiatives</span></div>
+    </div>
+  </div>
+  <aside class="notes">We often use the RICE scoring model: Reach — how many users do we reach through the affected channel? Impact — what impact do we expect, e.g. on conversion rate? Confidence — how confident are we that the impact will materialize? Effort — how much development effort is required? RICE Score = (Reach × Impact × Confidence) / Effort. We use T-shirt sizing to estimate the relative effort of larger initiatives; together with the developers we scope the most relevant aspects to establish a shared understanding of complexity. Open point: a numerical effort value is needed for a RICE score — the conversion from T-shirt sizes has not been specified.</aside>
+</section>
+
+<section data-chapter="prioritize">
+  <div class="page">
+    <div class="split">
+      <div style="display:grid;gap:20px;">
+        <h2 class="hl md">Tech debt is a business concern.</h2>
+        <p class="sub">It directly affects our ability to deliver value. So technical work competes for capacity on equal terms.</p>
+        <div class="checks">
+          <div>Propose technical tickets for refinement at any time</div>
+          <div>Larger initiatives go into quarterly planning</div>
+          <div>We improve what no longer fits or limits growth</div>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px;">
+        <div class="callout mint"><div class="q">Theme vertical templates</div><p>Improving existing solutions to better support our product requirements.</p></div>
+        <div class="callout mint"><div class="q">CSS refactoring</div><p>Improving the scalability of our Whitelabel platform.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Technical improvements are an integral part of our product development. Developers can create technical tickets and propose them for refinement at any time. Larger technical initiatives are discussed during quarterly planning. Technical initiatives compete alongside business initiatives for development capacity. We improve existing solutions when they no longer meet our needs or become limitations to further growth. Technical debt is not just an engineering concern.</aside>
+</section>
+
+<section data-chapter="prioritize">
+  <div class="page">
+    <h2 class="hl md">Commitments give direction. They aren't set in stone.</h2>
+    <div class="split" style="align-items:start;">
+      <div>
+        <p class="q" style="font-size:22px;margin-bottom:16px;">When stakeholder interests compete</p>
+        <div class="feat" style="gap:18px;">
+          <div class="o"><b>Quarterly</b><span>Align, evaluate and agree on shared priorities in planning.</span></div>
+          <div class="o"><b>Day to day</b><span>Resolved with François, our Head of Whitelabels.</span></div>
+          <div class="a"><b>Wildcard</b><span>A CEO mandate can override — we reassess.</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="q" style="font-size:22px;margin-bottom:16px;">Who changes priorities mid-quarter</p>
+        <div class="feat" style="gap:18px;">
+          <div><b>Quarterly priorities</b><span>Head of Whitelabels.</span></div>
+          <div><b>Strategic initiatives</b><span>Head of Whitelabels with the Chief International Officer.</span></div>
+          <div><b>Operational priorities</b><span>Product Owner, with the team.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Competing interests: we align stakeholder interests, evaluate initiatives and agree on shared priorities during quarterly planning. Conflicting operational priorities are resolved in alignment with François, our Head of Whitelabels. Direct strategic CEO mandates may override existing priorities and require us to reassess commitments. Can priorities change during a quarter? Yes — quarterly commitments provide direction, but priorities may change when business conditions or strategic requirements evolve.</aside>
+</section>
+
+<section data-chapter="prioritize">
+  <div class="page">
+    <h2 class="hl md">Not everything shows up in revenue. So we ask:</h2>
+    <div class="qs">
+      <div>Will today's solution become a bottleneck?</div>
+      <div>Will it speed up development?</div>
+      <div>Will it make the platform more scalable?</div>
+      <div>Will it reduce complexity or costs?</div>
+      <div>Will it enable new opportunities?</div>
+      <div class="a">What happens if we don't do it?</div>
+    </div>
+    <div class="callout" style="padding:20px 26px;"><p><b style="color:#fff;">Example: MCP &amp; Ladenzeile.</b> MCP wasn't planned. It emerged while we were blocked on Ladenzeile and saw the step was necessary — engineering-driven innovation at work.</p></div>
+  </div>
+  <aside class="notes">Not every technical initiative can be evaluated based on its immediate impact on revenue or conversion rates. Depending on the initiative we ask the six questions on the slide. The MCP example illustrates why engineering-driven innovation is essential.</aside>
+</section>
+
+<section data-chapter="prioritize">
+  <div class="page">
+    <h2 class="hl">Technical innovation is our job, not our stakeholders'.</h2>
+    <div class="split" style="align-items:stretch;">
+      <div class="callout mint"><div class="q">Stakeholders bring</div><p>Market knowledge and business objectives.</p></div>
+      <div class="callout"><div class="q">We bring</div><p>Tech expertise: we anticipate limits, challenge solutions, spot opportunities, propose initiatives — and align big decisions with the Head of Whitelabels.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Innovation is part of our responsibility. We anticipate future technical limitations, challenge existing solutions, identify technological opportunities, proactively propose technical initiatives and align significant decisions with the Head of Whitelabels. We are not just responsible for implementing business requirements — also for identifying what is technically possible and what will be necessary in the future. Key takeaway: we prioritize work based on value, effort and strategic relevance. Business and engineering initiatives are equally legitimate, and prioritization is a shared responsibility.</aside>
+</section>
+
+<!-- ============ 4 DELIVER ============ -->
+<section class="dark chapter" id="deliver" data-chapter="deliver" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">04</div>
+    <h2 class="hl">How do we deliver value?</h2>
+    <p class="answer"><small>The short answer</small>You own your changes beyond the merge.</p>
+    <div class="inside"><span>Ticket lifecycle</span><span>Ready for dev</span><span>Review &amp; release</span><span>Rollback</span><span>Done</span></div>
+  </div>
+</section>
+
+<section data-chapter="deliver">
+  <div class="page">
+    <h2 class="hl md">The life of a ticket</h2>
+    <div>
+      <div class="track">
+        <div class="st"><b>Open</b><span>Created, in the backlog</span></div>
+        <div class="st"><b>ToDo</b><span>Refined, prioritized, ready</span></div>
+        <div class="st d"><b>In Progress</b><span>A developer takes it</span></div>
+        <div class="st d"><b>In Review</b><span>Code is reviewed</span></div>
+        <div class="st d"><b>Merge</b><span>Code is merged</span></div>
+        <div class="st d"><b>Live</b><span>In production</span></div>
+        <div class="st"><b>Closed</b><span>Closed by the PO</span></div>
+      </div>
+      <div class="owners"><div class="dv">Developer: build, test, deploy, monitor</div><div class="po">PO</div></div>
+    </div>
+    <div class="split" style="align-items:start;">
+      <div>
+        <p class="q" style="font-size:22px;margin-bottom:14px;">Ready for development when</p>
+        <div class="checks">
+          <div>It went through refinement</div>
+          <div>Scope, priority and acceptance criteria are clear</div>
+          <div>Affected services are known</div>
+          <div>Story Points or a timebox set the guardrails</div>
+        </div>
+      </div>
+      <p class="pull" style="align-self:center;">We aim for sufficient alignment, not perfect specifications.</p>
+    </div>
+  </div>
+  <aside class="notes">Lifecycle: Open — created and added to the backlog. ToDo — refined, prioritized, ready for development. In Progress — a developer takes ownership. In Review — the implementation is reviewed. Merge — the code is merged. Live — deployed to production. Closed — the Product Owner closes the ticket. Ready for development: in general, tickets should be discussed during refinement before moving to ToDo; we share an understanding of task, scope, priority and acceptance criteria; we know which services and components are affected; we use Story Points or timeboxes as guardrails.</aside>
+</section>
+
+<section data-chapter="deliver">
+  <div class="page">
+    <h2 class="hl">You own your changes beyond the merge.</h2>
+    <div class="feat c3">
+      <div class="o"><b>Async reviews</b><span>Code reviews happen on GitHub.</span></div>
+      <div class="o"><b>You test it</b><span>Or make sure it gets tested. Involve stakeholders or the PO when it helps.</span></div>
+      <div class="o"><b>Deploy yourself</b><span>Anyone can deploy — with at least one more approval.</span></div>
+      <div class="a"><b>Friday afternoon?</b><span>Be particularly careful.</span></div>
+      <div><b>Watch Grafana</b><span>After every release, check the app behaves.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Code reviews are generally performed asynchronously via GitHub. Developers are responsible for testing their implementation or ensuring that it is tested. Feel free to involve stakeholders or the Product Owner whenever their input is helpful. Every developer can deploy independently, but at least one additional approval is generally required. Be particularly cautious with deployments on Friday afternoons. Always monitor Grafana after a release to verify that the application is behaving as expected.</aside>
+</section>
+
+<section data-chapter="deliver">
+  <div class="page">
+    <div class="split" style="align-items:stretch;">
+      <div style="display:grid;gap:22px;align-content:start;">
+        <h2 class="hl md">Something broke after a release?</h2>
+        <div class="seq">
+          <div class="s"><div class="n">1</div><div><b>Restore stability</b><span>A stable production environment comes first.</span></div></div>
+          <div class="s"><div class="n">2</div><div><b>Roll back</b><span>Quicker than investigating in production. A direct fix is fine if low-risk and simple.</span></div></div>
+          <div class="s"><div class="n">3</div><div><b>Investigate</b><span>Find the root cause afterwards.</span></div></div>
+        </div>
+      </div>
+      <div class="callout" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="q">Software is never finished.</div>
+        <p>Tickets and projects end; product development doesn't. The developer owns building, testing, deploying and monitoring. The PO closes the ticket — the work is done when its ticket or Epic is.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">What happens when a release causes problems? Restore a stable production environment first. Prefer a quick rollback over a lengthy investigation in production. Investigate the root cause afterwards. A direct fix is also an option if the risk is low and the solution is straightforward. When are we done? The developer is responsible for implementation, testing, deployment and post-release monitoring. The Product Owner closes tickets. A task or initiative is completed when its ticket or Epic is completed. Requirements, technology and business needs continuously evolve. Key takeaway: we take ownership from development to production — our responsibility does not end when the code is merged.</aside>
+</section>
+
+<!-- ============ 5 COMMUNICATE ============ -->
+<section class="dark chapter" id="communicate" data-chapter="communicate" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">05</div>
+    <h2 class="hl">How do we communicate?</h2>
+    <p class="answer"><small>The short answer</small>Async by default. Sync when needed. Transparent always.</p>
+    <div class="inside"><span>Channels</span><span>Async vs. sync</span><span>Jira hygiene</span><span>Transparency</span></div>
+  </div>
+</section>
+
+<section data-chapter="communicate">
+  <div class="page">
+    <div class="split w">
+      <div class="chat" aria-label="Communication channels">
+        <div class="side">
+          <div class="ws">Whitelabels</div>
+          <div class="c on"># Whitelabels<small>team &amp; stakeholders</small></div>
+          <div class="c"># WL Engineering<small>internal engineering</small></div>
+          <div class="c"># Div. Technology › Engineering<small>across idealo</small></div>
+          <div class="sep">Elsewhere</div>
+          <div class="c">wl@idealo.de<small>email</small></div>
+          <div class="c">GitHub · Jira<small>code · tasks &amp; docs</small></div>
+        </div>
+        <div class="main">
+          <div class="msg"><div class="av"></div><div><b>Oleh</b><p>PR for the filter fix is up, no rush 🙂</p></div></div>
+          <div class="msg"><div class="av a"></div><div><b>Marten</b><p>Reviewing after lunch.</p></div></div>
+          <div class="msg"><div class="av"></div><div><b>Steven</b><p>I'm blocked on the feed import — anyone free for a quick call?</p></div></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:20px;">
+        <h2 class="hl md">Async by default. Sync when needed.</h2>
+        <div class="feat" style="gap:16px;">
+          <div><b>Prefer async</b><span>No strict rules — whatever moves you forward.</span></div>
+          <div class="a"><b>Blocked or urgent?</b><span>Reach out to the team, or just call.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Channels: Whitelabels Chat — general communication within the Whitelabel team, including stakeholders. Whitelabel Engineering Chat — internal engineering discussions. wl@idealo.de — email. Division Technology → Engineering Chat — engineering communication across idealo. GitHub — code reviews and implementation discussions. Jira — task-related communication and documentation. (The chat messages are illustrative.) Sync vs. async: no strict rules; prefer asynchronous communication whenever possible; if you are blocked, reach out to the team; if something is urgent, feel free to call someone directly; choose the method that best helps you move forward.</aside>
+</section>
+
+<section data-chapter="communicate">
+  <div class="page">
+    <div class="split">
+      <div style="display:grid;gap:18px;">
+        <h2 class="hl md">Make the unexpected visible.</h2>
+        <p class="sub">Anyone should understand a ticket's state — and why. Jira is where decisions live.</p>
+        <div style="display:grid;gap:8px;margin-top:6px;">
+          <p class="q" style="font-size:20px;">How we stay transparent</p>
+          <div class="feat c2" style="gap:14px 24px;">
+            <div class="o"><b style="font-size:19px;">Stakeholder Sync</b><span>every 2 weeks</span></div>
+            <div class="o"><b style="font-size:19px;">Initiative reporting / ICO</b><span>via initiative tickets</span></div>
+            <div class="o"><b style="font-size:19px;">International newsletter</b><span>monthly</span></div>
+            <div class="o"><b style="font-size:19px;">Team chat</b><span>every day</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="jira" aria-label="Example Jira ticket">
+        <div class="key">WL-1024</div>
+        <div class="ttl">Category filter on product pages</div>
+        <div class="tags"><span class="tag r">Blocked</span><span class="tag a">Waiting for input</span><span class="tag">Moved back to ToDo</span></div>
+        <div class="cm"><div class="av"></div><p><small>Why moved back</small>Acceptance criteria changed after the stakeholder call.</p></div>
+        <div class="cm"><div class="av"></div><p><small>Waiting for</small>Feed format from the data team.</p></div>
+        <div class="cm"><div class="av"></div><p><small>Decision</small>Ship desktop first, mobile in a follow-up.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Jira is our primary place for documenting task-related information and decisions. Documentation is currently not one of our strongest areas, and there is room for improvement. We expect transparency when something unusual happens: mark tickets as blocked when necessary; explain why a ticket is moved backwards; indicate when you are waiting for external input; document relevant decisions and changes in the ticket. (The ticket on the slide is illustrative.) Transparency formats: biweekly Stakeholder Sync — progress, developments and business figures of the past two weeks; Initiative Reporting / ICO — the PO reports progress through initiative tickets; Monthly International Newsletter — updates for the wider organization; day-to-day communication — work, decisions and blockers. Transparency is a shared responsibility, not just a reporting activity. Key takeaway: asynchronously whenever possible, directly whenever necessary, transparently at all times.</aside>
+</section>
+
+<!-- ============ 6 STAKEHOLDERS ============ -->
+<section class="dark chapter" id="stakeholders" data-chapter="stakeholders" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">06</div>
+    <h2 class="hl">How do we work with stakeholders?</h2>
+    <p class="answer"><small>The short answer</small>Direct communication. Shared commitments.</p>
+    <div class="inside"><span>Talk directly</span><span>When to involve the PO</span><span>Changing requirements</span></div>
+  </div>
+</section>
+
+<section data-chapter="stakeholders">
+  <div class="page">
+    <h2 class="hl">Communicate independently. Don't commit independently.</h2>
+    <div class="split" style="align-items:start;">
+      <div>
+        <p class="q" style="font-size:22px;margin-bottom:14px;">Go ahead</p>
+        <div class="checks">
+          <div>Contact stakeholders directly — the PO isn't a gatekeeper</div>
+          <div>Clarify requirements yourself</div>
+          <div>Write findings into the Jira ticket and share them</div>
+        </div>
+        <div class="checks x" style="margin-top:10px;"><div>No promises on scope or delivery dates</div></div>
+      </div>
+      <div>
+        <p class="q" style="font-size:22px;margin-bottom:14px;">Bring in the PO when</p>
+        <div class="feat c2" style="gap:14px 24px;">
+          <div class="o"><span>You're blocked or need support</span></div>
+          <div class="o"><span>Requirements stay unclear</span></div>
+          <div class="o"><span>Requests conflict with priorities</span></div>
+          <div class="o"><span>Someone wants to change the scope</span></div>
+          <div class="a"><span>A delivery commitment is needed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Developers are encouraged to communicate directly with stakeholders; the Product Owner is not a mandatory intermediary. Contact stakeholders directly, clarify requirements and open questions independently, document findings and decisions in the Jira ticket, share relevant information with the team — and do not make commitments regarding implementation or delivery dates. Involve the PO when you encounter a blocker, requirements or expectations remain unclear, you need support, requirements conflict with existing priorities or objectives, stakeholders request changes to the agreed scope, or a commitment on implementation or delivery is required. Autonomy does not mean you have to solve everything on your own.</aside>
+</section>
+
+<section data-chapter="stakeholders">
+  <div class="page">
+    <h2 class="hl md">A requirement changes mid-implementation</h2>
+    <div class="seq h" style="--n:4;">
+      <div class="s"><div class="n">1</div><div><b>The request</b><span>A stakeholder asks for a change.</span></div></div>
+      <div class="s"><div class="n">2</div><div><b>Understand it</b><span>Clarify the why and what directly.</span></div></div>
+      <div class="s"><div class="n">3</div><div><b>Align</b><span>With the PO and team: scope, effort, priority, impact.</span></div></div>
+      <div class="s"><div class="n">4</div><div><b>Decide</b><span>Update the ticket, share the decision.</span></div></div>
+    </div>
+    <p class="pull">Nothing changes in the code before PO and team agree.</p>
+  </div>
+  <aside class="notes">1. A stakeholder requests a change during ongoing implementation. 2. Understand the requested change: clarify motivation and requirements directly with the stakeholder. 3. Align with the Product Owner and the team: evaluate scope, effort, priority and impact on existing commitments. 4. Agree on next steps: update the ticket and communicate the decision. Changes must be aligned with the PO and the team before implementation. Key takeaways: communicate directly — don't create unnecessary layers; be transparent — keep the team informed and document; align commitments — never make delivery commitments on your own; ask for support — involve the PO and the team whenever necessary. Direct communication, shared commitments.</aside>
+</section>
+
+<!-- ============ 7 DECISIONS ============ -->
+<section class="dark chapter" id="decisions" data-chapter="decisions" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">07</div>
+    <h2 class="hl">How do we make decisions?</h2>
+    <p class="answer"><small>The short answer</small>Decisions follow expertise and responsibility.</p>
+    <div class="inside"><span>Who decides</span><span>Your scope</span><span>Disagreements</span></div>
+  </div>
+</section>
+
+<section data-chapter="decisions">
+  <div class="page">
+    <h2 class="hl md">Who decides what</h2>
+    <div class="stairs">
+      <div class="sr"><div class="who">Company strategy</div><div class="bar">C-level &amp; senior management</div></div>
+      <div class="sr"><div class="who">Strategic WL initiatives</div><div class="bar">Head of WL + Chief International Officer</div></div>
+      <div class="sr"><div class="who">Quarterly priorities</div><div class="bar">Stakeholder alignment + Head of WL</div></div>
+      <div class="sr"><div class="who">Operational product decisions</div><div class="bar">Product Owner, with the team</div></div>
+      <div class="sr"><div class="who">Technical direction</div><div class="bar">Engineering team (big moves aligned with Head of WL)</div></div>
+      <div class="sr"><div class="who">Implementation</div><div class="bar">You</div></div>
+    </div>
+  </div>
+  <aside class="notes">Decision-making follows expertise and responsibility. Developers actively contribute to product development and technical innovation. Note: chapter 7 is inferred from the previous chapters — decision-making responsibilities and the approach to disagreements should still be validated.</aside>
+</section>
+
+<section data-chapter="decisions">
+  <div class="page">
+    <h2 class="hl md">What can I decide on my own?</h2>
+    <div class="split" style="align-items:start;">
+      <div class="callout mint">
+        <div class="q">Decide yourself</div>
+        <div class="checks">
+          <div>How to implement and approach a task</div>
+          <div>How to use spare capacity</div>
+          <div>Talking to stakeholders</div>
+          <div>Creating and proposing tickets</div>
+          <div>Deploying, with the required approval</div>
+        </div>
+      </div>
+      <div class="callout amb">
+        <div class="q">Align first</div>
+        <div class="checks x">
+          <div>Changes to agreed requirements or priorities</div>
+          <div>Delivery commitments</div>
+          <div>Major architecture changes and big tech investments</div>
+          <div>Anything affecting existing commitments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Decide independently: implementation details and how to approach a task; how to use available capacity without compromising prioritized work; direct stakeholder communication; creating and proposing tickets; deployments with the required approval. Align with others: changes to agreed requirements or priorities; delivery commitments; major architectural changes and significant technical investments; decisions affecting existing commitments. We want decisions made by people with relevant expertise, while maintaining alignment with shared objectives.</aside>
+</section>
+
+<section data-chapter="decisions">
+  <div class="page">
+    <h2 class="hl">We don't always have to agree. We do have to move forward together.</h2>
+    <div class="feat c3">
+      <div class="o"><b>Open and respectful</b><span>Arguments and evidence, not preferences.</span></div>
+      <div class="o"><b>The right forum</b><span>Tech Roundtable for tech · PO for priorities · Head of WL for strategy.</span></div>
+      <div><b>Disagree and commit</b><span>Once decided, we back it as a team.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Discuss disagreements openly and respectfully. Focus on arguments, evidence and expected outcomes rather than personal preferences. Use the Tech Roundtable for technical discussions. Involve the Product Owner when objectives or priorities are affected. Involve the Head of Whitelabels when strategic alignment is needed. Once a decision has been made, support it as a team. (Inferred — to be validated.)</aside>
+</section>
+
+<!-- ============ 8 WHEN THINGS GO WRONG ============ -->
+<section class="dark chapter" id="wrong" data-chapter="wrong" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">08</div>
+    <h2 class="hl">What happens when things go wrong?</h2>
+    <p class="answer"><small>The short answer</small>Restore stability first, investigate second.</p>
+    <div class="inside"><span>Three blockers</span><span>Blocker priority</span><span>The process</span><span>Incidents</span><span>Mistakes</span></div>
+  </div>
+</section>
+
+<section data-chapter="wrong">
+  <div class="page">
+    <div>
+      <h2 class="hl">A blocker is a team problem, not an individual one.</h2>
+      <p class="sub" style="margin-top:14px;">Blockers are normal. What matters is how early we see them, say them and solve them.</p>
+    </div>
+    <div class="sev">
+      <div class="s1"><div class="lv">Blocks the application</div><b>Incident</b><p>Risks customers or revenue — Search, acquisition (e.g. SEO), Leadout, infrastructure (e.g. MongoDB).</p></div>
+      <div class="s2"><div class="lv">Blocks the team</div><b>Flow blocker</b><p>Stops dependent tasks in a story or Epic. Mark it, pair up to solve it.</p></div>
+      <div class="s3"><div class="lv">Blocks one task</div><b>Individual blocker</b><p>You're stuck; the story can still move. Not critical.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Blockers are a natural part of software development. Identify blockers early and make them visible on the Kanban board; mark affected tickets; proactively communicate blockers to the relevant people; use the Daily Stand-up; do not wait for the next meeting if immediate action is required. Incident: an issue that causes or risks losing customers or revenue; critical areas include Search, Customer Acquisition (e.g. SEO), Leadout and critical infrastructure (e.g. MongoDB). Flow blocker: a task or issue preventing progress on dependent tasks within a story or Epic; mark as blocker and use pair programming to minimize risks and accelerate resolution. Individual blocker: a developer cannot continue a specific task, but overall progress remains possible — not a critical blocker.</aside>
+</section>
+
+<section data-chapter="wrong">
+  <div class="page">
+    <h2 class="hl md">Blocker priority means</h2>
+    <div class="split" style="align-items:stretch;">
+      <div class="seq" style="gap:16px;align-content:center;">
+        <div class="s"><div class="n">1</div><div><b>Say it out loud</b><span>In the office and Engineering Chat — at ticket, PR or post-merge.</span></div></div>
+        <div class="s"><div class="n">2</div><div><b>Name an owner</b><span>Others support as soon as possible; uninvolved devs keep working.</span></div></div>
+        <div class="s"><div class="n">3</div><div><b>Park what's needed</b><span>Review and deploy the fix first.</span></div></div>
+      </div>
+      <div class="freeze">
+        <div class="q">During an active incident</div>
+        <div class="no">No unrelated commits or merges into master</div>
+        <div class="no">No unrelated deployments</div>
+        <p style="margin-top:12px;font-size:18px;color:rgba(255,255,255,.85);">Everything goes into restoring production.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Communicate proactively in the office and Engineering Chat, whether discovered when creating a ticket, pull request or after a merge. Assign an owner after proactive communication. Park existing work if needed to resolve the blocker. Support the responsible developer as soon as possible. Developers not involved can continue their work. Prioritize code reviews and deployment of the fix. During an active incident: do not commit or merge unrelated changes into master, do not deploy unrelated tickets, focus on restoring production stability. Open point: the freeze is framed as applying to active incidents — confirm whether it should also apply to other critical blockers.</aside>
+</section>
+
+<section data-chapter="wrong">
+  <div class="page top">
+    <h2 class="hl md">Handling a blocker, step by step</h2>
+    <div class="split w" style="align-items:start;gap:40px;">
+      <div class="seq" style="grid-template-columns:1fr 1fr;gap:16px 28px;">
+        <div class="s"><div class="n">1</div><div><b>Assess</b><span>Quick fix → WL ticket. External or hours → idealo incident process.</span></div></div>
+        <div class="s"><div class="n">2</div><div><b>Open a thread</b><span>Engineering Chat, notify @TEAM.</span></div></div>
+        <div class="s"><div class="n">3</div><div><b>Confirm</b><span>Teammates confirm or reject; assign an owner.</span></div></div>
+        <div class="s"><div class="n">4</div><div><b>Work it</b><span>Owner starts, others help.</span></div></div>
+        <div class="s"><div class="n">5</div><div><b>Update</b><span>Status in the same thread.</span></div></div>
+        <div class="s"><div class="n">6</div><div><b>Ship the fix</b><span>Review and deploy ASAP.</span></div></div>
+        <div class="s"><div class="n">7</div><div><b>Verify</b><span>Recovery in Grafana.</span></div></div>
+      </div>
+      <div class="chat" style="grid-template-columns:1fr;height:auto;">
+        <div class="main">
+          <div class="msg"><div class="av r"></div><div><b>Steven</b><p><span class="alert">WE HAVE A NEW BLOCKER!!!</span> [Link] @TEAM</p><div class="th">4 replies</div></div></div>
+          <div class="msg"><div class="av"></div><div><b>Oleh</b><p>Confirmed. I'll take it.</p></div></div>
+          <div class="msg"><div class="av a"></div><div><b>Marten</b><p>Reviewing the fix now.</p></div></div>
+          <div class="msg"><div class="av"></div><div><b>Oleh</b><p>Deployed. Grafana looks green ✅</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">1. Identify the blocker and assess our ability to resolve it: quick fix within our team → create a Whitelabel ticket; external team dependencies or several hours → Incident – Homepage / the idealo Incident Process. 2. Create a dedicated thread in the Engineering Chat, e.g. "WE HAVE A NEW BLOCKER!!! [Link]", and notify @TEAM. 3. All available teammates confirm or reject the blocker; explain it and assign an owner; short meeting if needed. 4. The assignee starts working; others support ASAP if needed. 5. Proactively communicate status changes in the same thread. 6. Everyone prioritizes approval and code review; deploy the fix ASAP. 7. Verify recovery in Grafana. (The chat on the slide is illustrative.)</aside>
+</section>
+
+<section data-chapter="wrong">
+  <div class="page">
+    <div class="split" style="align-items:start;">
+      <div style="display:grid;gap:22px;">
+        <h2 class="hl md">Blocked on a task isn't blocked from delivering value.</h2>
+        <div class="checks">
+          <div>Tell the team</div>
+          <div>Move the ticket to Waiting for Input, with a comment</div>
+          <div>Can the dependency be mocked?</div>
+          <div>Pick another meaningful task</div>
+          <div>Make sure the right people solve the blocker</div>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px;">
+        <p class="q" style="font-size:22px;">Production issue — which process?</p>
+        <div class="fork">
+          <div class="root">Can we fix it ourselves, quickly?</div>
+          <div class="br"><small>Yes</small><b>Our blocker process</b><span>Rollback or low-risk fix, then root cause. Check Grafana.</span></div>
+          <div class="br a"><small>Other teams or hours</small><b>idealo incident process</b><span>Covered in general onboarding.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Individual blockers: communicate the blocker to the team; move the ticket to Waiting for Input and add a comment; consider whether dependencies can be mocked; pick another meaningful task or story; ensure the original blocker is addressed by the relevant people. Production issues and incidents: our first priority is to restore a stable production environment. Prefer a quick rollback when appropriate; apply a direct fix if straightforward and low-risk; investigate the root cause afterwards; monitor Grafana to verify recovery. Follow our blocker process for issues we can resolve ourselves; follow the official idealo Incident Process when other teams are involved or resolution is expected to take several hours.</aside>
+</section>
+
+<section data-chapter="wrong">
+  <div class="page">
+    <div>
+      <h2 class="hl xl">Mistakes happen. We learn from them.</h2>
+      <p class="sub" style="margin-top:16px;">No special process — just the places where we already talk openly. Serious problems go straight to the team chat or the incident process.</p>
+    </div>
+    <div class="feat c4">
+      <div class="o"><b>Retros</b><span>monthly</span></div>
+      <div class="o"><b>Biweekly meetings</b><span>every two weeks</span></div>
+      <div class="o"><b>1:1s</b><span>regularly</span></div>
+      <div><b>Open conversation</b><span>every day</span></div>
+    </div>
+  </div>
+  <aside class="notes">Mistakes and wrong decisions are a normal part of software development. We do not have a dedicated process for discussing every mistake. Instead we use monthly retrospectives, biweekly meetings, regular 1:1 meetings and direct, open team communication. Serious problems should be communicated proactively in the team chat or escalated through the incident process. The goal is not to avoid every mistake, but to learn from them and improve.</aside>
+</section>
+
+<!-- ============ 9 CULTURE ============ -->
+<section class="dark chapter" id="culture" data-chapter="culture" data-background-color="#0d3b24">
+  <div class="page">
+    <div class="num">09</div>
+    <h2 class="hl">What is our team culture?</h2>
+    <p class="answer"><small>The short answer</small>Own the outcome, not just the code.</p>
+    <div class="inside"><span>Ownership</span><span>Expectations</span><span>Feedback</span><span>Learning</span><span>Initiative</span><span>Hybrid</span></div>
+  </div>
+</section>
+
+<section data-chapter="culture">
+  <div class="page">
+    <div>
+      <h2 class="hl">Ownership isn't doing everything yourself.</h2>
+      <p class="sub" style="margin-top:14px;">It's making sure things move forward — and that we reach the right outcome.</p>
+    </div>
+    <div class="feat c4">
+      <div><b>Own the outcome</b><span>Know what we want to achieve, and why.</span></div>
+      <div><b>Involve the right people</b><span>Delegate where it makes sense.</span></div>
+      <div><b>Keep things moving</b><span>Spot and tackle blockers.</span></div>
+      <div><b>Ask the right questions</b><span>Challenge assumptions. Check if it worked.</span></div>
+    </div>
+  </div>
+  <aside class="notes">Ownership does not mean doing everything yourself. It means taking responsibility for ensuring that things move forward and that we achieve the right outcome. Own the outcome: understand what we want to achieve and why. Involve the right people: delegate and address tasks where appropriate. Keep things moving: identify and actively address blockers. Ask the right questions: challenge assumptions and understand whether our work is successful. Take responsibility for the outcome, not just the implementation.</aside>
+</section>
+
+<section data-chapter="culture">
+  <div class="page">
+    <h2 class="hl">We treat each other as equals — whatever the role or seniority.</h2>
+    <div class="split" style="align-items:start;">
+      <div class="feat c2" style="gap:18px 28px;">
+        <div class="o"><b>Honest</b><span>Open communication.</span></div>
+        <div class="o"><b>Transparent</b><span>Progress, decisions, challenges.</span></div>
+        <div class="o"><b>Respectful</b><span>Collaboration as equals.</span></div>
+        <div class="o"><b>Open to feedback</b><span>Giving and receiving.</span></div>
+        <div class="o"><b>Growing</b><span>Personal and professional.</span></div>
+        <div class="o"><b>Curious</b><span>Willing to learn.</span></div>
+      </div>
+      <div class="callout">
+        <div class="q">Feedback, built in</div>
+        <p><b style="color:#fff;">Biweekly 1:1s</b> with the Product Lead: reflect, document, give and get feedback, talk about challenges and growth.</p>
+        <p style="margin-top:10px;"><b style="color:#fff;">360° feedback</b> follows the idealo process. And feedback doesn't wait for meetings.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">What we expect from each other: open and honest communication; transparency about progress, decisions and challenges; mutual respect and collaboration as equals; willingness to give and receive feedback; personal and professional development; curiosity and willingness to learn. 360-degree feedback: the official idealo process is covered during general onboarding. Biweekly 1:1s between developers and the Product Lead: reflecting on the past two weeks, documenting relevant developments and experiences, giving and receiving feedback, discussing challenges, supporting personal and professional development. Feedback is not limited to scheduled meetings.</aside>
+</section>
+
+<section data-chapter="culture">
+  <div class="page">
+    <div class="split" style="align-items:start;">
+      <div style="display:grid;gap:22px;">
+        <h2 class="hl md">Knowledge belongs to the team.</h2>
+        <div class="feat" style="gap:16px;">
+          <div class="o"><b>Tech Roundtable</b><span>Engineering exchange.</span></div>
+          <div class="o"><b>GitHub, Jira, Backstage</b><span>Code docs, task decisions, knowledge across idealo.</span></div>
+          <div class="o"><b>Each other</b><span>Ask, help, share.</span></div>
+        </div>
+        <p class="small">No formal formats yet — documentation is still room for improvement.</p>
+      </div>
+      <div style="display:grid;gap:14px;">
+        <p class="q" style="font-size:22px;">Our monthly retro</p>
+        <div class="retro">
+          <div class="r1"><b>Helped us forward</b><span>What got us moving?</span></div>
+          <div class="r2"><b>Made us feel good</b><span>What did we enjoy?</span></div>
+          <div class="r3"><b>Held us back</b><span>What slowed us down?</span></div>
+          <div class="r4"><b>Future risks</b><span>What's coming?</span></div>
+        </div>
+        <p class="small">Our processes aren't set in stone. Anyone can improve them.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">We currently do not have dedicated formal knowledge-sharing formats. Tech Roundtable: technical discussions and engineering knowledge exchange. GitHub: technical documentation and implementation discussions. Jira: task-related knowledge and decisions. Backstage: technical knowledge from teams across idealo. Direct communication: informal exchange and mutual support. Documentation is an area where we still have room for improvement. Continuous improvement: monthly retrospective at the beginning of each month with four questions — what helped us make progress, what did we enjoy or appreciate, what prevented progress, what potential challenges do we see. Biweekly 1:1s: continuous reflection and documentation of individual experiences, challenges and development. Everyone is encouraged to contribute to improving the way we work.</aside>
+</section>
+
+<section data-chapter="culture">
+  <div class="page">
+    <div>
+      <h2 class="hl">How much initiative do we expect? A lot.</h2>
+      <p class="sub" style="margin-top:14px;">Your responsibility goes beyond the ticket you're working on.</p>
+    </div>
+    <div class="feat c3" style="gap:26px 36px;">
+      <div><b>Know the product</b><span>Business goals and how we create value.</span></div>
+      <div><b>Watch the costs</b><span>Infrastructure and operations, incl. AWS and MongoDB.</span></div>
+      <div><b>Know platform health</b><span>Keep an eye on Grafana.</span></div>
+      <div><b>Update dependencies</b><span>Everyone does their share.</span></div>
+      <div><b>Innovate</b><span>Improvements, scalability, efficiency.</span></div>
+      <div class="a"><b>Join on-call</b><span>Later, if you like — paid on top.</span></div>
+    </div>
+  </div>
+  <aside class="notes">We expect developers to look beyond their assigned tickets and take an active interest in the success of our platform. Product knowledge: understand the product, business objectives and how our platform creates value. Cost awareness: keep an eye on infrastructure and operational costs, including AWS and MongoDB. Operational awareness: monitor Grafana and understand platform health. Dependency management: every developer contributes to regular dependency updates. Technical innovation: identify opportunities for improvements, scalability and efficiency. On-call participation: you can join the on-call rotation later if interested; participation is additionally compensated.</aside>
+</section>
+
+<section data-chapter="culture">
+  <div class="page">
+    <h2 class="hl md">Where you work shouldn't decide what you know.</h2>
+    <div class="split" style="align-items:start;gap:48px;">
+      <div style="display:grid;gap:20px;">
+        <div class="people">
+          <div class="p"><img src="assets/team/RaikLasner.jpeg" alt="Raik"><b>Raik</b><span class="where r">mostly remote</span></div>
+          <div class="p"><img src="assets/team/MartenLosansky.jpeg" alt="Marten"><b>Marten</b><span class="where r">half / half</span></div>
+          <div class="p"><img src="assets/team/OlehTsymaienko.png" alt="Oleh"><b>Oleh</b><span class="where">office</span></div>
+          <div class="p"><img src="assets/team/Steven Ladewig.png" alt="Steven"><b>Steven</b><span class="where">office</span></div>
+        </div>
+        <p class="small">We follow idealo's office attendance policy; Raik and Marten have individually approved exceptions.</p>
+      </div>
+      <div style="display:grid;gap:16px;">
+        <div class="day">
+          <div class="bar"><div class="flex" style="left:0;width:20%;">flexible</div><div class="core">Core hours 10–14</div><div class="flex" style="left:60%;width:40%;">flexible</div></div>
+          <div class="ticks"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div>
+        </div>
+        <div class="checks">
+          <div>Team meetings happen in core hours</div>
+          <div>Say hello and goodbye in the team chat</div>
+          <div>Share changes in your availability</div>
+          <div>Make sure information reaches everyone</div>
+        </div>
+      </div>
+    </div>
+    <p class="pull">As much freedom as possible, as much coordination as necessary.</p>
+  </div>
+  <aside class="notes">We follow idealo's general office attendance policy. Marten and I have individually approved exceptions due to personal circumstances. I work primarily remotely because I live further away; Marten splits his time roughly equally; Oleh and Steven regularly work from the office. As a hybrid team we rely on proactive communication and transparency. Core collaboration hours are 10 AM to 2 PM; internal team meetings are scheduled in this window. Outside these hours we aim for flexibility within company policies and agreements. We say hello in the team chat when we start and goodbye when we finish, whenever teammates expect us around. We keep each other informed about availability changes and make sure information reaches everyone regardless of location. Physical presence should not determine access to information or participation in decisions. This is about transparency and collaboration, not attendance control. Speaker notes: the general policy is currently three office days per week, with a change to four expected — refer to the official policy. The individual exceptions do not imply the same for other team members; no need to disclose further personal details. Core hours are our team coordination window, not a company-wide working-hours policy. (The 8–18 scale on the slide is illustrative.)</aside>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="dark" data-background-color="#0d3b24">
+  <div class="page">
+    <h2 class="hl xl" style="color:#fff;">We build the product. Together.</h2>
+    <div class="princ">
+      <div><i>1</i>Stop starting, start finishing.</div>
+      <div><i>2</i>Team throughput over individual utilization.</div>
+      <div><i>3</i>You are the expert. Take ownership.</div>
+      <div><i>4</i>Communicate directly and transparently.</div>
+      <div><i>5</i>Decide on value and expertise.</div>
+      <div><i>6</i>Own the outcome, not just the code.</div>
+      <div><i>7</i>Restore stability first, investigate second.</div>
+      <div><i>8</i>Drive innovation — don't wait for requirements.</div>
+      <div><i>9</i>Never stop learning and improving.</div>
+    </div>
+  </div>
+  <aside class="notes">Our nine principles — one per chapter. 1. Stop starting, start finishing. 2. Optimize for team throughput, not individual utilization. 3. You are the expert. Take ownership. 4. Communicate directly and transparently. 5. Make decisions based on value and expertise. 6. Own the outcome, not just the code. 7. Restore stability first, investigate second. 8. Drive innovation instead of waiting for requirements. 9. Never stop learning and improving. We build the product. Together.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'fade', backgroundTransition: 'fade',
+    width: 1280, height: 720, margin: 0, center: false, plugins: [ RevealNotes ]
+  });
+  const nav = document.getElementById('site-nav');
+  const btns = nav.querySelectorAll('button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.go);
+    const i = Reveal.getIndices(el); Reveal.slide(i.h, i.v);
+  }));
+  function sync(e){
+    const s = e.currentSlide;
+    nav.classList.toggle('dark', s.classList.contains('dark'));
+    btns.forEach(b => b.classList.toggle('on', b.dataset.go === s.dataset.chapter));
+  }
+  Reveal.on('ready', sync); Reveal.on('slidechanged', sync);
+</script>
+</body>
+</html>
